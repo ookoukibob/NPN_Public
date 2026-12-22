@@ -16,7 +16,7 @@
       "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
       "attribution": "Contains selected or aggregate data derived from the ChEMBL database (EMBL-EBI), adapted for NeuropharmacologyNext benchmark and evaluation workflows.",
       "share_alike": true,
-      "limitations": "The full candidate Parquet population and frozen raw cache are not included in this public copy. Evidence Retrieval v1 records candidate_id cns_chembl_candidate_20261219 and cannot be fully reproduced from this repository alone."
+      "limitations": "The complete frozen candidate Parquet populations are included under data/candidates/ and documented by data/candidates/attribution.json. The frozen raw ChEMBL cache and identity-resolution index are not included. Evidence Retrieval v1 records candidate_id cns_chembl_candidate_20261219 and cannot be fully reproduced from this public copy without those omitted source assets."
     },
     {
       "scope": [
@@ -27,5 +27,5 @@
       "note": "The molecular-identity benchmark uses benchmark-constructed synthetic references and is not a ChEMBL population dataset."
     }
   ],
-  "note": "Machine-readable attribution metadata. This file is not a substitute for the complete third-party license/notice review required before merge."
+  "note": "Machine-readable attribution metadata. See DATA_LICENSES.md for human-readable data-license and redistribution guidance."
 }
