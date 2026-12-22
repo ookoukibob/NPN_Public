@@ -15,7 +15,18 @@ build/
 .vite/
 
 # Data cache: re-fetchable from the source APIs, never committed.
+data/scratch/
 data/cache/
+
+# External validation source data: BindingDB grants no explicit redistribution right (only a
+# disclaimer and a citation request), so neither the archive, the extracted TSV, nor the
+# converted parquet is committed — the parquet is 22 107 rows of BindingDB SMILES and Ki
+# values, which is the source data in another container, not an aggregate of it.
+# Regenerate with scripts/ingest_external_pdsp.py (verifies the archive MD5).
+# Committed instead: data/datasets/external_*.manifest.json and
+# data/benchmarks/external_*.json. See docs/research/license-matrix.md L3.
+data/external/
+data/datasets/external_*.parquet
 
 # Model artifacts: reproducible from scripts/train_models.py, and their redistribution is
 # subject to the CC BY-SA 3.0 obligation of the ChEMBL-derived training data
@@ -40,4 +51,32 @@ upstream/test-results/
 tmp_*.json
 tmp_*.md
 tmp_*.html
+tmp_*.py
+tmp_*.txt
 tmp_body.json
+
+# Phase 3.2 withheld-value audit records: they contain the scores the response boundary exists
+# to keep out of circulation (see np_core/models/policy.py). Local operator artefacts only.
+data/audit/
+
+# Experiment outputs: local-only training artifacts.
+data/experiments/
+
+# Candidate datasets built during audits: never committed, hashes recorded in the phase reports.
+data/datasets/cns_chembl_v2_snapshot*
+
+# Phase 3.3.11 observation candidates: never committed.
+data/datasets/cns_chembl_v3_*
+
+# Phase 3.3.12 atomic label artifacts: never committed.
+data/experiments/phase-03.3.12/
+
+# Local secrets and generated experiment data (Phase 3.4)
+.env
+data/experiments/phase-03.4/
+
+# Local PostgreSQL cluster data (never commit)
+D:/npn_pgdata/
+
+# Layer A derived identity index: rebuilt from the frozen cache; large binary, never committed.
+data/layer_a_identity_index/
