@@ -1,0 +1,34 @@
+# NeuropharmacologyNext
+
+NeuropharmacologyNext (NPN) is an experimental software project for exploring CNS pharmacology evidence. It brings together compound and molecular-identity data, target information, pharmacological observations, provenance, and computational analysis in a structured workflow.
+
+> **Status: Preview — under active development.**  
+> NPN is not a stable release. Features, data structures, APIs, and analysis workflows may change as the project develops.
+
+## Repository structure
+
+```text
+.
+├── apps/
+│   └── web/             # Web console
+├── services/
+│   └── np-core/         # Python backend, domain logic, SQL migrations and tests
+├── data/
+│   ├── candidates/      # Versioned candidate evidence populations and manifests
+│   ├── datasets/        # Curated dataset artifacts
+│   ├── targets/         # Target registry and source provenance
+│   ├── benchmarks/      # Benchmark, calibration and evaluation data
+│   ├── source_snapshots/# Source snapshot metadata
+│   └── upstream/        # Vendored-source inventory and metadata
+├── benchmarks/         # Benchmark definitions and evaluation outputs
+├── schemas/            # Data and evidence contract schemas
+├── scripts/            # Data-building, verification and audit utilities
+├── upstream/           # Selected third-party source snapshot
+└── licenses/           # Third-party license texts
+```
+
+The repository also contains project configuration and CI workflows at the root and under `.github/`.
+
+## Licensing
+
+Original NPN software is licensed under Apache-2.0. Some vendored source and data files have separate licenses and attribution requirements; see [NOTICE](NOTICE), [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), and [DATA_LICENSES.md](DATA_LICENSES.md).
