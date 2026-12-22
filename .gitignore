@@ -1,0 +1,43 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# Node
+node_modules/
+dist/
+build/
+*.log
+.vite/
+
+# Data cache: re-fetchable from the source APIs, never committed.
+data/cache/
+
+# Model artifacts: reproducible from scripts/train_models.py, and their redistribution is
+# subject to the CC BY-SA 3.0 obligation of the ChEMBL-derived training data
+# (THIRD_PARTY_NOTICES.md §3). The scripts are committed; the weights are not.
+data/models/
+
+# The SQLite evidence store is rebuilt from the dataset + cached payloads
+# (scripts/load_evidence.py, scripts/load_compounds.py).
+data/np_core.sqlite
+data/np_core.sqlite-*
+
+# Upstream reference tree: vendored source snapshot, verified by
+# scripts/vendor_upstream.py against data/upstream/vendored-snapshot.json.
+# Its installed dependencies and build output are never committed.
+upstream/node_modules/
+upstream/dist/
+upstream/coverage/
+upstream/playwright-report/
+upstream/test-results/
+
+# Local scratch
+tmp_*.json
+tmp_*.md
+tmp_*.html
+tmp_body.json

@@ -1,0 +1,467 @@
+{
+  "created_at": "2026-11-27T15:24:16+00:00",
+  "tag": "v2",
+  "dataset": {
+    "dataset_id": "cns_chembl_v1",
+    "activity_sha256": "6cb7984428340843699e3e7998a849475ea800efa0918de27561a674e1f31c1b",
+    "n_rows": 92363,
+    "n_targets": 137,
+    "created_at": "2026-11-27T12:46:47+00:00",
+    "source_license": "CC BY-SA 3.0 Unported"
+  },
+  "descriptor_set_version": "desc-v1",
+  "negatives": {
+    "scheme": "property_matched",
+    "ratio": 1.0,
+    "detail": [
+      {
+        "target_id": "TGT_ACHE_HUMAN",
+        "scheme": "property_matched",
+        "n_negatives": 250,
+        "ratio": 1.0,
+        "notes": [
+          "no usable property columns; property matching was not applied"
+        ],
+        "params": {
+          "ratio": 1.0,
+          "seed": 20260101,
+          "envelope": null
+        }
+      },
+      {
+        "target_id": "TGT_ADORA1_HUMAN",
+        "scheme": "property_matched",
+        "n_negatives": 250,
+        "ratio": 1.0,
+        "notes": [
+          "no usable property columns; property matching was not applied"
+        ],
+        "params": {
+          "ratio": 1.0,
+          "seed": 20260101,
+          "envelope": null
+        }
+      },
+      {
+        "target_id": "TGT_ADORA2A_HUMAN",
+        "scheme": "property_matched",
+        "n_negatives": 250,
+        "ratio": 1.0,
+        "notes": [
+          "no usable property columns; property matching was not applied"
+        ],
+        "params": {
+          "ratio": 1.0,
+          "seed": 20260101,
+          "envelope": null
+        }
+      },
+      {
+        "target_id": "TGT_ADORA2B_HUMAN",
+        "scheme": "property_matched",
+        "n_negatives": 250,
+        "ratio": 1.0,
+        "notes": [
+          "no usable property columns; property matching was not applied"
+        ],
+        "params": {
+          "ratio": 1.0,
+          "seed": 20260101,
+          "envelope": null
+        }
+      },
+      {
+        "target_id": "TGT_ADRA1A_HUMAN",
+        "scheme": "property_matched",
+        "n_negatives": 250,
+        "ratio": 1.0,
+        "notes": [
+          "no usable property columns; property matching was not applied"
+        ],
+        "params": {
+          "ratio": 1.0,
+          "seed": 20260101,
+          "envelope": null
+        }
+      },
+      {
+        "target_id": "TGT_ADRA1D_HUMAN",
+        "scheme": "property_matched",
+        "n_negatives": 250,
+        "ratio": 1.0,
+        "notes": [
+          "no usable property columns; property matching was not applied"
+        ],
+        "params": {
+          "ratio": 1.0,
+          "seed": 20260101,
+          "envelope": null
+        }
+      },
+      {
+        "target_id": "TGT_ADRB3_HUMAN",
+        "scheme": "property_matched",
+        "n_negatives": 250,
+        "ratio": 1.0,
+        "notes": [
+          "no usable property columns; property matching was not applied"
+        ],
+        "params": {
+          "ratio": 1.0,
+          "seed": 20260101,
+          "envelope": null
+        }
+      },
+      {
+        "target_id": "TGT_BCHE_HUMAN",
+        "scheme": "property_matched",
+        "n_negatives": 250,
+        "ratio": 1.0,
+        "notes": [
+          "no usable property columns; property matching was not applied"
+        ],
+        "params": {
+          "ratio": 1.0,
+          "seed": 20260101,
+          "envelope": null
+        }
+      },
+      {
+        "target_id": "TGT_CACNA2D1_HUMAN",
+        "scheme": "property_matched",
+        "n_negatives": 250,
+        "ratio": 1.0,
+        "notes": [
+          "no usable property columns; property matching was not applied"
+        ],
+        "params": {
+          "ratio": 1.0,
+          "seed": 20260101,
+          "envelope": null
+        }
+      },
+      {
+        "target_id": "TGT_CHRM2_HUMAN",
+        "scheme": "property_matched",
+        "n_negatives": 250,
+        "ratio": 1.0,
+        "notes": [
+          "no usable property columns; property matching was not applied"
+        ],
+        "params": {
+          "ratio": 1.0,
+          "seed": 20260101,
+          "envelope": null
+        }
+      }
+    ],
+    "n_negative_notes": 40
+  },
+  "config": {
+    "max_targets": 40,
+    "per_target": 250,
+    "seed": 20260101
+  },
+  "labels": {
+    "label_rule": "median_log10 over (compound, target, molar endpoint)",
+    "positives": 10000,
+    "positives_with_replicate_spread_gt_10fold": 374,
+    "median_log10_spread": 0.0,
+    "mean_measurements_per_positive": 1.2708,
+    "note": "the previous version selected min(value) per pair, which makes every positive at least as potent as its own replicates and inflates early-recognition metrics; the spread is stored so the disagreement remains visible"
+  },
+  "splits": {
+    "scaffold": {
+      "manifest": {
+        "kind": "scaffold",
+        "seed": 20260101,
+        "params": {
+          "valid_frac": 0.1,
+          "test_frac": 0.2
+        },
+        "sizes": {
+          "train": 13960,
+          "valid": 2018,
+          "test": 4022
+        },
+        "notes": [
+          "scaffold split: whole scaffold groups are held out; no scaffold appears in more than one fold"
+        ],
+        "train_hash": "cbe202324de47848",
+        "valid_hash": "49d971fa2f68ec22",
+        "test_hash": "d10f6385673166aa"
+      },
+      "audit": [
+        {
+          "check": "clean",
+          "severity": "info",
+          "message": "no leakage detected",
+          "count": 0,
+          "examples": []
+        }
+      ],
+      "usable": true
+    },
+    "drug_cold": {
+      "manifest": {
+        "kind": "drug_cold",
+        "seed": 20260101,
+        "params": {
+          "valid_frac": 0.1,
+          "test_frac": 0.2
+        },
+        "sizes": {
+          "train": 13795,
+          "valid": 2092,
+          "test": 4113
+        },
+        "notes": [
+          "drug-cold split: every compound appears in exactly one fold"
+        ],
+        "train_hash": "534c685b1932b061",
+        "valid_hash": "de9a63795c3d42ca",
+        "test_hash": "085dcbf58987201c"
+      },
+      "audit": [
+        {
+          "check": "clean",
+          "severity": "info",
+          "message": "no leakage detected",
+          "count": 0,
+          "examples": []
+        }
+      ],
+      "usable": true
+    },
+    "target_cold": {
+      "manifest": {
+        "kind": "target_cold",
+        "seed": 20260101,
+        "params": {
+          "valid_frac": 0.1,
+          "test_frac": 0.2
+        },
+        "sizes": {
+          "train": 14000,
+          "valid": 2000,
+          "test": 4000
+        },
+        "notes": [
+          "target-cold split: every target appears in exactly one fold"
+        ],
+        "train_hash": "ef2ea360b3f36d9d",
+        "valid_hash": "c061938053279186",
+        "test_hash": "31fe5ae520b73103"
+      },
+      "audit": [
+        {
+          "check": "clean",
+          "severity": "info",
+          "message": "no leakage detected",
+          "count": 0,
+          "examples": []
+        }
+      ],
+      "usable": true
+    }
+  },
+  "models": {
+    "sea_lite": {
+      "version": "1.0.0",
+      "artifact": "data\\models\\sea_lite.pkl",
+      "artifact_sha256": "8f21b5edacbb91688079c26bf66c083c06e45bacd8c03fc1fbd5852b4309a4a4",
+      "artifact_trained_on_split": "scaffold",
+      "n_target_sets": 40,
+      "per_split": {
+        "scaffold": {
+          "n": 4022,
+          "n_positives": 1898,
+          "roc_auc": 0.8417225784302635,
+          "pr_auc": 0.8466235583363543,
+          "bedroc_alpha20": 0.9017514779775374,
+          "ef_1pct": 2.0157033077180087,
+          "ef_5pct": 2.045639495456395,
+          "precision_at_10": 0.9,
+          "in_domain_fraction": 0.6750372948781701,
+          "fit_seconds": 205.5,
+          "n_targets_with_ligand_set": 40,
+          "note": "ligand sets and nulls are fitted on the train fold only; scores are Gumbel z-scores, so ranking metrics are valid and probability metrics (Brier/ECE) are not reported because a z-score is not a probability",
+          "roc_auc_ci95": {
+            "low": 0.8304213382183804,
+            "high": 0.8541197673635879,
+            "mean": 0.8428080200333696,
+            "n_valid_resamples": 200
+          }
+        },
+        "drug_cold": {
+          "n": 4113,
+          "n_positives": 1969,
+          "roc_auc": 0.8898549011544613,
+          "pr_auc": 0.8971416922777806,
+          "bedroc_alpha20": 0.9483239892575807,
+          "ef_1pct": 2.088877602844083,
+          "ef_5pct": 2.068597237767927,
+          "precision_at_10": 1.0,
+          "in_domain_fraction": 0.6965718453683443,
+          "fit_seconds": 186.2,
+          "n_targets_with_ligand_set": 40,
+          "note": "ligand sets and nulls are fitted on the train fold only; scores are Gumbel z-scores, so ranking metrics are valid and probability metrics (Brier/ECE) are not reported because a z-score is not a probability",
+          "roc_auc_ci95": {
+            "low": 0.8797684420659999,
+            "high": 0.900841035124368,
+            "mean": 0.8899572444339671,
+            "n_valid_resamples": 200
+          }
+        },
+        "target_cold": {
+          "n": 4000,
+          "n_positives": 2000,
+          "roc_auc": 0.5,
+          "pr_auc": 0.5,
+          "bedroc_alpha20": null,
+          "ef_1pct": null,
+          "ef_5pct": null,
+          "precision_at_10": null,
+          "in_domain_fraction": 0.0,
+          "fit_seconds": 105.7,
+          "n_targets_with_ligand_set": 28,
+          "note": "ligand sets and nulls are fitted on the train fold only; scores are Gumbel z-scores, so ranking metrics are valid and probability metrics (Brier/ECE) are not reported because a z-score is not a probability",
+          "roc_auc_ci95": {
+            "low": 0.5,
+            "high": 0.5,
+            "mean": 0.5,
+            "n_valid_resamples": 200
+          }
+        }
+      },
+      "card": {
+        "model_id": "sea_lite",
+        "version": "1.0.0",
+        "task": "target_classification",
+        "display_name": "SEA-lite similarity ensemble",
+        "family": null,
+        "computes": "Per-target enrichment of the query's 2D fingerprint similarity against each target's known ligand set, converted to a Gumbel-fitted z-score and E-value under an empirically fitted null.",
+        "does_not_compute": "Binding affinity, functional efficacy, agonism/antagonism, or a probability of binding. An E-value is a null-calibrated surprise measure, not P(active).",
+        "feature_set_version": "ecfp4-2048",
+        "training_dataset_id": null,
+        "training_n_rows": null,
+        "training_n_targets": null,
+        "calibration_method": "empirical Gumbel null per target (not probability calibration)",
+        "uncertainty_method": "null-fit quality and ligand-set size reported per target",
+        "applicability_method": "max similarity to the target's ligand set",
+        "hardware": "cpu",
+        "dependencies": [
+          "rdkit",
+          "numpy"
+        ],
+        "license": "PolyForm-Noncommercial-1.0.0 (this implementation)",
+        "citation": "Keiser MJ et al. Nature 2009;462:175-181 (SEA); implementation original",
+        "known_limitations": [
+          "2D topology only; cannot detect pharmacophore-equivalent scaffold hops",
+          "targets with <10 ligands have an unreliable null and are flagged",
+          "E-values are conditional on the background sample used to fit the null"
+        ]
+      }
+    },
+    "boosted_target_clf": {
+      "version": "1.0.0",
+      "artifact": "data\\models\\boosted_target_clf.joblib",
+      "artifact_sha256": "3cca2b822ec3a90a49781553187039df824120b6cf2a8e02d3a27add14d6e14a",
+      "n_target_models": 40,
+      "card": {
+        "model_id": "boosted_target_clf",
+        "version": "1.0.0",
+        "task": "target_classification",
+        "display_name": "Per-target gradient boosting (ECFP4 + descriptors)",
+        "family": null,
+        "computes": "Per-target supervised classification of compound\u2013target activity, using ECFP4 bits concatenated with 21 physicochemical descriptors.",
+        "does_not_compute": "Affinity values, functional efficacy, or activity at targets without enough labelled data. Output is a calibrated activity probability conditional on the negative-construction scheme recorded in the model card.",
+        "feature_set_version": "ecfp4-2048+desc-v1",
+        "training_dataset_id": null,
+        "training_n_rows": null,
+        "training_n_targets": null,
+        "calibration_method": "isotonic (per target, fitted on validation)",
+        "uncertainty_method": "calibrated probability plus ensemble spread across seeds",
+        "applicability_method": "Tanimoto to nearest training ligand (reported, threshold 0.3)",
+        "hardware": "cpu",
+        "dependencies": [
+          "rdkit",
+          "numpy",
+          "scikit-learn"
+        ],
+        "license": "PolyForm-Noncommercial-1.0.0 (this implementation)",
+        "citation": "Implementation original; gradient boosting via scikit-learn",
+        "known_limitations": [
+          "negatives are constructed, not observed: the probability depends on that construction",
+          "targets with <20 positives are skipped rather than fitted to noise",
+          "fingerprint-based: no 3D or conformational information"
+        ]
+      },
+      "per_split": {
+        "scaffold": {
+          "n": 4022,
+          "n_positives": 1898,
+          "n_negatives": 2124,
+          "targets_covered": 40,
+          "skipped_target_without_model": 0,
+          "skipped_on_error": 0,
+          "sea_lite": {
+            "roc_auc": 0.8417259271827416,
+            "pr_auc": 0.8473263059494986,
+            "bedroc_alpha20": 0.9029664447878754
+          },
+          "boosted_target_clf": {
+            "roc_auc": 0.9162257475903866,
+            "pr_auc": 0.8841588185325676,
+            "bedroc_alpha20": 0.9955422148089702,
+            "ece": 0.056654016034718466,
+            "brier": 0.1100180904458939
+          },
+          "note": "both models are scored on the same out-of-fold rows of the scaffold split; SEA-lite's reference ligand sets were fitted on the train fold only. Neither model has seen an independent external dataset."
+        }
+      }
+    },
+    "cns_ensemble": {
+      "version": "1.0.0",
+      "base_models": [
+        "sea_lite",
+        "boosted_target_clf"
+      ],
+      "n_train": 3217,
+      "oof_hash": "037579434267f437",
+      "holdout_metrics": {
+        "n": 805,
+        "n_positives": 380,
+        "log_loss": 0.2926034700111078,
+        "roc_auc": 0.9442693498452013,
+        "brier": 0.08575342952178795,
+        "ece": 0.03136280637748685,
+        "bedroc_alpha20": 0.9529934894319749
+      },
+      "feature_importance": {
+        "m_boosted_target_clf_score": 1.8564064127542865,
+        "max_similarity_to_ligands": 0.62372292144504,
+        "m_sea_lite_score": 0.49436330914513593,
+        "family_ion_channel": -0.2152036053791606,
+        "family_gpcr": -0.19960899451797412,
+        "model_spread": -0.15409004319795044,
+        "family_enzyme": -0.11284958596785895,
+        "m_sea_lite_in_domain": -0.07727305669948666,
+        "family_transporter": 0.02587791304077877,
+        "log1p_n_ligands": -1.7543857310458384e-25,
+        "m_sea_lite_present": 0.0,
+        "m_boosted_target_clf_present": 0.0,
+        "m_boosted_target_clf_in_domain": 0.0,
+        "n_models_present": 0.0,
+        "n_training_ligands": 0.0,
+        "target_in_training": 0.0
+      },
+      "note": "the stacker is fitted on out-of-fold base predictions and evaluated on a stratified 20 % holdout of that OOF matrix \u2014 not on the original test fold, which the base models' scores already came from"
+    }
+  },
+  "limitations": [
+    "positives come from ChEMBL; negatives are constructed, not observed",
+    "a pair absent from ChEMBL is unlabelled, not inactive",
+    "SEA-lite is a reference-set method: it has no 'training' step and its evaluation uses the same ligand sets it predicts with (leave-one-out not applied), so its scores are optimistic and are reported as a reference baseline"
+  ]
+}

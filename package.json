@@ -1,0 +1,15 @@
+{
+  "name": "neuropharmacology-next",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "scripts": {
+    "dev": "npm --prefix apps/web run dev",
+    "build": "npm --prefix apps/web run build",
+    "typecheck": "npm --prefix apps/web run typecheck",
+    "api": ".\\.venv\\Scripts\\python.exe -m uvicorn np_core.api.main:app --app-dir services/np-core --port 8010 --reload",
+    "test:python": ".\\.venv\\Scripts\\python.exe -m pytest services/np-core/tests",
+    "test:upstream": "npm --prefix upstream test"
+  }
+}

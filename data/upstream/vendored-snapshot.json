@@ -1,0 +1,1971 @@
+{
+ "repository": "https://github.com/ookoukibob/Neuropharmacology-Sandbox",
+ "commit": "26d1925851b8b7b5e3399b120cabd4d439f7e590",
+ "commit_date": "2026-10-25T13:17:45+08:00",
+ "commit_subject": "Merge pull request #55: explicit BLQ observations",
+ "note": "Source-only snapshot. Installed dependencies (node_modules), build output (dist), and caches are excluded: they are platform-specific and are not part of the upstream commit's source tree.",
+ "excluded_dirs": [
+  ".git",
+  ".pytest_cache",
+  ".turbo",
+  ".venv",
+  ".vite",
+  "__pycache__",
+  "build",
+  "coverage",
+  "dist",
+  "node_modules",
+  "playwright-report",
+  "test-results",
+  "venv"
+ ],
+ "file_count": 389,
+ "total_bytes": 5304839,
+ "files": [
+  {
+   "path": ".github/workflows/ci.yml",
+   "sha256": "85c9775dfe3a24d2d63bf2dc0d1d749a0dfeb719457cb470ed2b6be8941f97b1",
+   "bytes": 3711
+  },
+  {
+   "path": ".gitignore",
+   "sha256": "9c8a886ae6f3127a39cbb15139b7656cadb46dadcea29f4624dc894cab9f1c31",
+   "bytes": 605
+  },
+  {
+   "path": ".oxlintrc.json",
+   "sha256": "c65fcba349edb2a5700109a93c46c9939043e6c3ab565434da479dce167d58d5",
+   "bytes": 422
+  },
+  {
+   "path": "CHANGELOG.md",
+   "sha256": "a1bd36b0f8fe6729bc849a407d72095532e54160db43558de1ed2ab1d1dc93fd",
+   "bytes": 38296
+  },
+  {
+   "path": "components.json",
+   "sha256": "31bf2d7b6cbc7851a2cf611417a6c0ef0a6507c0141c39550e0038716919ba73",
+   "bytes": 541
+  },
+  {
+   "path": "CONTRIBUTING.md",
+   "sha256": "6bbc9d5b98415a2c447b688ac3db9527ea4644e7d3150e78e5f8ebd2f731c1f3",
+   "bytes": 3026
+  },
+  {
+   "path": "docs/architecture.md",
+   "sha256": "08b408b8cd53ef7d859ac9ce9657e6092d47283eb652ee06250d8ecf316464cc",
+   "bytes": 86700
+  },
+  {
+   "path": "docs/calculation-engine.md",
+   "sha256": "2fa28a3166d3d829cb63f1f681c905f39caea7216102df73176635b31f3e9751",
+   "bytes": 29675
+  },
+  {
+   "path": "docs/csv-column-contract.md",
+   "sha256": "2fec0a12505164b3ac5e16089e90e360703cc87522f3bd52b87187a2d8822ceb",
+   "bytes": 13149
+  },
+  {
+   "path": "docs/data-integrity-audit.md",
+   "sha256": "d9111fcf473f3aa1a3e2526216047e9963eeb75fcb4b22eea452b28bb400e51c",
+   "bytes": 80545
+  },
+  {
+   "path": "docs/data-integrity-evidence-matrix.md",
+   "sha256": "aa1a07e4d75d1724e8c77e988fcb6bf0186077f8d0732b0135a80030963d3478",
+   "bytes": 6035
+  },
+  {
+   "path": "docs/data-sources.md",
+   "sha256": "39c308f4d628afe2ad51c01fa9c31110127d29e4859da0b1be9d1f15763b617a",
+   "bytes": 24494
+  },
+  {
+   "path": "docs/decisions.md",
+   "sha256": "a1c728f591700a925af1e7c32b884c82bdcb14b5fe5e467e81d76d9a464af47a",
+   "bytes": 79391
+  },
+  {
+   "path": "docs/development-history.md",
+   "sha256": "fda9a10ea2ce2fae0f0a1e950ec2da8dd906081296ffcda9f51ac7a2b3c65b47",
+   "bytes": 48784
+  },
+  {
+   "path": "docs/domain-model.md",
+   "sha256": "28555e986ed80140345557f4bf0a430417c542deb40ebe0b4aac4e8d3a772ed9",
+   "bytes": 13250
+  },
+  {
+   "path": "docs/experimental-data.md",
+   "sha256": "ab2ddc92b485a2ca195a4c364c65adf766a988e5330dc61ed9ab4c6f14d8b22d",
+   "bytes": 114039
+  },
+  {
+   "path": "docs/npsl-format.md",
+   "sha256": "6a18f7e270bed4ac019981dbc5ea91ae98536b92168fb28bbda8e1ce00c54740",
+   "bytes": 13658
+  },
+  {
+   "path": "docs/nv2-authorized-validation.md",
+   "sha256": "4892c583de14768a56d08b1ee6a766898a7dd384e63b29bec1842adeb49b9d1a",
+   "bytes": 27073
+  },
+  {
+   "path": "docs/provenance.md",
+   "sha256": "dd24f70a03c184bf2996e8678a3040cbc30f367edc8043c76761d57c9aa8dd88",
+   "bytes": 6708
+  },
+  {
+   "path": "docs/recovery-backup.md",
+   "sha256": "6531e8132990e456afcf5375f229ecb5bb0267c2dbff219830d7fcd0edbb212d",
+   "bytes": 77854
+  },
+  {
+   "path": "docs/releasing.md",
+   "sha256": "917b0d64b121241eeb25a29e8c86d2bde9af07987b837694d58611d4ed856415",
+   "bytes": 5371
+  },
+  {
+   "path": "docs/scientific-notation.md",
+   "sha256": "8bfadb49b7406f6ebc9d704b5b3d60b75643fad9bdc0abece92156337d0ac609",
+   "bytes": 6351
+  },
+  {
+   "path": "docs/spec-review.md",
+   "sha256": "925b2cb60f1d50d207ea1f1d7ae7c6cade51eb91540630e39ecf5f8e3609d5dd",
+   "bytes": 11645
+  },
+  {
+   "path": "docs/testing.md",
+   "sha256": "2b375e8259e213c21dc0da704eeeeb67c0c7fc4d62c4c05048ac7421d6c3270c",
+   "bytes": 110256
+  },
+  {
+   "path": "docs/validation.md",
+   "sha256": "b9a26683e9d6f168eb83c9b4c32de8a029a48f066e16980509d727c8b142a847",
+   "bytes": 23535
+  },
+  {
+   "path": "e2e/a11y.spec.ts",
+   "sha256": "2bdffff540ae64e196e8dc04f76fbb500b97ae9590ef9e946f9fb50e6dc39148",
+   "bytes": 29600
+  },
+  {
+   "path": "e2e/calculator.spec.ts",
+   "sha256": "e970c61292addbff4cfc87140f3b35a8d2fd30ea8433b4142c36701b1151b771",
+   "bytes": 22096
+  },
+  {
+   "path": "e2e/dataSources.spec.ts",
+   "sha256": "c9ec21a6c4f66eb4c5af975289a9806cfcec57cd61306d438f8113cbd235a7f4",
+   "bytes": 12369
+  },
+  {
+   "path": "e2e/dataSourcesImport.spec.ts",
+   "sha256": "b1c474433620fd6eb0375e24f1f289ec7527e278126746a32ff9333cbd8ba2f3",
+   "bytes": 7503
+  },
+  {
+   "path": "e2e/effectSite.spec.ts",
+   "sha256": "2750c959d6901f7eb42f6bbe1e04f49857ff052a63c2b3b687732c90628cb010",
+   "bytes": 7700
+  },
+  {
+   "path": "e2e/experimentalDatasets.spec.ts",
+   "sha256": "b6f3d62b3db625550b3c3145807c9021db50725eff4a47afa43cd2206dfcf3a7",
+   "bytes": 45685
+  },
+  {
+   "path": "e2e/importExport.spec.ts",
+   "sha256": "072d783d56deb5705ecbc1dde58331429d24b5c57d8f29960029f20ed28cdb08",
+   "bytes": 16256
+  },
+  {
+   "path": "e2e/keyboard.spec.ts",
+   "sha256": "9171bced5606542c2ecda2ecf89dab2c06fae1938710100bf75de3790bf5e2b2",
+   "bytes": 14377
+  },
+  {
+   "path": "e2e/library.spec.ts",
+   "sha256": "23514a2d958c21178cd00f55ac686cd140e6cfc31d93820142a636a9f4883214",
+   "bytes": 10015
+  },
+  {
+   "path": "e2e/migration.spec.ts",
+   "sha256": "25f824bfa5dac4e42493b5ee631455b028e75c3a28fbce25d06ac0a8ba38ab27",
+   "bytes": 26589
+  },
+  {
+   "path": "e2e/multitab.spec.ts",
+   "sha256": "7ef64ba23bcb2f12f737835215de51372b76e1ee48c8a10d15ed22400276f4fe",
+   "bytes": 24768
+  },
+  {
+   "path": "e2e/recovery.spec.ts",
+   "sha256": "53049e7afd56c25a0cf6c6213e57c947870a7ef60273c1e3f0c7cbd98978499a",
+   "bytes": 17888
+  },
+  {
+   "path": "e2e/savedScenarios.spec.ts",
+   "sha256": "923b77bf4bd70d8169e65649fddfc815ddf9a38dc644ddf03fd8c177bc4c6246",
+   "bytes": 6507
+  },
+  {
+   "path": "e2e/scientificNotation.spec.ts",
+   "sha256": "3d152852c58b5d871ffb8a2cc7beff8fcb62a303181d99d013ddfabc72a2598e",
+   "bytes": 8967
+  },
+  {
+   "path": "e2e/settings.spec.ts",
+   "sha256": "a1403070318d1ceb1d46481a34889b9367b065c0a3fb57c20a3e2bf6bf15c347",
+   "bytes": 3913
+  },
+  {
+   "path": "e2e/shell.spec.ts",
+   "sha256": "bd216c4e6d442026f7407f88c606485e235e3fb9295d299f1ce81b7a337ba3d9",
+   "bytes": 906
+  },
+  {
+   "path": "e2e/simulation.spec.ts",
+   "sha256": "0664507dab2243765a3e1f70c49fabea95a0356657f56901f17658459b233b92",
+   "bytes": 6791
+  },
+  {
+   "path": "e2e/simulationCharts.spec.ts",
+   "sha256": "181e58f207f7abb14344e72565c78628602a9cfb525b1f514f028a6055be6202",
+   "bytes": 16077
+  },
+  {
+   "path": "e2e/simulationEditor.spec.ts",
+   "sha256": "271f1923dda769a17df8ddfa34ce7032a39e932b830893afde3d03816719e9d7",
+   "bytes": 10232
+  },
+  {
+   "path": "e2e/sourceMocks.ts",
+   "sha256": "df15ca8636c330a9a1bfe035f66914a6dcebcd578e644276fb20cd1994b73407",
+   "bytes": 6671
+  },
+  {
+   "path": "e2e/translateMutation.spec.ts",
+   "sha256": "d2b424beb2a412449a6fc88852d3594edf98b098e28951e5c1e399e2ba6361f1",
+   "bytes": 2967
+  },
+  {
+   "path": "e2e-crash/crash-durability.spec.ts",
+   "sha256": "f8d48a9fa62b131d36b137427d5ce083b7645a7dfab871b7f4daace521bbdcf9",
+   "bytes": 41057
+  },
+  {
+   "path": "index.html",
+   "sha256": "6959ab0b2d5a6fd670c0dbe77d4646780ba02a9bb72e41f8d9e1f0970176d84e",
+   "bytes": 390
+  },
+  {
+   "path": "LICENSE",
+   "sha256": "4f8e3f4fe1a588db99db2f638087f2c9f17ad3d4f88ab5bd1799245c94d53e68",
+   "bytes": 4695
+  },
+  {
+   "path": "package-lock.json",
+   "sha256": "18afccf4439d8acfa39b7c6f67a194a702e610933551bdc9fc5aa02bb8dc3528",
+   "bytes": 419668
+  },
+  {
+   "path": "package.json",
+   "sha256": "15b57d81a0d588d144f09d21b610437ffabcf4fd59ab4e853cc562d8851ecf8a",
+   "bytes": 1960
+  },
+  {
+   "path": "playwright.config.ts",
+   "sha256": "a5b6c726fe8fc7c2c19f7d7e0e11e57aabfe93ecf26cdf64edacbc8bcb3f33e3",
+   "bytes": 732
+  },
+  {
+   "path": "playwright.crash.config.ts",
+   "sha256": "be5125b6929c847d623e266ba4817c769649b7a74228f3388eefffa2c796eebe",
+   "bytes": 1176
+  },
+  {
+   "path": "public/favicon.svg",
+   "sha256": "61bc9a161de58248288e6905425d7180f0624c2865007b97d763fdac12043a66",
+   "bytes": 9522
+  },
+  {
+   "path": "README.md",
+   "sha256": "f6d8f7c3854656c1d23453dbad0b3d2b00211cd129a34035ab467c0ccaa4bfa5",
+   "bytes": 20407
+  },
+  {
+   "path": "scripts/notation-lint/detect.mjs",
+   "sha256": "47d35f64d40e21fb0cd84f0308f2e7a91951728fc06cb4566fee8fc2703ab1f1",
+   "bytes": 5725
+  },
+  {
+   "path": "scripts/notation-lint/detect.test.mjs",
+   "sha256": "da923407c8027e0b64d98007ed5c5e8e4adf9b0afe5c8df2da80f04a4c684dd6",
+   "bytes": 4173
+  },
+  {
+   "path": "scripts/notation-lint/fixtures/clean.tsx",
+   "sha256": "fdaf1ee766a1986dc87330b813f4e0dbecd0ead47f000e440dbcf48c585688a5",
+   "bytes": 1401
+  },
+  {
+   "path": "scripts/notation-lint/fixtures/raw-notation.tsx",
+   "sha256": "2ecb42ccb7ec11fbcb4b9ff29534d61f4f1b32232d7177753d42ed656563d364",
+   "bytes": 1222
+  },
+  {
+   "path": "scripts/notation-lint/oxlint.json",
+   "sha256": "01cc8f1ae74b7f9585d48f2a22e3112c9608d061832ae8bd91a7a6e1cf84b52f",
+   "bytes": 111
+  },
+  {
+   "path": "scripts/notation-lint/parity.test.mjs",
+   "sha256": "c2c205eb4ac1dffeaa34b29a51aa27c42a3ba8d248acc1a4b4294f8ee59f118f",
+   "bytes": 722
+  },
+  {
+   "path": "scripts/notation-lint/plugin.mjs",
+   "sha256": "ad1b2ff4470ebf1c7c0a50dfc72283a8108ee33267981dac5ab970d8c9de2ee1",
+   "bytes": 4890
+  },
+  {
+   "path": "scripts/notation-lint/rule.test.mjs",
+   "sha256": "a9c78cfde950456c31223608e2db0e63b1b7bc5c059053fe1911e87c70d0df8b",
+   "bytes": 3424
+  },
+  {
+   "path": "scripts/smoke-chembl-live.mjs",
+   "sha256": "9e4b2a98ee950bab22e550b64dfed6939ec2f33ba1fc58e5ae5fcaa541eebf91",
+   "bytes": 2747
+  },
+  {
+   "path": "src/app/App.tsx",
+   "sha256": "7a6fe0d0b86e2b5e31887e9693dbb0488190d4f3c72d649c6460eb32a6c354f4",
+   "bytes": 228
+  },
+  {
+   "path": "src/app/calculatorStore.ts",
+   "sha256": "e1b8d8a06bdb6aba9b997c25e964e8cd95f776503cec52b2b247dfc9fae7cebe",
+   "bytes": 388
+  },
+  {
+   "path": "src/app/dataSourcesStore.ts",
+   "sha256": "54f388578eadca1f74f01456e868ce2edb7dffa5a36ea3865836e17e33d61635",
+   "bytes": 1054
+  },
+  {
+   "path": "src/app/experimentDatasetRepository.ts",
+   "sha256": "444b1ad38bb5cee20831e576962b28c048fda6cb0d49c578a25bf29b9a9f6078",
+   "bytes": 627
+  },
+  {
+   "path": "src/app/layout/AppLayout.test.tsx",
+   "sha256": "ad962efae27e35eb38457b63b3da3747ff5e89118e49395ec8e84c932fdf4482",
+   "bytes": 3319
+  },
+  {
+   "path": "src/app/layout/AppLayout.tsx",
+   "sha256": "b7bf2601d0cbc932654b0c0606c985806a3ed30ba963e4649ba771bffe911ba1",
+   "bytes": 5791
+  },
+  {
+   "path": "src/app/layout/PageHeader.tsx",
+   "sha256": "7a8e61d0a83d8101b2e402dd48b94aa2236e7ee484bee6449f667646c22bab07",
+   "bytes": 611
+  },
+  {
+   "path": "src/app/libraryStore.ts",
+   "sha256": "1a48fac22d66232d59b0424449ee1032d71587fb58cdace66330b99306e8c2ef",
+   "bytes": 932
+  },
+  {
+   "path": "src/app/pages/CalculatorPage.tsx",
+   "sha256": "7fbdf4d3f1d1851ee7e2cbf73d1780b5ae5b019a2be9ba9e81d001961ded1fd9",
+   "bytes": 373
+  },
+  {
+   "path": "src/app/pages/DataSourcesPage.tsx",
+   "sha256": "350cc54e3cb3054039f3eaa3b8df68ec1981ebfa3630ee070c21838003b687cc",
+   "bytes": 673
+  },
+  {
+   "path": "src/app/pages/DrugDetailPage.tsx",
+   "sha256": "877163366d4759852bb3a8adb585b877fb5c32d193dffb2ba023b31bd2c3142b",
+   "bytes": 503
+  },
+  {
+   "path": "src/app/pages/DrugLibraryPage.tsx",
+   "sha256": "2fe1ef5114eb28377c24bb5c2b3a10722ddf75174d85f26ff7d57ca8e7409e8d",
+   "bytes": 438
+  },
+  {
+   "path": "src/app/pages/DrugNewPage.tsx",
+   "sha256": "83da30324ec07b015c926b42864be8fc8920bd41543a82d99408452e38aa4f31",
+   "bytes": 1405
+  },
+  {
+   "path": "src/app/pages/ExperimentalDatasetsPage.tsx",
+   "sha256": "c16c7fb5d0f26923253186e6dd0048916025eea9b564f14f9bdf127e515e6764",
+   "bytes": 453
+  },
+  {
+   "path": "src/app/pages/ImportExportPage.tsx",
+   "sha256": "fcf7323afab5a7238f65ae7b63cad950b2ac70abbb557871c022b038a7b623c2",
+   "bytes": 564
+  },
+  {
+   "path": "src/app/pages/NotFoundPage.tsx",
+   "sha256": "a53940d38d137d3e8d3d11f68ddc42fbf4fe472b13d65ab95506aab1d80b97ef",
+   "bytes": 505
+  },
+  {
+   "path": "src/app/pages/SettingsPage.test.tsx",
+   "sha256": "c7f71cdf60fe38748ff45af9bdbc7f4fa62060dd9b0d212823b87c2448a6fbee",
+   "bytes": 10216
+  },
+  {
+   "path": "src/app/pages/SettingsPage.tsx",
+   "sha256": "05c663250ac2acb9c8f2eb38a6a777c748b31663371bc92213cbf0808efee075",
+   "bytes": 22464
+  },
+  {
+   "path": "src/app/pages/SimulationPage.tsx",
+   "sha256": "d6282a2aac9f1d5d1ec937b540943fe2b55e53a59546faf73d3e1575fe4a7aa5",
+   "bytes": 814
+  },
+  {
+   "path": "src/app/preferencesStore.ts",
+   "sha256": "3626d64cd6562a286830e898c53964341b8b1fd299e012757a20fe88a81302e1",
+   "bytes": 1282
+  },
+  {
+   "path": "src/app/routes.tsx",
+   "sha256": "c77d6d2a061e576001ebdd8fa0ddf5813a1d5b3abcbcd414b0c7e1c00736c8ae",
+   "bytes": 1728
+  },
+  {
+   "path": "src/app/scenarioRepository.ts",
+   "sha256": "62a71e2859c0a41c6b568b252289432329e6f78dcaf81a0256ac3d7401466956",
+   "bytes": 704
+  },
+  {
+   "path": "src/components/charts/curveAdapter.test.ts",
+   "sha256": "580f50a9bdf389ec70f557a9685e5b0db06a1073f0400d116415b68a93a77f9c",
+   "bytes": 5423
+  },
+  {
+   "path": "src/components/charts/curveAdapter.ts",
+   "sha256": "391a0ba86da2e3bf283d71d36ee0e0d8951045986975462fca9d475c43e53707",
+   "bytes": 3095
+  },
+  {
+   "path": "src/components/charts/CurveChart.tsx",
+   "sha256": "51f7796a3a8a99e60b77575758376f31155268e83ce1bd56b4caf5aa8af473e1",
+   "bytes": 1178
+  },
+  {
+   "path": "src/components/charts/experimentalDatasetAdapter.test.ts",
+   "sha256": "fd393bb678026732737867804b2332a5c3fe2829a99e0cae64b4cd18819f1030",
+   "bytes": 3514
+  },
+  {
+   "path": "src/components/charts/experimentalDatasetAdapter.ts",
+   "sha256": "bc2f4cbc7380536ffd29812cf0532bff57ebb9b258c813389f3560200fda5df3",
+   "bytes": 6461
+  },
+  {
+   "path": "src/components/charts/ExperimentalDatasetChart.tsx",
+   "sha256": "0b74b6d8a0e605c4ed59a16838df39c30c54e04342543b4b353ac1cf988578c7",
+   "bytes": 3882
+  },
+  {
+   "path": "src/components/charts/ExperimentalFitProfileChart.test.tsx",
+   "sha256": "5ae464688f28373b086b97b353ed1b183459c27fda169ee46b94e5b5f902a1e9",
+   "bytes": 3715
+  },
+  {
+   "path": "src/components/charts/ExperimentalFitProfileChart.tsx",
+   "sha256": "f973417ecdfe6284d1054adb8f8c26765f8ce8c8ba0801cb8eeec307ada8d7d4",
+   "bytes": 4451
+  },
+  {
+   "path": "src/components/charts/ExperimentalFitResidualChart.test.tsx",
+   "sha256": "7ead4d41bdeaa67ee3f67fee29e4c77fed1d85f67f1f66b5edf363fc92fff30b",
+   "bytes": 2915
+  },
+  {
+   "path": "src/components/charts/ExperimentalFitResidualChart.tsx",
+   "sha256": "07bef43ba3d6db69eb25ac955aa1a2b3894d4aaa1d96848dd2142532bcaa25f7",
+   "bytes": 3853
+  },
+  {
+   "path": "src/components/charts/ExperimentalFitResidualVsFittedChart.test.tsx",
+   "sha256": "52c250efd3b681f03b30ac017b25c05a463cea9238e3be31d8ef71b315a1bd6c",
+   "bytes": 4008
+  },
+  {
+   "path": "src/components/charts/ExperimentalFitResidualVsFittedChart.tsx",
+   "sha256": "6bb07aa53308afae84cc45638f9d90717e34d2dbc6f81c980e486af4d92a4e8a",
+   "bytes": 4257
+  },
+  {
+   "path": "src/components/charts/simulationAdapter.infusionRate.test.ts",
+   "sha256": "72cedbaa04ab807394ab11481054f31dfaf58698bd68bcd7e34017075c6af64d",
+   "bytes": 6506
+  },
+  {
+   "path": "src/components/charts/simulationAdapter.test.ts",
+   "sha256": "6286a66a37c74529c4154777832b546add22263e55f7b25b5800b13e3a2a0f3a",
+   "bytes": 14915
+  },
+  {
+   "path": "src/components/charts/simulationAdapter.ts",
+   "sha256": "2492372bb0826fee19f1c098ec72e885c0fdaeebaded8f693d1de685e61f1160",
+   "bytes": 22595
+  },
+  {
+   "path": "src/components/charts/SimulationChart.tsx",
+   "sha256": "90db0b77bf68904cc9957b4a5c0e7c193b9f2d04b917683f93399ab0e5fc2cf4",
+   "bytes": 7071
+  },
+  {
+   "path": "src/components/scientific/notation.test.ts",
+   "sha256": "a41e41941b546f5f27c5adb9e21fcdf2c597acec33ee67ba70202fcbb0f29036",
+   "bytes": 5152
+  },
+  {
+   "path": "src/components/scientific/notation.ts",
+   "sha256": "3cc647e4b91c2298543de81b751cf5c47c660b308217577cc9e5d2d29552754b",
+   "bytes": 13108
+  },
+  {
+   "path": "src/components/scientific/ParameterLabel.test.tsx",
+   "sha256": "4712bfd1841dd8035be6df5a2551e8523999e4552ac0311a9ff8dfd8971607b6",
+   "bytes": 3369
+  },
+  {
+   "path": "src/components/scientific/ParameterLabel.tsx",
+   "sha256": "e7ec8e7d19fe2e43697f20812a7db6e43935c847e59b4bc580726f6203e0f6d6",
+   "bytes": 1502
+  },
+  {
+   "path": "src/components/scientific/ScientificText.test.tsx",
+   "sha256": "b05d6723f494c4d81fc52b711bb6bebb52767b9b2bc10ca6640db7cf9040e8ee",
+   "bytes": 2749
+  },
+  {
+   "path": "src/components/scientific/ScientificText.tsx",
+   "sha256": "59c083ff6b7e080b75abf881c882e02bb6e36761cd005f1285a18565c189a692",
+   "bytes": 1913
+  },
+  {
+   "path": "src/components/ui/alert.tsx",
+   "sha256": "f986c3f61d0e744794ccaf4aac68f9182d245ddfab8c4110dcbdea0fc296d0a7",
+   "bytes": 2113
+  },
+  {
+   "path": "src/components/ui/badge.tsx",
+   "sha256": "4490138269d16655acbf103d933adb207e17cd5c1a3a2df4bdb058e879771d4e",
+   "bytes": 1903
+  },
+  {
+   "path": "src/components/ui/button.tsx",
+   "sha256": "9066895fd6820ee650075b75be3ebdb32f1dc779d6b815c88cc71b6c285f56ed",
+   "bytes": 3441
+  },
+  {
+   "path": "src/components/ui/card.tsx",
+   "sha256": "d37a9e3f6ea189478356feb626b1f0f0f50a59421add9ed17f6ee5c78b18fb36",
+   "bytes": 3141
+  },
+  {
+   "path": "src/components/ui/input.tsx",
+   "sha256": "4d646f507aa57999bd4e32460674f9537248cd40657fc3f06ec3f983d64d8813",
+   "bytes": 976
+  },
+  {
+   "path": "src/components/ui/label.tsx",
+   "sha256": "32f7845142f5b792e978a5c1bbb9b95ae5dddb41e552715ad7430804b3d44db0",
+   "bytes": 603
+  },
+  {
+   "path": "src/components/ui/select.tsx",
+   "sha256": "0aaa1c2074580db55c517890ca9e86dcc2c238ffc93e1513aac7be7fd1a781fd",
+   "bytes": 6844
+  },
+  {
+   "path": "src/components/ui/separator.tsx",
+   "sha256": "54aef1b748d897282cba455f7d5f0be658e21be68e36c57ea1753ec3cc36d340",
+   "bytes": 661
+  },
+  {
+   "path": "src/components/ui/table.tsx",
+   "sha256": "38658ee69e18723d6d94f16cb737e2c04c6e284513876b58a9be69241d70206e",
+   "bytes": 2916
+  },
+  {
+   "path": "src/components/ui/tabs.tsx",
+   "sha256": "d8a0bda5ecb530a5675076a0c31c0246466dac8d9f4c26e7d365d7b001023c05",
+   "bytes": 3651
+  },
+  {
+   "path": "src/components/ui/textarea.tsx",
+   "sha256": "dc274a7af0c84382d6777a404a7422b847b1b5bd8548e54d8b1308b14c9e812a",
+   "bytes": 849
+  },
+  {
+   "path": "src/components/ui/tooltip.tsx",
+   "sha256": "2b2cd8bf0ffbe858541563944b095c91b56aa8d95146f40be555fda08c95ea34",
+   "bytes": 2157
+  },
+  {
+   "path": "src/data/db/database.test.ts",
+   "sha256": "ec3dc088391fc4866aa27d11fa3fabe5d68f1b3447a2d6a32730210d10b60dbc",
+   "bytes": 15787
+  },
+  {
+   "path": "src/data/db/database.ts",
+   "sha256": "9730813e0ee86ed93fd4c3f5723c4394218e3e9261d968fea903a426579ca4c1",
+   "bytes": 6964
+  },
+  {
+   "path": "src/data/id.ts",
+   "sha256": "917eb1ce44b721d31eca9618f44f4875ee094e72fcd50a36fb0f6283517ec6c8",
+   "bytes": 1101
+  },
+  {
+   "path": "src/data/import/importPipeline.test.ts",
+   "sha256": "1c2422ea0bbe62b5c8f819e3f574a47d2325de80a27ad4119760a1a2f54bbfe6",
+   "bytes": 16694
+  },
+  {
+   "path": "src/data/import/importPipeline.ts",
+   "sha256": "ce3fa7a07a09ff99d7055aa0c9a3c7cb129beea44fa8bdbab6312f63a51c6c49",
+   "bytes": 14496
+  },
+  {
+   "path": "src/data/mappers/npslDocument.test.ts",
+   "sha256": "0cac770f6c6df95bae2a3629428b359a99489e91d07b29ecf81a5190f6a8fc29",
+   "bytes": 10273
+  },
+  {
+   "path": "src/data/mappers/npslDocument.ts",
+   "sha256": "8841e1d336b005b2c1fdca19c1cb99eb31e06995d671cf50dda15d4cce3e61a4",
+   "bytes": 3741
+  },
+  {
+   "path": "src/data/mappers/records.test.ts",
+   "sha256": "c31c3d854a230b4337031c86d85f2cc19ba4f18954ca760026535ae9702bf586",
+   "bytes": 14193
+  },
+  {
+   "path": "src/data/mappers/records.ts",
+   "sha256": "c3e2e2db0de7ae1d750d80067dae138efbbf6d00ff12962ae2c8c55ff8db21bb",
+   "bytes": 27407
+  },
+  {
+   "path": "src/data/mappers/sourceRecords.test.ts",
+   "sha256": "616bd6e195cc83ed624ede0ca91ebbb1acdcf34577d77d488c7dde9122cf78fa",
+   "bytes": 13054
+  },
+  {
+   "path": "src/data/npex/npex.test.ts",
+   "sha256": "a9e55c1b93bf2bcd5e6520dd35e86edb079a766109e9d721d22f8ee9c38a13f9",
+   "bytes": 17462
+  },
+  {
+   "path": "src/data/npex/npex.ts",
+   "sha256": "e9bc707855d1624faef9998a7fde4c112e824f7c04fca1840ed266c0730f8ed8",
+   "bytes": 14367
+  },
+  {
+   "path": "src/data/recovery/archive.test.ts",
+   "sha256": "a50df90f96b95a145110ae61ed1a930ad9070bbe3dbdc20aff47e6f4787e6f7e",
+   "bytes": 31721
+  },
+  {
+   "path": "src/data/recovery/archive.ts",
+   "sha256": "fbe1bfe9bdca9f232d907b1931044d6735137449b03efee1f86fc9855b3410bd",
+   "bytes": 36293
+  },
+  {
+   "path": "src/data/recovery/duplicateKeys.test.ts",
+   "sha256": "911cc540c20e7816cd24a2126d1c62d41bfb79603c779d1d2b07c71f3c194057",
+   "bytes": 6258
+  },
+  {
+   "path": "src/data/recovery/duplicateKeys.ts",
+   "sha256": "e25ffbdbb6377100e9a53e11d14be7ce18fa524468c2d0a7959f8fc51ade44af",
+   "bytes": 7421
+  },
+  {
+   "path": "src/data/recovery/fidelity.test.ts",
+   "sha256": "ee85d4d80c64af68bf6cca7ec8bcfb5329558d5a77fa8fbfc61a781f7d440c08",
+   "bytes": 15863
+  },
+  {
+   "path": "src/data/recovery/fidelity.ts",
+   "sha256": "a96f349b808033eda1f570fc9c5bc6b1b74c4acfb3053af492793f93f009a00f",
+   "bytes": 23889
+  },
+  {
+   "path": "src/data/recovery/format.ts",
+   "sha256": "a6c41a087215a0a370685241e9d47ea043b9d79b97f9d5efc5fce43e8dd870ad",
+   "bytes": 7580
+  },
+  {
+   "path": "src/data/repositories/dexieDrugRepository.recovery.test.ts",
+   "sha256": "6a5e5cf2374f4ec45804863f05406bfe38f13ed040b6fe512c5266ba31e26f6a",
+   "bytes": 34939
+  },
+  {
+   "path": "src/data/repositories/dexieDrugRepository.sourceRecords.test.ts",
+   "sha256": "077b2000dfb32743fba8500af9e2fd202bcad4a4ca9562bf409718f5c4d9d1b5",
+   "bytes": 13612
+  },
+  {
+   "path": "src/data/repositories/dexieDrugRepository.test.ts",
+   "sha256": "46d44afcea726cb9768e3567b88268831190826520bd5c69129c83061071212f",
+   "bytes": 88990
+  },
+  {
+   "path": "src/data/repositories/dexieDrugRepository.ts",
+   "sha256": "9159d11663a6ada9697bb5b0116ff73482d6d6b9b3b43307456a9f8893780e0b",
+   "bytes": 30541
+  },
+  {
+   "path": "src/data/repositories/dexieExperimentalDatasetRepository.test.ts",
+   "sha256": "07f86adc98fe0450ea65156970ea923e6a2157f7a57f28809fcb2c2ecac27cff",
+   "bytes": 18623
+  },
+  {
+   "path": "src/data/repositories/dexieExperimentalDatasetRepository.ts",
+   "sha256": "105403e8c4de1d508c32cbfc745aa11139f5f2818fdc4af5811910c94cf16c96",
+   "bytes": 15417
+  },
+  {
+   "path": "src/data/repositories/dexieScenarioRepository.test.ts",
+   "sha256": "25458d4c030dc09af93323713f539a563c8e07088cf9b2e977a75cd0637837a5",
+   "bytes": 26498
+  },
+  {
+   "path": "src/data/repositories/dexieScenarioRepository.ts",
+   "sha256": "b5d928e6dd28c1a8094476e260465bb7f3bf017294b6ec4115541a935bd78ce0",
+   "bytes": 8678
+  },
+  {
+   "path": "src/data/repositories/dexieSourceDataRepository.test.ts",
+   "sha256": "0e3dfc8b5f6ecf6f99f217f325d78bf139e6510048cfb8f8181a1653463100bb",
+   "bytes": 28778
+  },
+  {
+   "path": "src/data/repositories/dexieSourceDataRepository.ts",
+   "sha256": "cccc29ac6fa9f264d7682f1664792723b2e446d5c33bc347495840705eacb0a5",
+   "bytes": 16025
+  },
+  {
+   "path": "src/data/repositories/experimentalDatasetRecovery.test.ts",
+   "sha256": "9ba16183126bc929add7187a9d1e9ac0935443a082325d8715ed4043d06378a7",
+   "bytes": 12362
+  },
+  {
+   "path": "src/data/repositories/experimentalDatasetRepository.ts",
+   "sha256": "b10ed433e66d8152769da4fe3d658f9563dfe7ce5776d22c20dee05f23c923f2",
+   "bytes": 3226
+  },
+  {
+   "path": "src/data/repositories/repository.ts",
+   "sha256": "71bece981e87d79793ae497ddfab36e46a037391d7defc7be9af6826d33a3d65",
+   "bytes": 9642
+  },
+  {
+   "path": "src/data/repositories/scenarioRepository.ts",
+   "sha256": "67172421d2c771126c0da88905fbc2627d021ad47e960404c66ba4e48cd046e7",
+   "bytes": 3463
+  },
+  {
+   "path": "src/data/repositories/sourceDataRepository.ts",
+   "sha256": "bcbfa5d68f51a45f7bd18893fea4590aa46c96cd12707446e5b6c94b1b66a8c2",
+   "bytes": 7538
+  },
+  {
+   "path": "src/data/schemas/experimentalDatasets.test.ts",
+   "sha256": "a5c396688015c40b0b02af0b4dc089d7fc3825a1df7e2f3cd674008fcd4e7a96",
+   "bytes": 7464
+  },
+  {
+   "path": "src/data/schemas/experimentalDatasets.ts",
+   "sha256": "28b1d4d3954cb8d70f7d20cc79b312cc1bf532970ddc071e48e3e74ff9f51f8a",
+   "bytes": 11461
+  },
+  {
+   "path": "src/data/schemas/npsl.test.ts",
+   "sha256": "73ba2bcd01ccbf781aa1083eae6433f1348c3ac690fff09cb723cbc2e72fc485",
+   "bytes": 21862
+  },
+  {
+   "path": "src/data/schemas/npsl.ts",
+   "sha256": "eafc6d325e19de113db58cf61763b1801cef3ab7eaee8a73278b45fec52a7a84",
+   "bytes": 20678
+  },
+  {
+   "path": "src/data/schemas/scenarios.ts",
+   "sha256": "e0e491c00cde2c6060826d440943e03570272636cf79530d98e51cf647d5705a",
+   "bytes": 3529
+  },
+  {
+   "path": "src/data/schemas/sources.test.ts",
+   "sha256": "13ecd5f475ab5e757846583c374bee56b45cb529be84b16c3e8798011905ffc7",
+   "bytes": 5307
+  },
+  {
+   "path": "src/data/schemas/sources.ts",
+   "sha256": "d70dc92913feafe8d6618a4d59dbc9f3fe3c9bdaa45c50d760ad8da97d5ce33c",
+   "bytes": 8397
+  },
+  {
+   "path": "src/data/sources/chembl.test.ts",
+   "sha256": "4cbe0ba6809061325af10f8ec104bb51260d99e77752f44457d0c1dc3f7482fc",
+   "bytes": 18909
+  },
+  {
+   "path": "src/data/sources/chembl.ts",
+   "sha256": "eba16d0d49c479e93cf4510ce03ba62e690d6fa633e79d9fa29baed4677f9dac",
+   "bytes": 20633
+  },
+  {
+   "path": "src/data/sources/http.test.ts",
+   "sha256": "6258fe9daf7f3a80ff87e676b4e809ad2c22d7527f2aa5038ca500b9f1460356",
+   "bytes": 14628
+  },
+  {
+   "path": "src/data/sources/http.ts",
+   "sha256": "aea5914caca423d426a2c3542970bc9301be04b8f8409378f10f3997428a36b9",
+   "bytes": 10423
+  },
+  {
+   "path": "src/data/sources/limiter.test.ts",
+   "sha256": "4336c7100b020575f120cb8776588d623aa27a6d77e4fe11c7f9a8775c1900b0",
+   "bytes": 7654
+  },
+  {
+   "path": "src/data/sources/limiter.ts",
+   "sha256": "aa4d03e9fc5fb61bea78aafd7342edc60a17bc39681d0f584e054a39ad355d17",
+   "bytes": 6768
+  },
+  {
+   "path": "src/data/sources/normalize.ts",
+   "sha256": "39568a1f6954188416331d5b6c62ffa2555f39571d076b5373b7adfbb3c6b6f9",
+   "bytes": 1684
+  },
+  {
+   "path": "src/data/sources/pubchem.test.ts",
+   "sha256": "0b2a926853330b580dadea4f0193c5a2b0a9c6d18debe0763b33e30de3bc1ec7",
+   "bytes": 17126
+  },
+  {
+   "path": "src/data/sources/pubchem.ts",
+   "sha256": "6ebe57a3cbf352d9f7f97ba32628f49e4833a4cecbe911c94f24a0bd45258c2d",
+   "bytes": 12241
+  },
+  {
+   "path": "src/data/sources/registry.ts",
+   "sha256": "f98e7e5c8ef4478fd49d9846a945f248d938aafc83eaabcfa15c6650fe0d97a5",
+   "bytes": 1889
+  },
+  {
+   "path": "src/data/sources/types.ts",
+   "sha256": "fdf53098ba593baeaa6197d56ad9efe11e18b084fb7ad981527bfdb2abb4337b",
+   "bytes": 6041
+  },
+  {
+   "path": "src/domain/drug/drug.ts",
+   "sha256": "15b6f833b43734c2f773f87fc680f479b9f39d109810b2f783a8c8a53f90ee9b",
+   "bytes": 8442
+  },
+  {
+   "path": "src/domain/drug/source-data.test.ts",
+   "sha256": "964c08c395853ec83d01e952426042a53438439cd8f923f6c393ffdea4805c51",
+   "bytes": 5914
+  },
+  {
+   "path": "src/domain/drug/source-data.ts",
+   "sha256": "6cbbc0ccdd0c01b97c63e0e06653bf93dad0eb0853f23434dbbf512380a9154d",
+   "bytes": 6629
+  },
+  {
+   "path": "src/domain/experiments/bounded-minimize.ts",
+   "sha256": "9d9c6cecc2b2aed0c520857e202a715a013526885d8fe2de7a1af51bd458a469",
+   "bytes": 1899
+  },
+  {
+   "path": "src/domain/experiments/censored-concentration.test.ts",
+   "sha256": "f33f2fdf4d4133f34293b5911a14bc6e0323df1d773152378d556c1139823672",
+   "bytes": 6911
+  },
+  {
+   "path": "src/domain/experiments/dose-dependent-nca.test.ts",
+   "sha256": "11232e4d1e0ca169a4cac48fa8693affb7470751446969ff9b28e3ea3c7c2f46",
+   "bytes": 18968
+  },
+  {
+   "path": "src/domain/experiments/dose-dependent-nca.ts",
+   "sha256": "15dafd790503d687d082a6dd189248b1a4f0c3b7d3c9fe7b16a0a01a3a8be270",
+   "bytes": 38083
+  },
+  {
+   "path": "src/domain/experiments/experimental-dataset.test.ts",
+   "sha256": "02da07b5d446d35892fd301a97771a9cb398de8f9966e105c22e045f09e9cc41",
+   "bytes": 8265
+  },
+  {
+   "path": "src/domain/experiments/experimental-dataset.ts",
+   "sha256": "986aa25be1e25a0182e58aa404ed4ca31c076be8a602575a7839c408b3d89393",
+   "bytes": 27882
+  },
+  {
+   "path": "src/domain/experiments/interval-auc.test.ts",
+   "sha256": "1b3730f06e2c41a112f1ce8f53fd6d9969f9da9781c151ac2eaa1a4761860df1",
+   "bytes": 14560
+  },
+  {
+   "path": "src/domain/experiments/interval-auc.ts",
+   "sha256": "6c63949c15bfd865f508bbbe0d7b5544773abaf6a1b0232444a5654c33c297a4",
+   "bytes": 23544
+  },
+  {
+   "path": "src/domain/experiments/interval-exposure-metrics.test.ts",
+   "sha256": "2612b5decbe674a9a98a4b2d44f1a879b7b55e6b300aad3f7b6d14b3477c408a",
+   "bytes": 16323
+  },
+  {
+   "path": "src/domain/experiments/interval-exposure-metrics.ts",
+   "sha256": "fec373cf21af15aef3e39622c993056c393def1bf8c3cfc2d60c98a64995262f",
+   "bytes": 37022
+  },
+  {
+   "path": "src/domain/experiments/mono-exponential-baseline-fit.test.ts",
+   "sha256": "717fab2248bbf11c2c7059dd7ada4fa44048fc1b42b7e0b39a6a25bd2338a165",
+   "bytes": 8889
+  },
+  {
+   "path": "src/domain/experiments/mono-exponential-baseline-fit.ts",
+   "sha256": "203e6dd25f8e19fb40858413bfe0e9499324dc97f77615a630773a672d52ae64",
+   "bytes": 14346
+  },
+  {
+   "path": "src/domain/experiments/mono-exponential-fit-diagnostics.test.ts",
+   "sha256": "7714e51216d5af25c54ea1e7206c7003d9b1d3dd811953565abc4374a375db9a",
+   "bytes": 3320
+  },
+  {
+   "path": "src/domain/experiments/mono-exponential-fit-diagnostics.ts",
+   "sha256": "540b13bb0891b9b45432940be66e2ae867f45479b71af6d18664afafef2cfc41",
+   "bytes": 6739
+  },
+  {
+   "path": "src/domain/experiments/mono-exponential-fit.test.ts",
+   "sha256": "819aa90e7f190c6a804edf2be7b74a765b086381ca21735c6a85858fc1625f1d",
+   "bytes": 14458
+  },
+  {
+   "path": "src/domain/experiments/mono-exponential-fit.ts",
+   "sha256": "ad58e08b555c086cf27dbaa9f7ac7d9fbce6ae7829a17ddaaf76e15ec4dcb1c6",
+   "bytes": 18707
+  },
+  {
+   "path": "src/domain/experiments/mono-exponential-model-comparison.test.ts",
+   "sha256": "9de775483a68ca0bb11b2f2f0f598c3adb010720a34b13dc98a441d07f88d101",
+   "bytes": 13141
+  },
+  {
+   "path": "src/domain/experiments/mono-exponential-model-comparison.ts",
+   "sha256": "eaf6a2ff46844c6a9ef084d5f431035cd38f8ee2c7c28c63f9766a7400739102",
+   "bytes": 16829
+  },
+  {
+   "path": "src/domain/experiments/mono-exponential-profile.test.ts",
+   "sha256": "13fb509b7b798d65ae1e375e33b65addc68e60e6b8774c401a889d99f372aedd",
+   "bytes": 16388
+  },
+  {
+   "path": "src/domain/experiments/mono-exponential-profile.ts",
+   "sha256": "e778c5ea77296540fdcb10d1f659ee4e0004b03645164ffb52c1c137bf2e8cb1",
+   "bytes": 23496
+  },
+  {
+   "path": "src/domain/experiments/nca.test.ts",
+   "sha256": "9a8842f2f0b28540216e8a85f480715fe9fe59418ce5eda3a88545a02ad8b071",
+   "bytes": 19688
+  },
+  {
+   "path": "src/domain/experiments/nca.ts",
+   "sha256": "8a96c02f62e1818799f4d5e46b389245699547750bdba12d7c9cfe4baf186eb1",
+   "bytes": 31478
+  },
+  {
+   "path": "src/domain/experiments/proportional-variance-comparison.test.ts",
+   "sha256": "93868a65647194a87b3a54c9eefa693eec8b64c644658056aca08ca0a93c7de0",
+   "bytes": 9349
+  },
+  {
+   "path": "src/domain/experiments/proportional-variance-comparison.ts",
+   "sha256": "dd79eb6556bf988efcb7baa02a381bfb5081193f00dacda0edc68570815a6b9c",
+   "bytes": 11325
+  },
+  {
+   "path": "src/domain/experiments/proportional-variance-fit.test.ts",
+   "sha256": "784df620423b7683ed09c14da7749884e0ac41899aa2f65cc12ed70407263cf0",
+   "bytes": 18612
+  },
+  {
+   "path": "src/domain/experiments/proportional-variance-fit.ts",
+   "sha256": "ff487f121f9a9b221fbec26bc6877c65cd3c22851e81c6012c5ac38f4944baef",
+   "bytes": 34344
+  },
+  {
+   "path": "src/domain/experiments/residual-structure.test.ts",
+   "sha256": "4c807f5ca94a23abf1a16ae3b1031e3d271414de7d091af648a548fb149d9d1f",
+   "bytes": 15314
+  },
+  {
+   "path": "src/domain/experiments/residual-structure.ts",
+   "sha256": "d1f706535b111ccd15f8087005af2aa6ee36c24e9cb8da5b8ce503b918cd2ddc",
+   "bytes": 21515
+  },
+  {
+   "path": "src/domain/experiments/sampling-coverage.test.ts",
+   "sha256": "3286f3fd85603b325d7039086e0fd5ec1457cc6dc62f0f41c4013fe66564b131",
+   "bytes": 19105
+  },
+  {
+   "path": "src/domain/experiments/sampling-coverage.ts",
+   "sha256": "8fccfa61e2d8d87060dca54c92cc14c16a56d13f985a364ab01e4dcf28e724c3",
+   "bytes": 22544
+  },
+  {
+   "path": "src/domain/experiments/steady-state-dose-nca.test.ts",
+   "sha256": "95a1d63451526b76172681f21fd6384939556f777c3081c0877afbf87941d5d0",
+   "bytes": 15488
+  },
+  {
+   "path": "src/domain/experiments/steady-state-dose-nca.ts",
+   "sha256": "bffdd527c1da2ee7ed8ed26f8aaf4590dd98d3eaa97bb32fada97d6e6c2875b6",
+   "bytes": 32258
+  },
+  {
+   "path": "src/domain/library/library.ts",
+   "sha256": "c5bce61d9c7629ba6b7b6c45cc69fcaeb8be2737e8061186b7adc1a91d3ad155",
+   "bytes": 1437
+  },
+  {
+   "path": "src/domain/pharmacology/scientific-value.ts",
+   "sha256": "f72e4276a792a62c73454a5118e53b38c5624d2cddd982d95db04e86d90ff2ba",
+   "bytes": 872
+  },
+  {
+   "path": "src/domain/pharmacology/unit-catalog.test.ts",
+   "sha256": "8821b1791cb732660bee14aeaeb800d34cf210b245e2fe6707db49552108927f",
+   "bytes": 7461
+  },
+  {
+   "path": "src/domain/pharmacology/unit-catalog.ts",
+   "sha256": "4318173b4c45f5d31bd3d0c74c022ba6e3eb59b0a0c985ea64eed15c1efd9789",
+   "bytes": 6851
+  },
+  {
+   "path": "src/domain/pharmacology/units.ts",
+   "sha256": "af737d9507aca4e2bbfb0df9299460ff234354b3987ae62ddba1738b32a7d970",
+   "bytes": 3793
+  },
+  {
+   "path": "src/domain/provenance/provenance.test.ts",
+   "sha256": "1b24574172a1d616a3d6a4076ab652f6dc0e08b228a95a0e24205e6eed1a185b",
+   "bytes": 1061
+  },
+  {
+   "path": "src/domain/provenance/provenance.ts",
+   "sha256": "65a7cd5aae2fcbff30a2656ff9b344ebd49c7c0d73f639698e3e767314b3d83f",
+   "bytes": 4352
+  },
+  {
+   "path": "src/domain/simulation/saved-scenario.ts",
+   "sha256": "8cb32fc6f014c5b0bd1d81260964ddde75c9c23ebb3340ad8d66f3dd68ce3563",
+   "bytes": 2269
+  },
+  {
+   "path": "src/domain/sources/attribution.ts",
+   "sha256": "e96c029fbb89cd218e2b03b12cf443c44e3ee07018f689240b5fcc706b78c49a",
+   "bytes": 1469
+  },
+  {
+   "path": "src/domain/sources/compound.ts",
+   "sha256": "0420a9030bee0c9071d7571b963a0337bc60bdae3053a607a3995fe161df88bb",
+   "bytes": 2792
+  },
+  {
+   "path": "src/domain/sources/observation.ts",
+   "sha256": "f632e442eac876e8ff79c5544a541e6f78d13e43f01e7005b0e7c37449ea5abe",
+   "bytes": 5695
+  },
+  {
+   "path": "src/engine/curve/log-y.test.ts",
+   "sha256": "dd8c1904da2b415a421474e15e23bba83bc347ed94db7b0bfd6c1c05c075c941",
+   "bytes": 6553
+  },
+  {
+   "path": "src/engine/curve/sampling.test.ts",
+   "sha256": "daab28f9f001752899ccb4fb9197375c525143f0405a17c8f3e9833c480f1e6e",
+   "bytes": 7932
+  },
+  {
+   "path": "src/engine/curve/sampling.ts",
+   "sha256": "f508dedf596ba24102922ac6621e806d9e427d0b1dd316383868edef1b7fb320",
+   "bytes": 6324
+  },
+  {
+   "path": "src/engine/dose-response/curve.test.ts",
+   "sha256": "dca7fed59a01db49ae1d118adc546f061a965dc23f219538575aac36e1f99839",
+   "bytes": 5250
+  },
+  {
+   "path": "src/engine/dose-response/curve.ts",
+   "sha256": "b24c88921045cc901677fcba03b2b2d44296d255582615dcb4be1ec2bbceb1a2",
+   "bytes": 2512
+  },
+  {
+   "path": "src/engine/dose-response/model.test.ts",
+   "sha256": "409b33311f623e7114bdead2164d091b0882fbc264cb4f311a1feeaf4f9106f2",
+   "bytes": 19676
+  },
+  {
+   "path": "src/engine/dose-response/model.ts",
+   "sha256": "0072d8936d7d3f30224c0be28a095e2f6a1273fe572b4285462374116ecc9d08",
+   "bytes": 11613
+  },
+  {
+   "path": "src/engine/index.ts",
+   "sha256": "451e02d539bae3a767d9590cff9286cc23150df0c1628b58e57e5ed670485e6c",
+   "bytes": 3786
+  },
+  {
+   "path": "src/engine/input.ts",
+   "sha256": "f7e447b1b833ec15afd64b689a97e5dd9abe3cbcfa2d3faeb44be17a67e716f3",
+   "bytes": 606
+  },
+  {
+   "path": "src/engine/numeric/decimal.test.ts",
+   "sha256": "ba57f12f957d055e616b14bbeb24df949fa6fd7a40bb512357fbbb512d11e933",
+   "bytes": 3097
+  },
+  {
+   "path": "src/engine/numeric/decimal.ts",
+   "sha256": "b4b27ca2a20607a581962c98b585a70c873dce5e28f966b9e9e54a4c4030ed5a",
+   "bytes": 5006
+  },
+  {
+   "path": "src/engine/occupancy/curve.test.ts",
+   "sha256": "067163c1b729b92d46d2b6f305a44694e0c197610779e8ec7af04092f323c59e",
+   "bytes": 4200
+  },
+  {
+   "path": "src/engine/occupancy/curve.ts",
+   "sha256": "eade91433b8f9712fa3865781f5b218204e51272f7cd007c86d0015ec76f5186",
+   "bytes": 2561
+  },
+  {
+   "path": "src/engine/occupancy/model.test.ts",
+   "sha256": "2ac9a5a9897a09cbb26f21bc741b1b816f12f1c054c4b01c3b8deb2662f0a70d",
+   "bytes": 11128
+  },
+  {
+   "path": "src/engine/occupancy/model.ts",
+   "sha256": "684ad1e99ba9d16d3e9093c7d2c969b7d1f7cb0cabf6468e6b1eac9737ac0a74",
+   "bytes": 5892
+  },
+  {
+   "path": "src/engine/pk/curve.test.ts",
+   "sha256": "e53451c60494b1b776fdfafbabebe37a19dba5706745c79d88d4286aa9d83afe",
+   "bytes": 6161
+  },
+  {
+   "path": "src/engine/pk/curve.ts",
+   "sha256": "cea013134eccc54a13c99498e31bf33b1c337a6ce2a586eea6cda4f0cf65e0da",
+   "bytes": 2589
+  },
+  {
+   "path": "src/engine/pk/model.test.ts",
+   "sha256": "42b89aad6c8269c86617994f83c7f5d26c3af85016560e9b8b9539c46518fbae",
+   "bytes": 16489
+  },
+  {
+   "path": "src/engine/pk/model.ts",
+   "sha256": "249a5c356081c4d359ff0e0ae30086c931f24b84bd522f7e56c89e3602509763",
+   "bytes": 9121
+  },
+  {
+   "path": "src/engine/registry.test.ts",
+   "sha256": "a7df57b36fa187c8be5e56ac0fb41de7e5508648701dfa19f836d685b306dfb4",
+   "bytes": 1836
+  },
+  {
+   "path": "src/engine/registry.ts",
+   "sha256": "a822182820c438cae5660ed5f966e473223b76d6aae56f2ae6d98c800bcff59f",
+   "bytes": 4870
+  },
+  {
+   "path": "src/engine/simulation/effect-site-integration.test.ts",
+   "sha256": "71495277ec5b644d1e5b184f64b978f9a5ee6ae72df903b1af98314be7555a4c",
+   "bytes": 17157
+  },
+  {
+   "path": "src/engine/simulation/effect-site-propagation.test.ts",
+   "sha256": "190ba20fafb7eb5752903fbbbf5b06e0d7910146ebc95139808f8de332dc1553",
+   "bytes": 16110
+  },
+  {
+   "path": "src/engine/simulation/effect-site-propagation.ts",
+   "sha256": "284c87cc3cc36ebc8bfaf1e98559c999567bb41c906bbde8e76feb9e81b2aedc",
+   "bytes": 8719
+  },
+  {
+   "path": "src/engine/simulation/effect-site.test.ts",
+   "sha256": "c691162dab517ef39744584dbbba01d761ec9eb7f5ca6ced60b2e750bd7272d9",
+   "bytes": 8956
+  },
+  {
+   "path": "src/engine/simulation/effect-site.ts",
+   "sha256": "c09569def44fc9c7af75ee1e560c62dd4bfe66f2df44353ea4e10b97b8391107",
+   "bytes": 12605
+  },
+  {
+   "path": "src/engine/simulation/events.test.ts",
+   "sha256": "764edff9950bd6e3560cd1da08fd6592a85b571e59ab60abfd48c64d62db039a",
+   "bytes": 12538
+  },
+  {
+   "path": "src/engine/simulation/events.ts",
+   "sha256": "1aa7471e7c60639d8b9c2499bf377834ad9c1dca91fac51198bb4e80cc337a26",
+   "bytes": 19930
+  },
+  {
+   "path": "src/engine/simulation/models/two-compartment-pk.test.ts",
+   "sha256": "13af18aac2e50539285fa8f0723bfa67826af8fc264f5ee1fd061d661e9c469b",
+   "bytes": 10847
+  },
+  {
+   "path": "src/engine/simulation/models/two-compartment-pk.ts",
+   "sha256": "71c1eca6fe22fce2d004393e1f88b2723644412ac0162961a30fda56287b22ca",
+   "bytes": 7946
+  },
+  {
+   "path": "src/engine/simulation/simulate.test.ts",
+   "sha256": "2f9b1115a479d24ff2c4320305360a910ae41cc227b8dd04f4c3874bec5ea5f1",
+   "bytes": 29618
+  },
+  {
+   "path": "src/engine/simulation/simulate.ts",
+   "sha256": "9f060ead8623a9ee3bc276b5277d504b9a06ae1ae393b6b8d4e2508dd91a6f81",
+   "bytes": 36159
+  },
+  {
+   "path": "src/engine/simulation/solver.test.ts",
+   "sha256": "bc3fe9be2df9346ea6695928375cf55645a640f70c15f771847d152e285e2533",
+   "bytes": 19760
+  },
+  {
+   "path": "src/engine/simulation/solver.ts",
+   "sha256": "9efe0553268c3e8536347cdcf2d517f1e5cdc0bf629b1f7608079b30a800b923",
+   "bytes": 28107
+  },
+  {
+   "path": "src/engine/simulation/types.ts",
+   "sha256": "adde0bee5bdd9e314403a3dc6af67daaf206bb2f8f66f94d945d71763c417ddb",
+   "bytes": 19434
+  },
+  {
+   "path": "src/engine/simulation/units.ts",
+   "sha256": "ec6cf6da1591705138c5a45958a98de49a418738cd792036f727fb6b6719ec1e",
+   "bytes": 5525
+  },
+  {
+   "path": "src/engine/trace/trace.ts",
+   "sha256": "135ce1f58005db193023b5b3c9f01ca763aab9272c766a85bc170eefd503e7a1",
+   "bytes": 683
+  },
+  {
+   "path": "src/engine/types.ts",
+   "sha256": "e8005562455f99aae204a94ee31913749eddb703732dcce0dcb8b546c6e1f80e",
+   "bytes": 7503
+  },
+  {
+   "path": "src/engine/units/units.test.ts",
+   "sha256": "e7841ae18c0ff86e96edf9583d2777ff450c998c8e58b60b7692d5997024a5ac",
+   "bytes": 6284
+  },
+  {
+   "path": "src/engine/units/units.ts",
+   "sha256": "cc9183898cf518e0cdee9b2be363e130e58b947896f94f8c5201eb82eb116aab",
+   "bytes": 4898
+  },
+  {
+   "path": "src/engine/validate/validate.ts",
+   "sha256": "163a5039c49f62e0caa56f3a93a1d56cbcfd7fac0656cc8002349e41e1c2db3d",
+   "bytes": 7551
+  },
+  {
+   "path": "src/features/calculator/CalculatorView.test.tsx",
+   "sha256": "93b5cd0604d18bfba9ef016c7cdab4921357f953bff28c941f3cb04aa743baf4",
+   "bytes": 8184
+  },
+  {
+   "path": "src/features/calculator/CalculatorView.tsx",
+   "sha256": "59ae55581f24e9442532a0690360f7682fe610b11fdcc8b2ad0acde694b3689a",
+   "bytes": 13997
+  },
+  {
+   "path": "src/features/calculator/components/CalculationTrace.test.tsx",
+   "sha256": "91cc28762df2844fc7f37a7f8fea0c408e66c0ba5546e268e818d35f43a2ea93",
+   "bytes": 3870
+  },
+  {
+   "path": "src/features/calculator/components/CalculationTrace.tsx",
+   "sha256": "f114e25b6f3cd73be229b734c4e1af75c50a4ed6ed99c7b1df97f575ff4b784a",
+   "bytes": 2100
+  },
+  {
+   "path": "src/features/calculator/components/ErrorPanel.tsx",
+   "sha256": "85b40e5135f6215039ced9fcbd0911e9292949b3c3cfd31b7f5f6b477ea53bf2",
+   "bytes": 1149
+  },
+  {
+   "path": "src/features/calculator/components/ParameterField.test.tsx",
+   "sha256": "e826336285bfc770faf9b46fc4573d46c64e7950bbe8990f2c5154f2d312104e",
+   "bytes": 8359
+  },
+  {
+   "path": "src/features/calculator/components/ParameterField.tsx",
+   "sha256": "4dd7c1ebb4d845879ac0f0204d0f56a58187c906a9e5ee143b57c1c8f7bb0df2",
+   "bytes": 8277
+  },
+  {
+   "path": "src/features/calculator/components/ProvenanceBadge.tsx",
+   "sha256": "215b187ad26175b2a843ec61cdafd9453d2c57c23f54a7ed174bd37531dbad86",
+   "bytes": 2332
+  },
+  {
+   "path": "src/features/calculator/components/ResultPanel.test.tsx",
+   "sha256": "f546e81b8528f2b113f851b6b953a2372c7b46acd503248b6ab21b666897042b",
+   "bytes": 8367
+  },
+  {
+   "path": "src/features/calculator/components/ResultPanel.tsx",
+   "sha256": "eef6d58c3c61b4bf2dd20ba2dc0ede460939f8d4de6b4dec1b08ff5f9fec7284",
+   "bytes": 6299
+  },
+  {
+   "path": "src/features/calculator/components/VisualizationPanel.test.tsx",
+   "sha256": "ac8c559f509ddd498843faaaebe05bc8383d9ff25e7774c4e1abfd8e14613641",
+   "bytes": 7518
+  },
+  {
+   "path": "src/features/calculator/components/VisualizationPanel.tsx",
+   "sha256": "4b0b183ac4474002999bed2948ea13bf4124a74e5b8675f71719dc86a86e617c",
+   "bytes": 10942
+  },
+  {
+   "path": "src/features/calculator/index.ts",
+   "sha256": "22b95ecadff174b3775a1cdb3f90dac6664d86ebc6bb06265b2dfe12c9fa8512",
+   "bytes": 134
+  },
+  {
+   "path": "src/features/calculator/modelAdapters.test.ts",
+   "sha256": "ce445767ea278087333ba98b591d481d94b72c9a1e3770fb1d90b54509b51701",
+   "bytes": 17370
+  },
+  {
+   "path": "src/features/calculator/modelAdapters.ts",
+   "sha256": "e901c537f1d3fa89f8c6efab29375a79197a299db042db28313cc11664305b0a",
+   "bytes": 16863
+  },
+  {
+   "path": "src/features/calculator/schemas.test.ts",
+   "sha256": "19db4bb3a264c48a8c616da894c3d9675db29819543312c0e9e0302ff9a6aa58",
+   "bytes": 6267
+  },
+  {
+   "path": "src/features/calculator/schemas.ts",
+   "sha256": "7f09289aac5fc771a873a77922f046c763f133adb4505ecfcacc9afea325f106",
+   "bytes": 6318
+  },
+  {
+   "path": "src/features/calculator/store.test.ts",
+   "sha256": "53987a0cbeae5516fd301e529ea856ead6c3703d0b70ee60996e1cb850649ad7",
+   "bytes": 31927
+  },
+  {
+   "path": "src/features/calculator/store.ts",
+   "sha256": "9a82655c34ccfa6722a1efb8e85c32d2abe5f4c10d7752609a592d691a56b06c",
+   "bytes": 15805
+  },
+  {
+   "path": "src/features/data-sources/DataSourcesView.test.tsx",
+   "sha256": "f284f215003839e1a2da2da39fbaa181e69eb88d16b7d94b7862a03491d23e72",
+   "bytes": 41370
+  },
+  {
+   "path": "src/features/data-sources/DataSourcesView.tsx",
+   "sha256": "363685f0fadfb97251e49e9d1f33860b1ede69cf315e1b68c8e62cff019c74a7",
+   "bytes": 28901
+  },
+  {
+   "path": "src/features/data-sources/delete-compound.test.ts",
+   "sha256": "077646b7e4ac0dc8c19c6e1d815fe5e1a09e21d8e5a73b5819078fe672f0d1bb",
+   "bytes": 14522
+  },
+  {
+   "path": "src/features/data-sources/import-to-library.test.ts",
+   "sha256": "ee859d565265178b646b1964b8be8a2334deda1a2a06ced3f69127ed1b86be1c",
+   "bytes": 24245
+  },
+  {
+   "path": "src/features/data-sources/index.ts",
+   "sha256": "36c48144b80483536d9ffeff2199d262d0f7d9e2cc8c6a6f07d461f0769e97b6",
+   "bytes": 53
+  },
+  {
+   "path": "src/features/data-sources/ObservationSummary.tsx",
+   "sha256": "6b162b8111d187c1067147cd2e8f13a5d80dada42442c636305061f2357b671d",
+   "bytes": 2941
+  },
+  {
+   "path": "src/features/data-sources/store.test.ts",
+   "sha256": "7a0e1ad9142b4906234ea1ac876b2c6438175b426ba1da0bc1ac6b5ed298c24b",
+   "bytes": 58742
+  },
+  {
+   "path": "src/features/data-sources/store.ts",
+   "sha256": "aab14cfaecf6f9cea1df0b1444c48b6001d9b58d20b613b101a75f5fc25ad372",
+   "bytes": 65765
+  },
+  {
+   "path": "src/features/data-sources/StoredDataPanel.tsx",
+   "sha256": "2c89b594f21f3efce39d6213f801726cc1ff457169ff4b886d48d430bc4fe107",
+   "bytes": 35619
+  },
+  {
+   "path": "src/features/drug-library/components/OriginBadge.tsx",
+   "sha256": "8934424a37e0fd613899e5bc034a58692d1c74d9946e9b86e9f37ae79c5e3aca",
+   "bytes": 892
+  },
+  {
+   "path": "src/features/drug-library/components/ProvenanceBadge.tsx",
+   "sha256": "43f9ebcd5175957e0fbe10e4f3a4c9b38db4bbfcf1e4506c789649c7658a5be3",
+   "bytes": 2327
+  },
+  {
+   "path": "src/features/drug-library/DrugDetailView.tsx",
+   "sha256": "a06736542211bc7002c47da8da4cfac9a8d3835e6f5cd3e927e432bf4385c019",
+   "bytes": 17609
+  },
+  {
+   "path": "src/features/drug-library/DrugForm.persistence.test.tsx",
+   "sha256": "94d0e3da3ad60513ac83bd74a4968334dea9c74de9d19e74c9bddc7bce65e6cf",
+   "bytes": 36643
+  },
+  {
+   "path": "src/features/drug-library/DrugForm.tsx",
+   "sha256": "5b07c850fa0ae9a07ec4ce5fde8b1dade3cf2f81f597cf354b6cddfe5af724eb",
+   "bytes": 39235
+  },
+  {
+   "path": "src/features/drug-library/DrugLibraryView.tsx",
+   "sha256": "c4edd54d517c1742e9e6a37f348d9f85d9980a51695eb5e970a0fb7913e38aa6",
+   "bytes": 6271
+  },
+  {
+   "path": "src/features/drug-library/DrugSourceData.test.tsx",
+   "sha256": "056f2efbe99c09d14e06af9e3200cad398b7908c3ba2023b9299fc533139fe3d",
+   "bytes": 11168
+  },
+  {
+   "path": "src/features/drug-library/DrugSourceData.tsx",
+   "sha256": "948a10674590cd6d602b6b1f63ca348b6b0e179ad85985b407ce5800ec721805",
+   "bytes": 11635
+  },
+  {
+   "path": "src/features/drug-library/sourceData.persistence.test.tsx",
+   "sha256": "fc062ab9ecf520ede1803d84a74cb9e880a2734f3de1b4eeb52814de19f7a950",
+   "bytes": 8091
+  },
+  {
+   "path": "src/features/drug-library/store.test.ts",
+   "sha256": "779cb494f57bfd1052ef3fd33bc8b5eacd0e4d05696657f9aaa1633f8e3a80a0",
+   "bytes": 26289
+  },
+  {
+   "path": "src/features/drug-library/store.ts",
+   "sha256": "b6df4a18f34bdf79b804c98ed90866c1626b93ee82ae6bb7f5f08325d5dc1343",
+   "bytes": 14674
+  },
+  {
+   "path": "src/features/drug-library/views.test.tsx",
+   "sha256": "a53be2e4a601a3e9185c574eb8dfe1c077a105482264eb7bc514be37482048f5",
+   "bytes": 69470
+  },
+  {
+   "path": "src/features/experiments/AdministrationSection.test.tsx",
+   "sha256": "ba18231392bd6e8f9128033d5fe02b21e59b246409602a26a3ad8386733267fb",
+   "bytes": 3405
+  },
+  {
+   "path": "src/features/experiments/AdministrationSection.tsx",
+   "sha256": "d239fc43972edcde87511201fe81b6eaef5a3bc4b696fa5e51bc9cc801f3933b",
+   "bytes": 21109
+  },
+  {
+   "path": "src/features/experiments/csvDataset.test.ts",
+   "sha256": "932d0c873fd0f18963afd7f7d019ca2729ea5ed08fe6185f4f292fad425623b7",
+   "bytes": 10306
+  },
+  {
+   "path": "src/features/experiments/csvDataset.ts",
+   "sha256": "5cb8a5b5dbfdf426bfa28a9b443301530479af64e1a9b95814147694f1780952",
+   "bytes": 17136
+  },
+  {
+   "path": "src/features/experiments/CsvDatasetImport.tsx",
+   "sha256": "90b38150e3fc6c1382a4791bb50f5511192334b3b73b04d8d50fb1fb11c4559c",
+   "bytes": 20002
+  },
+  {
+   "path": "src/features/experiments/DoseDependentNcaSection.tsx",
+   "sha256": "45483ef230fee3093fa6b42ddad7fc9ab7e5f448ea6c2e06a495ce46801994b0",
+   "bytes": 6815
+  },
+  {
+   "path": "src/features/experiments/DoseParameterTable.tsx",
+   "sha256": "2ca69fadc8d821f08b7d959d59f293f1d4bb9a885dc4b979d6932bc54fd6688a",
+   "bytes": 3152
+  },
+  {
+   "path": "src/features/experiments/ExperimentalDatasetsView.test.tsx",
+   "sha256": "7cb5be56174f40b6517d8ecf5b880a265aa05aaa05786c3c20590ceb72d5bc76",
+   "bytes": 59639
+  },
+  {
+   "path": "src/features/experiments/ExperimentalDatasetsView.tsx",
+   "sha256": "e05057e6b73d30e207ae79284367fcedfd2a44a3439105912a1f0218a68b4afc",
+   "bytes": 83640
+  },
+  {
+   "path": "src/features/experiments/IntervalExposureSummary.tsx",
+   "sha256": "ca551f84d7c21b7256302e54d99fae6a39d374c6c45b4949f1cb8283a073c03d",
+   "bytes": 12908
+  },
+  {
+   "path": "src/features/experiments/NcaCard.test.tsx",
+   "sha256": "3304f348b6ec07c77d93540f132f1257d5eac4bfaa583b2bf4f73c7ccc670125",
+   "bytes": 30413
+  },
+  {
+   "path": "src/features/experiments/NcaCard.tsx",
+   "sha256": "a3076fe05864193b9129ecd2b220ba1837d0eca8bd7c8d8deab7728dc83b00e0",
+   "bytes": 15531
+  },
+  {
+   "path": "src/features/experiments/NpexDatasetImport.tsx",
+   "sha256": "5b567376c78ccda858e9eae16888167b283322224b9530ab35cb5e8ea9650c01",
+   "bytes": 9773
+  },
+  {
+   "path": "src/features/experiments/RepeatedDoseNcaSection.tsx",
+   "sha256": "130b5afccf55b15c8c47c52c7943e7510339acecf1bc74d48d16f1209ea6307b",
+   "bytes": 16895
+  },
+  {
+   "path": "src/features/experiments/SamplingCoverageSummary.tsx",
+   "sha256": "177fb30f02f2f05214f49db4d4d7dc4fbfbe0c84411e8dfb26a741cf029ababf",
+   "bytes": 13322
+  },
+  {
+   "path": "src/features/experiments/useExperimentalDatasetLibrary.ts",
+   "sha256": "a46c8039b1a1f092becb9f993a14591d441261309d8332993b69da6f7fac0326",
+   "bytes": 7868
+  },
+  {
+   "path": "src/features/import-export/csv/csvColumnContract.test.ts",
+   "sha256": "adc90690e93cac004de6160c6cd0b63786e28c7fd986bb10c4ef84e911072c00",
+   "bytes": 30411
+  },
+  {
+   "path": "src/features/import-export/csv/csvExport.test.ts",
+   "sha256": "e6279e1afc37167de32290f5c9d2d1ca969729b56b5d849013ee3014db05960c",
+   "bytes": 9583
+  },
+  {
+   "path": "src/features/import-export/csv/csvExport.ts",
+   "sha256": "830ac63facb0c464871f669e70db03e84b0753e9b53b76f35c0f8622abccf0f6",
+   "bytes": 6946
+  },
+  {
+   "path": "src/features/import-export/csv/csvImport.test.ts",
+   "sha256": "3c7247d40e8c41eed5a928751b1cbb051ad8727c0d2a789cf129398eb613d84b",
+   "bytes": 23706
+  },
+  {
+   "path": "src/features/import-export/csv/csvImport.ts",
+   "sha256": "11e16c705a6bde87458701ca4f11303c7fdc01d09165bcf3e7dce784e27c9029",
+   "bytes": 26769
+  },
+  {
+   "path": "src/features/import-export/csv/params.ts",
+   "sha256": "e2fcc5cd6e19dfa7aa32fd13e5cda10381942a86341692ae7434d20bfb43e186",
+   "bytes": 3815
+  },
+  {
+   "path": "src/features/import-export/csv/parseCsv.test.ts",
+   "sha256": "a94ba53dee2b0618c0038afd580098735d5846d778c87b91b109117f82d5d84c",
+   "bytes": 4452
+  },
+  {
+   "path": "src/features/import-export/csv/parseCsv.ts",
+   "sha256": "9b71779d4f95793d81cba5f4a624e0eb524cadc4a525a198fdb44ec535130f1b",
+   "bytes": 5802
+  },
+  {
+   "path": "src/features/import-export/csv/writeCsv.test.ts",
+   "sha256": "1874a517e5a57b90f6e3ae9dbb0bf1deee4cd68e7ae2af6155961d398924404e",
+   "bytes": 4256
+  },
+  {
+   "path": "src/features/import-export/csv/writeCsv.ts",
+   "sha256": "bc3f1c07bc12ea77a68ab3f11c0ff1bb82b438e044f0d064550767fd2af5776b",
+   "bytes": 4156
+  },
+  {
+   "path": "src/features/import-export/CsvMappingCard.tsx",
+   "sha256": "ccaf127b03f401f3b8d9df02ab63862172b286386beef0b48277814be3d8efcc",
+   "bytes": 9118
+  },
+  {
+   "path": "src/features/import-export/ExportPanel.tsx",
+   "sha256": "926957f40de10826bd124eca4e8cf059dca56377a7e38e031784e914e1c826e3",
+   "bytes": 6524
+  },
+  {
+   "path": "src/features/import-export/fileIo.test.ts",
+   "sha256": "12c65a801d6efc26ebab770e562ad54e0492f0c9526558d368cf0d307b604630",
+   "bytes": 2202
+  },
+  {
+   "path": "src/features/import-export/fileIo.ts",
+   "sha256": "b16fa960a81895c1d63685b65cf39df4a4e250c69f08378e1b7e36f47f597050",
+   "bytes": 1786
+  },
+  {
+   "path": "src/features/import-export/ImportExportView.test.tsx",
+   "sha256": "36748281055942600506ec1ce02bf1afd055b8ad0c94c19d013d3d4fd168b7ee",
+   "bytes": 23020
+  },
+  {
+   "path": "src/features/import-export/ImportExportView.tsx",
+   "sha256": "d96093c5d25cd3652bf55b04ff364627b12e7db0a6845d8af42fb08f039e5724",
+   "bytes": 1853
+  },
+  {
+   "path": "src/features/import-export/ImportPanel.tsx",
+   "sha256": "fff578857c862c561528b0a3e92c0754a9b3a7eaeb3578cf47d6b063f514a059",
+   "bytes": 22143
+  },
+  {
+   "path": "src/features/import-export/index.ts",
+   "sha256": "2e2752b72e4f9f8349c0e050b02db03ba36c60d8993e433e9e96b8270976c31f",
+   "bytes": 55
+  },
+  {
+   "path": "src/features/import-export/RecoveryPanel.test.tsx",
+   "sha256": "0873b4732afc092514f50673296891711edb3569ff9031dc072004d6fa11e55b",
+   "bytes": 19782
+  },
+  {
+   "path": "src/features/import-export/RecoveryPanel.tsx",
+   "sha256": "397a2669c8a2f3f0ce611789a9cacfbebe7fbd6dcb2e6f39f44c9a6fdd355e3b",
+   "bytes": 21555
+  },
+  {
+   "path": "src/features/preferences/index.ts",
+   "sha256": "fb4cd6c613f0391ee6f3fbafc647a53e4c0db9d044cf9d6d139624e1575c434d",
+   "bytes": 103
+  },
+  {
+   "path": "src/features/preferences/schema.test.ts",
+   "sha256": "a4d5a600554e0d4ad2db45a687026f12bb5091128d96edcb3ff5df5edc67bf7f",
+   "bytes": 8967
+  },
+  {
+   "path": "src/features/preferences/schema.ts",
+   "sha256": "e7fd83f0265805488d1bcbf0f60b8970f1fa8065e27a34eb79d6ed37008d02c6",
+   "bytes": 8131
+  },
+  {
+   "path": "src/features/preferences/storage.test.ts",
+   "sha256": "46a14d86b449a7eaf9a3f09c537b9f6f8d0e5e48e8b4d466c5065805f2a10f1f",
+   "bytes": 4049
+  },
+  {
+   "path": "src/features/preferences/storage.ts",
+   "sha256": "d032d94b28d44b75a80458b99b27934e51632cd682918cf603b14020945a6908",
+   "bytes": 2602
+  },
+  {
+   "path": "src/features/preferences/store.test.ts",
+   "sha256": "81600eca6f2728782447b9941f93b76cedd04da95633b70351682e5f393c546e",
+   "bytes": 10749
+  },
+  {
+   "path": "src/features/preferences/store.ts",
+   "sha256": "1e671107319b91350ff226f19bfcebcbb5555f8e935db9015a9d63065178fff1",
+   "bytes": 4808
+  },
+  {
+   "path": "src/features/preferences/theme.ts",
+   "sha256": "7dc2596ce63c35eca7fe7ff21a4c1ea8ff42cbe75d21b334bc7f1420bd2ec900",
+   "bytes": 2017
+  },
+  {
+   "path": "src/features/simulation/components/editorUnits.ts",
+   "sha256": "2192285c9adca917d46ee4a9e2c9001c498e4a33ba801b4b57ab7995f3649986",
+   "bytes": 806
+  },
+  {
+   "path": "src/features/simulation/components/EffectSiteSection.tsx",
+   "sha256": "50ae92f8ec64e3787c25ec972b32598462d33b7e38245f4d4436fe0b8162fa99",
+   "bytes": 5963
+  },
+  {
+   "path": "src/features/simulation/components/EventEditor.tsx",
+   "sha256": "bfd682b52df49f3354941d2edae2411f505276772f3663c7fd15375ad6c71d6f",
+   "bytes": 18297
+  },
+  {
+   "path": "src/features/simulation/components/fields.tsx",
+   "sha256": "7d2bb91b851df4af26f9ac2417c728401a4356455bfdf0822d67b3a8912fde0b",
+   "bytes": 4327
+  },
+  {
+   "path": "src/features/simulation/components/resultCharts.ts",
+   "sha256": "d541f2a1bebc05dd92b948372e3198be3c629b7f862a63dde95d82002ff59e41",
+   "bytes": 4133
+  },
+  {
+   "path": "src/features/simulation/components/ResultsPanel.tsx",
+   "sha256": "f563678fe9d7ea8566a52c25ed77be79ed7501054d0ec869841dbfab9913e36a",
+   "bytes": 21811
+  },
+  {
+   "path": "src/features/simulation/components/SavedScenariosPanel.tsx",
+   "sha256": "f3622db0bc4b8ed9742439798dadf5355bfa2f2cad5f87b39992d6f69a1e6412",
+   "bytes": 15302
+  },
+  {
+   "path": "src/features/simulation/components/scenarioErrors.ts",
+   "sha256": "9532f36efb108f750406dfc48c013c76375ff4bf79f98ca55f3e7b2025313c3a",
+   "bytes": 425
+  },
+  {
+   "path": "src/features/simulation/components/ScenarioSections.test.tsx",
+   "sha256": "855a83bee6723915b69970562d44a7f0de3beafd8a41d6565d34d966e9f129a8",
+   "bytes": 4663
+  },
+  {
+   "path": "src/features/simulation/components/ScenarioSections.tsx",
+   "sha256": "edf6f3c174356c717479361b2f2ad57e05cf1fa822dcd1fa73c4b3036a38b2c1",
+   "bytes": 12351
+  },
+  {
+   "path": "src/features/simulation/draft.test.ts",
+   "sha256": "8ab25dd530de90ee44d197e8494b35f4061422a28be6ed6f6784184ab1fa8ff9",
+   "bytes": 15299
+  },
+  {
+   "path": "src/features/simulation/draft.ts",
+   "sha256": "b7a033b36ea3f137ff91c4c4b764dec531073b5b65b6c1bcbdaa0128ab19eec1",
+   "bytes": 33408
+  },
+  {
+   "path": "src/features/simulation/EffectSiteEditor.test.tsx",
+   "sha256": "68b36e712bebb0834da709b196ab100743a465a7d4539901abe25f50560204bc",
+   "bytes": 11775
+  },
+  {
+   "path": "src/features/simulation/index.ts",
+   "sha256": "a5aa33319f674c7258692932599c1c6137b6adbb8d2c84a9802cc6d129098491",
+   "bytes": 51
+  },
+  {
+   "path": "src/features/simulation/outputGrid.test.ts",
+   "sha256": "632dea982363a653597709be8cf796517aa5500774b5c43d10ec072b75766852",
+   "bytes": 9306
+  },
+  {
+   "path": "src/features/simulation/outputGrid.ts",
+   "sha256": "92c9f1067de187388e217b4a030a1cb761a50eb6421d7a2b4fda1700125d3a1d",
+   "bytes": 6960
+  },
+  {
+   "path": "src/features/simulation/parameterFields.test.ts",
+   "sha256": "58fa795da72d7af3aaa432569c927faf444549dd97b1a7b45c6d446bea181634",
+   "bytes": 3122
+  },
+  {
+   "path": "src/features/simulation/parameterFields.ts",
+   "sha256": "bf94a3bae651039c1124e6d21c861704c3694b32714dcc631d6784048592d05e",
+   "bytes": 6209
+  },
+  {
+   "path": "src/features/simulation/SavedScenarios.test.tsx",
+   "sha256": "d829514f8afd0f93d7b97fbf5d64af92fe696fdbb70bb83afcf8f2f66a81d7a4",
+   "bytes": 19875
+  },
+  {
+   "path": "src/features/simulation/SimulationView.test.tsx",
+   "sha256": "5077d729139ad2c687edbbbdc0c8eefd0938c9db2a2b5ae6ecb6ec1f398f761f",
+   "bytes": 22771
+  },
+  {
+   "path": "src/features/simulation/SimulationView.tsx",
+   "sha256": "8a41f4a12eb5b7239992d20a81dbde70d8e30844aad0dc620b5aaa4da633529e",
+   "bytes": 11616
+  },
+  {
+   "path": "src/features/simulation/tests/demoDraft.ts",
+   "sha256": "d697340202e910c1811b666d3db6e4f7c9e471dad5f58986966570f9c940132c",
+   "bytes": 330
+  },
+  {
+   "path": "src/features/simulation/tests/demoScenario.ts",
+   "sha256": "eae8c2bf5bd1b7bbcb4175e69663d8d988fbb601606ac5422b40ff05d89155ef",
+   "bytes": 1487
+  },
+  {
+   "path": "src/features/simulation/tests/fakeScenarioRepository.ts",
+   "sha256": "6a2bc6fd91469db20de419d7afe8b41981f4a17afb8066781e5612356bb981b5",
+   "bytes": 5372
+  },
+  {
+   "path": "src/features/simulation/useScenarioLibrary.test.tsx",
+   "sha256": "f7d0022f78ec14c90e6920e6a17f9489db14715237256c6a71534c5c911bc8a4",
+   "bytes": 5988
+  },
+  {
+   "path": "src/features/simulation/useScenarioLibrary.ts",
+   "sha256": "76e17630cd15ec073aa7ae7ca5faa236d05d00d58dcfcc105c760aeb17015105",
+   "bytes": 13918
+  },
+  {
+   "path": "src/features/simulation/useSimulationRunner.ts",
+   "sha256": "73cd803bac780cb6977738cd676c21c87cfa70d9fecc3316078bea7a0d643e74",
+   "bytes": 2294
+  },
+  {
+   "path": "src/index.css",
+   "sha256": "ca3fc0353e4ff8cc9bcb809508a8617ea89bf6b3c6f97b93293aca8f4abb22e5",
+   "bytes": 5201
+  },
+  {
+   "path": "src/main.tsx",
+   "sha256": "6774061d061eac691abca3fce0522ebd14c2a1cc3853bf55de6f76a43e969657",
+   "bytes": 675
+  },
+  {
+   "path": "src/tests/fixtures/example-library.npsl.json",
+   "sha256": "ceed5773cc1f4edd108257e1b40d1c265a298e56d32411dd2454e0c454096e27",
+   "bytes": 2421
+  },
+  {
+   "path": "src/tests/fixtures/sources/chembl-activities.json",
+   "sha256": "cc54b505fda46290a947f8ba936530ca67462d00b219ef55b4f8c3fc9f926b9e",
+   "bytes": 5694
+  },
+  {
+   "path": "src/tests/fixtures/sources/chembl-molecules.json",
+   "sha256": "f3f6cb3118cfe18e4ce702767679b8481e8d9cb593415d278154266aedc40b1c",
+   "bytes": 1020
+  },
+  {
+   "path": "src/tests/fixtures/sources/chembl-targets.json",
+   "sha256": "3b7404e9d8188020f2686ff93010898b5ef5135b820bd4f2a14932330c1a003d",
+   "bytes": 320
+  },
+  {
+   "path": "src/tests/fixtures/sources/pubchem-cids.json",
+   "sha256": "3cbf0b034c440c54b4b148940be8b0a7e427cd2dda55a0cd2de13dd647083299",
+   "bytes": 57
+  },
+  {
+   "path": "src/tests/fixtures/sources/pubchem-properties.json",
+   "sha256": "fda248fb6346b02a50b048410e5a47ae556fd5cc48fdd31b285d89045524dcce",
+   "bytes": 500
+  },
+  {
+   "path": "src/tests/fixtures/sources/pubchem-synonyms.json",
+   "sha256": "405acc58893a669bcd448981b7cc7e5d2e6186180541560d29b16b193158e2dc",
+   "bytes": 630
+  },
+  {
+   "path": "src/tests/fixtures.ts",
+   "sha256": "51402046c8aafd06ad01641a5cad8f95de016c5d78b9d8b491405125918d15d2",
+   "bytes": 5636
+  },
+  {
+   "path": "src/tests/report.ts",
+   "sha256": "f8ef7f271d8975c31b4dea8c2d7d8b5ea120b00ac9c5e85bd9e01122c885a478",
+   "bytes": 1769
+  },
+  {
+   "path": "src/tests/runtimeFields.ts",
+   "sha256": "48f6ca61422a8fd8a9f53e86669d4f5c7a886c548e60bb069bd13f7b2a5ac271",
+   "bytes": 734
+  },
+  {
+   "path": "src/tests/setup.ts",
+   "sha256": "d0787b5fc22019c6fda9900eb2f0a7b5550e8a460b95e983b445e75e81bc54c8",
+   "bytes": 544
+  },
+  {
+   "path": "THIRD_PARTY_NOTICES.md",
+   "sha256": "e23966577698c1fdb1cfc7f330704abbdea026b3fd820a037a48251b9120a5d4",
+   "bytes": 10460
+  },
+  {
+   "path": "tsconfig.app.json",
+   "sha256": "580a9cbd4ebb8d715f1cf884cc2d6653090b9afd410546905cd567e362ea45f4",
+   "bytes": 888
+  },
+  {
+   "path": "tsconfig.e2e.json",
+   "sha256": "3e142582425d409fe40a1933ec11f6c157e4095a9db7e4d218b6d60d68acb364",
+   "bytes": 885
+  },
+  {
+   "path": "tsconfig.json",
+   "sha256": "4576e0d26a718138682c65d81cab648211f7683649ad970fe8552f39db2c9a11",
+   "bytes": 226
+  },
+  {
+   "path": "tsconfig.node.json",
+   "sha256": "07ee52d99da70a70dbfb52672589d4a9a41d87fc3b5649982be2a9b831b8116f",
+   "bytes": 635
+  },
+  {
+   "path": "vite.config.ts",
+   "sha256": "b87e2a81b8859edb1b1d94a61a114596153de7ca0a9203318281d846324e7f60",
+   "bytes": 950
+  }
+ ]
+}

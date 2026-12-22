@@ -1,0 +1,11 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["react", "typescript", "oxc"],
+  "jsPlugins": ["./scripts/notation-lint/plugin.mjs"],
+  "ignorePatterns": ["scripts/notation-lint/fixtures/**"],
+  "rules": {
+    "react/rules-of-hooks": "error",
+    "react/only-export-components": ["warn", { "allowConstantExport": true }],
+    "notation/no-raw-scientific-notation": "error"
+  }
+}
