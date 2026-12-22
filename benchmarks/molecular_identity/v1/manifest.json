@@ -1,0 +1,21 @@
+{
+  "adjudication_counts": {
+    "independently_verified": 102,
+    "provisional": 18
+  },
+  "benchmark_id": "molecular_identity_v1",
+  "benchmark_version": "v1",
+  "case_count": 120,
+  "cases_file": "cases.json",
+  "cases_file_sha256": "608293f971abfadfd6de57a4d939ef7e34bc426863b273694cda80de3660322c",
+  "category_count": 20,
+  "generated_with": {
+    "python": "3.12.14",
+    "rdkit": "2026.09.2"
+  },
+  "identity_policy_version": "layer-a-identity-v3",
+  "immutability": "v1 cases are frozen; corrections require a new benchmark version (v1.0.1/v2), not an in-place edit",
+  "index_version": "layer-a-identity-index-v3",
+  "reference_structure_hashes_in_cases": true,
+  "schema_version": "npn-molecular-identity-benchmark-1.0"
+}

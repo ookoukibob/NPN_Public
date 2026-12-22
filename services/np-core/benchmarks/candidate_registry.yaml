@@ -1,0 +1,357 @@
+registry_version: 2.0.0
+snapshot_id: chembl-snapshot-20261201T075425Z
+candidates:
+- candidate_id: kcnh2_ic50
+  priority: primary
+  target_name: KCNH2
+  gene_symbol: KCNH2
+  target_id: TGT_KCNH2_HUMAN
+  chembl_target_id: CHEMBL240
+  target_organism: Homo sapiens
+  target_family: ion_channel
+  endpoint: IC50
+  measurement_type: functional_potency
+  estimand: 'Half-maximal inhibitory concentration for FUNCTIONAL block of the human KCNH2 (hERG) potassium
+    channel. The endpoint label alone does not identify this quantity: the same records include radioligand
+    displacement measurements of a different estimand, so the cohort is stratified and the caller selects
+    a stratum.
+
+    '
+  assay_format_allowed:
+  - single protein format
+  - cell-based format
+  - cell membrane format
+  - assay format
+  - organism-based format
+  - tissue-based format
+  assay_type_excluded:
+  - A
+  assay_type_required: null
+  context_classifier: description
+  context_strata:
+    functional_block: description says inhibit / block / patch clamp / current / flux
+    displacement: description says displacement / radioligand / binding assay
+    unclassified: neither pattern matched; reported, never merged into the default
+  default_assay_context: functional_block
+  additional_sql_restrictions:
+  - description naming CYP or cytochrome is a different enzyme's assay and is excluded
+  - potency_log10_nm > 0 (a value at or below 0 describes a detection limit)
+  semantic_restrictions:
+  - endpoint must be exactly 'ic50', never an apparent constant or a Ki
+  - wild-type channel only; a mutant hERG IC50 is a different estimand
+  - source qualifier must be exact '='
+  - BAO FORMAT DOES NOT CLASSIFY THE ESTIMAND. The displacement stratum contains 3,326 rows whose own
+    descriptions say 'Displacement of [3H]dofetilide from human ERG'. A v1 contract claimed displacement
+    was excluded while admitting 2,502 of them; that is why strata exist.
+  - the displacement and unclassified strata are OBSERVABLE POPULATIONS, not junk. Do not promote them
+    into the default functional cohort without a separate scientific decision.
+  measured_evidence:
+    assay_type_composition_full_target_ic50:
+      B: 10217
+      T: 1543
+      F: 217
+      A: 31
+    strata_source_activity_counts:
+      functional_block: 8267
+      displacement: 3326
+      unclassified: 276
+    population_note: 'Stratum counts are unique source activities from the canonical query with NO context
+      filter; they sum to 11,869. The exclusion ledger reports 3,602 as ''other_assay_context'', which
+      is displacement (3,326) PLUS unclassified (276) - every record outside the selected functional_block
+      cohort, not the displacement population alone. An earlier revision of this file set displacement
+      to 3,602 by copying the ledger figure into the stratum slot; the two are different populations and
+      must not be interchanged.
+
+      '
+    residual_mixture:
+      description: 'The functional_block stratum still admits radioligand-BINDING measurements, because
+        a keyword classifier over depositor prose reduces a mixture rather than eliminating it.
+
+        '
+      binding_rows_admitted: 150
+      binding_assays_involved: 11
+      share_of_cohort: 0.0181
+      witness_source_activity_id: '27081197'
+      assessment: 'This is a BOUNDED LIMITATION, not a corrected defect. The v1 contract admitted 2,502
+        such rows; the stratified contract admits 150. Eliminating the remainder would require adjudicating
+        individual assays, which this phase explicitly does not do. A consumer must treat the functional_block
+        cohort as "predominantly functional" rather than "functional".
+
+        '
+      denominator: functional_block cohort (8,267 activities)
+      assays_involved: 11
+      percentage_denominator_explicit: 150 / 8267 = 1.81 per cent of the functional_block cohort
+      witness_assay_description_verbatim: 'Inhibition of Specific Binding to the hERG-Receptor (HERGBD):
+        After thawing on the day of the assay, the membrane suspension was diluted further with 20 mM
+        HEPES/0.1 mM KCl/pH 7.2.The incubation mixture of 200 μl contained 1.5 nmol/l 3H-Dofetilide, optimized
+        amount of membrane preparation, 20 mM HEPES/0.1 mM KCl/(pH 7.2) and inhibitor in 1% DMSO. Nonspecific
+        binding was estimated in the presence of 10 M Dofetilide. The samples were incubated for 90 min.
+        at RT.Binding was terminated by filtration of the incubated membrane preparations using Filtermat
+        B (Pharmacia, Uppsala Sweden) and a Micro Cell Harvester (Skatron, Lier, Norway). The Filtermat
+        B had been presoaked with 1% polyethylen imine and carefully washed with 0.05 M Tris/HCl-buffer
+        pH=7.7 after the filtration to separate free and bound radioactivity. The filters were counted
+        in a scintillation counter (Betaplate 1205, Berthold, Wildbad, Germany) in order to determine
+        the specific binding of [3H]-Dofetilide.'
+      witness_quote_note: The description field is the verbatim source text. An earlier version paraphrased
+        it in quotation marks - 'the membranes' where the source says 'the membrane suspension' - and
+        that wording appears in zero assays. Witness descriptions are now checked against the snapshot
+        by test_witness_descriptions_are_verbatim.
+  status: ready
+  canonical_query: benchmarks/kcnh2_ic50/eligible_v3
+  exclusion_query: benchmarks/kcnh2_ic50/exclusions_v4
+  qualification_report: docs/validation/phase-03.5-multitarget-qualification.md
+- candidate_id: ache_ic50
+  priority: secondary
+  target_name: ACHE
+  gene_symbol: ACHE
+  target_id: TGT_ACHE_HUMAN
+  chembl_target_id: CHEMBL220
+  target_organism: Homo sapiens
+  target_family: enzyme
+  endpoint: IC50
+  measurement_type: enzyme_inhibition
+  estimand: 'Half-maximal inhibitory concentration for inhibition of human acetylcholinesterase. Enzyme
+    inhibition is substrate- and condition-dependent, so assay context matters more here than for a binding
+    affinity. The endpoint label IC50 does not make this the same task as KCNH2 block.
+
+    '
+  assay_format_allowed:
+  - single protein format
+  - cell-free format
+  - subcellular format
+  - cell-based format
+  - assay format
+  - tissue-based format
+  assay_type_excluded:
+  - A
+  assay_type_required: null
+  context_classifier: null
+  context_strata: null
+  default_assay_context: null
+  semantic_restrictions:
+  - endpoint must be exactly 'ic50'
+  - wild-type enzyme only
+  - source qualifier must be exact '='
+  - 'assay_type is NOT filtered as ''F'': 98.8 per cent of the ''B'' rows describe enzyme inhibition,
+    so an F-only rule would discard 7,644 real measurements and leave 19'
+  - 23 rows above pIC50 14 (IC50 < 0.01 pM) are retained; the source does not flag them invalid and no
+    arbitrary upper cap is imposed
+  measured_evidence:
+    assay_type_composition_full_target_ic50:
+      B: 7644
+      A: 132
+      T: 30
+      F: 19
+    pct_descriptions_saying_inhibit: 0.988
+    pct_descriptions_saying_displace: 0.0
+    residual_mixture:
+      description: 60 records in the ACHE cohort describe butyrylcholinesterase activity; 42 of them sit
+        in assays naming BOTH enzymes, so the BChE designation is not exclusive for those rows. They are
+        filed under the ACHE target upstream in ChEMBL.
+      bche_rows_admitted: 60
+      bche_assays_involved: 6
+      share_of_cohort: 0.0078
+      assessment: BOUNDED LIMITATION. An assay naming both enzymes does not establish which one a given
+        compound inhibits, and this pipeline does not attempt to. The rows are counted and disclosed rather
+        than removed, because removing records for disagreeing with their own target annotation is a scientific
+        decision this phase does not make.
+      denominator: ACHE IC50 cohort (7,693 activities)
+      percentage_denominator_explicit: 60 / 7693 = 0.78 per cent of the cohort
+      witness_source_activity_id: '16263430'
+      witness_assay_chembl_id: CHEMBL3705962
+      witness_note: 'Witness added after a review found the finding had no traceable example. The description
+        field is now the verbatim source text: an earlier version paraphrased it in quotation marks, and
+        that wording appears in no assay description. A count without an example is an assertion; a paraphrase
+        presented as a quotation is worse.'
+      witness_assay_description_verbatim: 'Inhibition Assay: The biological activity of the compounds
+        of general formula (I) towards the cholinesterase inhibition was evaluated using Ellman''s method
+        (Ellman, G. L.; Courtney, K. D.; Anders, B.; Featherstone, R. M. Biochem. Pharmacol. 1961, 7,
+        88-95).This method of evaluation of the cholinesterase inhibitors activity is based on the fact
+        that acetyl/butyrylcholinesterase interacts with the inhibitor, which prevents the acetyl/butyrylcholine
+        hydrolysis. The inhibitor causes the enzyme activity drop which is dependent on the inhibitor
+        concentration. The enzyme unbound with the inhibitor is able to hydrolyze acetyl/butyrylthiocholine
+        (ASCh/BSCh). The amount of the hydrolyzed ASCh/BSCh is measured indirectly, by quantification
+        of the product of its reaction with DTNB (5,5Ã¢Â²-dithio-bis-2-nitrobenzoic acid). Ellman''s method
+        relies therefore on the spectrophotometric quantification of product of the reaction between acylthiocholine
+        and DTNB.'
+      bche_rows_in_dual_named_assays: 42
+      residual_mixture_note: 60 rows across 6 assays of the ACHE cohort name butyrylcholinesterase in
+        some spelling; of these, 42 rows across 4 assays name BOTH acetylcholinesterase and butyrylcholinesterase,
+        so the BChE designation is not exclusive for them. Measured over the cohort's full assay list
+        with explicit spelling patterns, not by filtering descriptions with the pipeline's own keyword
+        list - that filter cannot see 'BuChE', which contains no 'bche' substring, and so previously reported
+        a floor of 55 rows across 5 assays.
+      bche_dual_named_assay_count: 4
+      bche_assay_breakdown:
+      - assay: CHEMBL1787068
+        rows: 9
+        dual_named: false
+      - assay: CHEMBL1787069
+        rows: 9
+        dual_named: false
+      - assay: CHEMBL3705962
+        rows: 18
+        dual_named: true
+      - assay: CHEMBL3887947
+        rows: 5
+        dual_named: true
+      - assay: CHEMBL5731516
+        rows: 9
+        dual_named: true
+      - assay: CHEMBL5731540
+        rows: 10
+        dual_named: true
+      witness_in_dual_named_assay: true
+      witness_dual_named_correction: 'An earlier revision stated the witness sat in a BChE-only assay.
+        It does not: 16263430 is in CHEMBL3705962, which names both enzymes. That claim was false and
+        is recorded here as false.'
+      published_versions_of_this_figure:
+      - rows: 55
+        assays: 5
+        dual_rows: 19
+        dual_assays: 2
+        status: WITHDRAWN
+        why: description-filtered; the filter cannot match 'BuChE' or 'AChE/BuChE'
+      - rows: 55
+        assays: 5
+        dual_rows: 37
+        dual_assays: 3
+        status: WITHDRAWN
+        why: same floor; corrected only the dual count, not the pre-filter
+      - rows: 60
+        assays: 6
+        dual_rows: 42
+        dual_assays: 4
+        status: CURRENT
+        why: enumerated from the cohort's full assay list, explicit spelling patterns
+  status: ready
+  canonical_query: benchmarks/ache_ic50/eligible_v1
+  exclusion_query: benchmarks/ache_ic50/exclusions_v3
+  qualification_report: docs/validation/phase-03.5-multitarget-qualification.md
+- candidate_id: oprm1_ki
+  priority: secondary
+  target_name: OPRM1
+  gene_symbol: OPRM1
+  target_id: TGT_OPRM1_HUMAN
+  chembl_target_id: CHEMBL233
+  target_organism: Homo sapiens
+  target_family: gpcr
+  endpoint: Ki
+  measurement_type: binding_affinity
+  estimand: 'Equilibrium dissociation constant for a ligand at the human mu-opioid receptor, measured
+    by RADIOLIGAND DISPLACEMENT. The displacement context is derived from the depositor''s assay description,
+    not from the curator assay_type code.
+
+    '
+  assay_format_allowed: null
+  assay_type_excluded:
+  - A
+  assay_type_required: null
+  context_classifier: description
+  context_strata:
+    displacement: description says displacement / radioligand / binding assay
+    other: no displacement wording; retained and reported, not merged into the default
+  default_assay_context: displacement
+  additional_sql_restrictions:
+  - endpoint must be exactly 'ki', never 'ki_apparent' or 'pa2'
+  - wild-type receptor only
+  - source qualifier must be exact '='
+  - potency_log10_nm > 0
+  semantic_restrictions:
+  - assay_type='B' is NOT an eligibility rule; B and T coded displacement assays are both admissible,
+    and an A-coded record is excluded as ADME rather than as 'non-binding'
+  - 'the 636-637 ''other'' difference is two POPULATIONS, not a defect. 636 counts activities in the ''other''
+    context stratum that also pass the potency floor (pKi > 0). 637 counts activities excluded from the
+    displacement cohort for having ''other'' context, regardless of potency. The single difference is
+    activity 23363984 (CHEMBL4880042, ''GPCRScan assay: inhibition of MOR'', Ki = 1e9 nM, pKi = 0.0),
+    which the stratum places in ''other'' and the potency rule separately disqualifies. An earlier note
+    in this file said ''unit difference'' and claimed one activity carried two labels; comparing ID SETS
+    disproved that - zero activities in the stratum carry more than one label.'
+  - rows in the 'other' stratum are excluded, not silently merged into displacement
+  measured_evidence:
+    assay_type_composition_full_target_ki:
+      B: 6674
+      F: 68
+      T: 22
+      A: 3
+    strata_other_with_potency_floor: 636
+    strata_other_without_potency_floor: 637
+    population_note: 'The displacement stratum has one label per activity, so every unit agrees at 6,127.
+      For ''other'', the two figures count different populations: 636 applies the potency floor, 637 does
+      not. The exclusion ledger reports 637 because context precedes potency in the reason hierarchy.
+      Verified by ID-set comparison; the single differing record is 23363984.
+
+      '
+    residual_mixture:
+      description: 'The description classifier is imperfect in BOTH directions, and the registry must
+        say so rather than implying the displacement stratum is pure.
+
+        '
+      displacement_rows_excluded_as_other: 155
+      assays_involved_excluded: 24
+      share_of_other_stratum: 0.2433
+      witness_excluded_source_activity_id: '1016506'
+      witness_excluded_description: Binding affinity against human Opioid receptor mu 1 (hMOR) was determined
+        using [3H]diprenorphine in vitro transfected to COS-1 cells
+      functional_rows_admitted: 24
+      functional_assays_involved: 5
+      witness_admitted_source_activity_id: '1982158'
+      witness_admitted_description: Antagonist activity at human mu opioid receptor expressed in CHO cells
+        by [35S]GTP-gamma-S binding assay
+      assessment: 'BOUNDED LIMITATION. A GTPgammaS assay measures G-protein activation, not equilibrium
+        displacement, yet its description contains "binding assay" and so passes the classifier. Conversely
+        155 genuine displacement rows use wording the classifier does not match. Both populations are
+        quantified and the witnesses named; neither is silently repaired.
+
+        '
+      denominator: '''other'' stratum without the potency floor (637 activities)'
+      percentage_denominator_explicit: 155 / 637 = 24.33 per cent of the 'other' stratum
+      set_reconciliation:
+        other_with_potency_floor: 636
+        other_without_potency_floor: 637
+        names_radiolabel_3H_or_125I: 155
+        names_no_radiolabel: 481
+        identity: 155 + 481 = 636 exactly; the two subsets are disjoint and partition 'other'
+        tracer_definition: description contains '[3H]' or '[125I]' - a physical radiolabel, not a ligand
+          name, because a ligand name can appear in a functional assay of that same ligand
+        withdrawn_figure: 152
+        withdrawal_reason: '152 was an unsupported inference, written into a report without being computed.
+          It is NOT the no-tracer remainder, which is 481 (636 - 155). A coarse arbitrary combination
+          such as DAMGO OR gtp OR cho does produce 152, but it mixes ligand names with functional-assay
+          wording and therefore defines no defensible population of physical radioligand-displacement
+          experiments; it is not used. The earlier 202 figure came from a broader marker list including
+          ligand names and [35S], both of which can appear in functional assays. The figure is withdrawn,
+          not repaired.
+
+          '
+        artifact: data/experiments/phase-03.5/qualification/oprm1_other_sets.json
+      functional_denominator: displacement cohort (6,127 activities)
+  status: ready
+  canonical_query: benchmarks/oprm1_ki/eligible_v2
+  exclusion_query: benchmarks/oprm1_ki/exclusions_v4
+  qualification_report: docs/validation/phase-03.5-multitarget-qualification.md
+replacements:
+- candidate_id: scn9a_ic50
+  target_id: TGT_SCN9A_HUMAN
+  chembl_target_id: CHEMBL4296
+  target_family: ion_channel
+  endpoint: IC50
+  status: candidate
+- candidate_id: p2rx7_ic50
+  target_id: TGT_P2RX7_HUMAN
+  chembl_target_id: CHEMBL4805
+  target_family: ion_channel
+  endpoint: IC50
+  status: candidate
+- candidate_id: ntrk1_ic50
+  target_id: TGT_NTRK1_HUMAN
+  chembl_target_id: CHEMBL2815
+  target_family: kinase
+  endpoint: IC50
+  status: candidate
+- candidate_id: drd3_ki
+  target_id: TGT_DRD3_HUMAN
+  chembl_target_id: CHEMBL234
+  target_family: gpcr
+  endpoint: Ki
+  status: candidate

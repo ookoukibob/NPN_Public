@@ -1,0 +1,2718 @@
+{
+  "dataset_id": "cns_chembl_v1",
+  "created_at": "2026-11-27T12:46:47+00:00",
+  "source": "ChEMBL (EMBL-EBI)",
+  "source_license": "CC BY-SA 3.0 Unported",
+  "target_registry_version": "cns-targets-v1",
+  "target_registry_file": "data\\targets\\cns_targets.json",
+  "activity_file": "cns_chembl_v1.activities.parquet",
+  "activity_sha256": "6cb7984428340843699e3e7998a849475ea800efa0918de27561a674e1f31c1b",
+  "compound_file": "cns_chembl_v1.compounds.parquet",
+  "compound_sha256": "803c6cedacc1bc64e2021d88594d81565da7ab0db32eafb80d11c08e5fbf539d",
+  "n_rows": 92363,
+  "n_compounds": 51116,
+  "n_targets": 137,
+  "per_target": {
+    "TGT_HRH3_HUMAN": 1000,
+    "TGT_HCRTR1_HUMAN": 1000,
+    "TGT_SLC5A7_HUMAN": 1000,
+    "TGT_SCN1A_HUMAN": 1000,
+    "TGT_CACNA1H_HUMAN": 1000,
+    "TGT_CACNA2D1_HUMAN": 1000,
+    "TGT_NTRK2_HUMAN": 1000,
+    "TGT_PDE4B_HUMAN": 999,
+    "TGT_ADRA1A_HUMAN": 998,
+    "TGT_ADRA1D_HUMAN": 998,
+    "TGT_HCRTR2_HUMAN": 998,
+    "TGT_SLC6A9_HUMAN": 998,
+    "TGT_ADORA2A_HUMAN": 997,
+    "TGT_TAAR1_HUMAN": 995,
+    "TGT_P2RX7_HUMAN": 994,
+    "TGT_CHRM2_HUMAN": 993,
+    "TGT_MTNR1A_HUMAN": 993,
+    "TGT_SCN8A_HUMAN": 992,
+    "TGT_HRH1_HUMAN": 991,
+    "TGT_GRIN2B_HUMAN": 990,
+    "TGT_GPR55_HUMAN": 989,
+    "TGT_HTR2A_HUMAN": 986,
+    "TGT_HRH4_HUMAN": 986,
+    "TGT_DRD3_HUMAN": 984,
+    "TGT_MTNR1B_HUMAN": 983,
+    "TGT_SLC6A2_HUMAN": 983,
+    "TGT_BCHE_HUMAN": 983,
+    "TGT_PDE10A_HUMAN": 983,
+    "TGT_ADORA2B_HUMAN": 982,
+    "TGT_HTR6_HUMAN": 981,
+    "TGT_ADORA1_HUMAN": 980,
+    "TGT_ADRB3_HUMAN": 979,
+    "TGT_HTR2B_HUMAN": 977,
+    "TGT_CHRM3_HUMAN": 977,
+    "TGT_OPRK1_HUMAN": 977,
+    "TGT_NTRK1_HUMAN": 977,
+    "TGT_HTR7_HUMAN": 973,
+    "TGT_PDE4A_HUMAN": 973,
+    "TGT_CHRNA7_HUMAN": 972,
+    "TGT_ACHE_HUMAN": 972,
+    "TGT_HTR1D_HUMAN": 970,
+    "TGT_DRD2_HUMAN": 969,
+    "TGT_ADRA1B_HUMAN": 969,
+    "TGT_ADORA3_HUMAN": 969,
+    "TGT_DRD4_HUMAN": 967,
+    "TGT_NPY1R_HUMAN": 967,
+    "TGT_PDE4D_HUMAN": 966,
+    "TGT_GSK3B_HUMAN": 966,
+    "TGT_OPRM1_HUMAN": 965,
+    "TGT_KCNH2_HUMAN": 965,
+    "TGT_GRM2_HUMAN": 964,
+    "TGT_HTR3A_HUMAN": 964,
+    "TGT_SIGMAR1_HUMAN": 963,
+    "TGT_SCN9A_HUMAN": 960,
+    "TGT_CHRM1_HUMAN": 958,
+    "TGT_CNR1_HUMAN": 958,
+    "TGT_GRM5_HUMAN": 957,
+    "TGT_HTR1A_HUMAN": 956,
+    "TGT_CNR2_HUMAN": 955,
+    "TGT_HTR1B_HUMAN": 954,
+    "TGT_HTR2C_HUMAN": 954,
+    "TGT_OPRD1_HUMAN": 954,
+    "TGT_TRPV1_HUMAN": 950,
+    "TGT_SLC6A4_HUMAN": 944,
+    "TGT_OPRL1_HUMAN": 943,
+    "TGT_GRM1_HUMAN": 934,
+    "TGT_MAOB_HUMAN": 932,
+    "TGT_CDK5_HUMAN": 932,
+    "TGT_SLC6A3_HUMAN": 930,
+    "TGT_MAOA_HUMAN": 926,
+    "TGT_ESR1_HUMAN": 922,
+    "TGT_DRD1_HUMAN": 919,
+    "TGT_ADRA2A_HUMAN": 912,
+    "TGT_ADRB1_HUMAN": 912,
+    "TGT_NR3C1_HUMAN": 905,
+    "TGT_GRM4_HUMAN": 901,
+    "TGT_SCN10A_HUMAN": 870,
+    "TGT_HTR5A_HUMAN": 843,
+    "TGT_ADRB2_HUMAN": 838,
+    "TGT_CACNA1B_HUMAN": 810,
+    "TGT_CACNA1G_HUMAN": 761,
+    "TGT_DRD5_HUMAN": 756,
+    "TGT_ADRA2C_HUMAN": 748,
+    "TGT_CHRM4_HUMAN": 699,
+    "TGT_CACNA1C_HUMAN": 659,
+    "TGT_CHRM5_HUMAN": 649,
+    "TGT_SLC6A5_HUMAN": 620,
+    "TGT_GRIA2_HUMAN": 556,
+    "TGT_ADRA2B_HUMAN": 536,
+    "TGT_GABRA5_HUMAN": 535,
+    "TGT_SLC1A3_HUMAN": 510,
+    "TGT_GRM3_HUMAN": 480,
+    "TGT_GRIA1_HUMAN": 458,
+    "TGT_HRH2_HUMAN": 456,
+    "TGT_SLC1A2_HUMAN": 453,
+    "TGT_SLC1A1_HUMAN": 411,
+    "TGT_GABRA1_HUMAN": 394,
+    "TGT_GRM7_HUMAN": 369,
+    "TGT_RORA_HUMAN": 338,
+    "TGT_SLC18A2_HUMAN": 317,
+    "TGT_HTR1E_HUMAN": 307,
+    "TGT_CACNA1I_HUMAN": 305,
+    "TGT_GRIK1_HUMAN": 286,
+    "TGT_SLC18A3_HUMAN": 275,
+    "TGT_TPH2_HUMAN": 258,
+    "TGT_GRM8_HUMAN": 250,
+    "TGT_SCN2A_HUMAN": 236,
+    "TGT_COMT_HUMAN": 232,
+    "TGT_SLC6A1_HUMAN": 220,
+    "TGT_SLC6A12_HUMAN": 213,
+    "TGT_GRIK2_HUMAN": 203,
+    "TGT_GRM6_HUMAN": 192,
+    "TGT_HTR1F_HUMAN": 190,
+    "TGT_GRIN1_HUMAN": 184,
+    "TGT_KCNA1_HUMAN": 181,
+    "TGT_GRIN2A_HUMAN": 162,
+    "TGT_GABRA2_HUMAN": 154,
+    "TGT_NPSR1_HUMAN": 144,
+    "TGT_KCNQ2_HUMAN": 130,
+    "TGT_GALR1_HUMAN": 117,
+    "TGT_SLC6A11_HUMAN": 117,
+    "TGT_CHRNA4_HUMAN": 81,
+    "TGT_SLC6A13_HUMAN": 62,
+    "TGT_CHRNA3_HUMAN": 42,
+    "TGT_CACNA1D_HUMAN": 30,
+    "TGT_DDC_HUMAN": 17,
+    "TGT_HTR3B_HUMAN": 10,
+    "TGT_GABBR1_HUMAN": 8,
+    "TGT_KCNQ3_HUMAN": 5,
+    "TGT_TH_HUMAN": 5,
+    "TGT_SLC18A1_HUMAN": 4,
+    "TGT_SCN11A_HUMAN": 4,
+    "TGT_CACNA1A_HUMAN": 4,
+    "TGT_CHRNB2_HUMAN": 1,
+    "TGT_GABRB2_HUMAN": 1,
+    "TGT_KCNJ3_HUMAN": 1,
+    "TGT_KCNJ6_HUMAN": 1
+  },
+  "per_family": {
+    "gpcr": 51206,
+    "ion_channel": 17851,
+    "enzyme": 8246,
+    "transporter": 8057,
+    "kinase": 3875,
+    "nuclear_receptor": 2165,
+    "other": 963
+  },
+  "per_endpoint": {
+    "ki": 41384,
+    "ic50": 37895,
+    "ec50": 11849,
+    "kd": 1235
+  },
+  "per_mechanism": {
+    "unknown": 48751,
+    "binding_only": 42104,
+    "enzyme_inhibitor": 497,
+    "antagonist": 385,
+    "channel_blocker": 251,
+    "positive_allosteric_modulator": 124,
+    "agonist": 120,
+    "negative_allosteric_modulator": 64,
+    "partial_agonist": 46,
+    "enzyme_substrate": 12,
+    "inverse_agonist": 9
+  },
+  "censored_fraction": 0.16684170068100862,
+  "rows_dropped_without_smiles": 0,
+  "targets_skipped": [
+    {
+      "target_id": "TGT_HTR4_HUMAN",
+      "reason": "no ChEMBL target id"
+    },
+    {
+      "target_id": "TGT_GABBR2_HUMAN",
+      "reason": "no ingestible activities"
+    },
+    {
+      "target_id": "TGT_SLC1A6_HUMAN",
+      "reason": "no ChEMBL target id"
+    },
+    {
+      "target_id": "TGT_SLC1A7_HUMAN",
+      "reason": "no ChEMBL target id"
+    },
+    {
+      "target_id": "TGT_SLC32A1_HUMAN",
+      "reason": "no ChEMBL target id"
+    },
+    {
+      "target_id": "TGT_SLC17A6_HUMAN",
+      "reason": "no ChEMBL target id"
+    },
+    {
+      "target_id": "TGT_SLC17A7_HUMAN",
+      "reason": "no ChEMBL target id"
+    },
+    {
+      "target_id": "TGT_SLC17A8_HUMAN",
+      "reason": "no ChEMBL target id"
+    },
+    {
+      "target_id": "TGT_GABRG2_HUMAN",
+      "reason": "no ChEMBL target id"
+    },
+    {
+      "target_id": "TGT_GAD1_HUMAN",
+      "reason": "no ingestible activities"
+    }
+  ],
+  "ingestion_reports": [
+    {
+      "target_id": "TGT_HTR1A_HUMAN",
+      "chembl_target_id": "CHEMBL214",
+      "fetched": 1000,
+      "kept": 956,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 33,
+      "dropped_unconvertible_unit": 11,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 83,
+      "n_molecules": 747,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.956
+    },
+    {
+      "target_id": "TGT_HTR1B_HUMAN",
+      "chembl_target_id": "CHEMBL1898",
+      "fetched": 1000,
+      "kept": 954,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 40,
+      "dropped_unconvertible_unit": 6,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 75,
+      "n_molecules": 788,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.954
+    },
+    {
+      "target_id": "TGT_HTR1D_HUMAN",
+      "chembl_target_id": "CHEMBL1983",
+      "fetched": 1000,
+      "kept": 970,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 30,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 78,
+      "n_molecules": 686,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.97
+    },
+    {
+      "target_id": "TGT_HTR1E_HUMAN",
+      "chembl_target_id": "CHEMBL2182",
+      "fetched": 336,
+      "kept": 307,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 29,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 76,
+      "n_molecules": 287,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.9137
+    },
+    {
+      "target_id": "TGT_HTR1F_HUMAN",
+      "chembl_target_id": "CHEMBL1805",
+      "fetched": 195,
+      "kept": 190,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 5,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 28,
+      "n_molecules": 151,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.9744
+    },
+    {
+      "target_id": "TGT_HTR2A_HUMAN",
+      "chembl_target_id": "CHEMBL224",
+      "fetched": 1000,
+      "kept": 986,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 14,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 95,
+      "n_molecules": 825,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.986
+    },
+    {
+      "target_id": "TGT_HTR2B_HUMAN",
+      "chembl_target_id": "CHEMBL1833",
+      "fetched": 1000,
+      "kept": 977,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 23,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 84,
+      "n_molecules": 794,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.977
+    },
+    {
+      "target_id": "TGT_HTR2C_HUMAN",
+      "chembl_target_id": "CHEMBL225",
+      "fetched": 1000,
+      "kept": 954,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 41,
+      "dropped_unconvertible_unit": 5,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 82,
+      "n_molecules": 786,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.954
+    },
+    {
+      "target_id": "TGT_HTR5A_HUMAN",
+      "chembl_target_id": "CHEMBL3426",
+      "fetched": 902,
+      "kept": 843,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 59,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 115,
+      "n_molecules": 748,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.9346
+    },
+    {
+      "target_id": "TGT_HTR6_HUMAN",
+      "chembl_target_id": "CHEMBL3371",
+      "fetched": 1000,
+      "kept": 981,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 19,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 66,
+      "n_molecules": 728,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.981
+    },
+    {
+      "target_id": "TGT_HTR7_HUMAN",
+      "chembl_target_id": "CHEMBL3155",
+      "fetched": 1000,
+      "kept": 973,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 27,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 98,
+      "n_molecules": 771,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.973
+    },
+    {
+      "target_id": "TGT_DRD1_HUMAN",
+      "chembl_target_id": "CHEMBL2056",
+      "fetched": 1000,
+      "kept": 919,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 81,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 113,
+      "n_molecules": 731,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.919
+    },
+    {
+      "target_id": "TGT_DRD2_HUMAN",
+      "chembl_target_id": "CHEMBL217",
+      "fetched": 1000,
+      "kept": 969,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 31,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 72,
+      "n_molecules": 766,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.969
+    },
+    {
+      "target_id": "TGT_DRD3_HUMAN",
+      "chembl_target_id": "CHEMBL234",
+      "fetched": 1000,
+      "kept": 984,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 16,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 72,
+      "n_molecules": 894,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.984
+    },
+    {
+      "target_id": "TGT_DRD4_HUMAN",
+      "chembl_target_id": "CHEMBL219",
+      "fetched": 1000,
+      "kept": 967,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 33,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 68,
+      "n_molecules": 801,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.967
+    },
+    {
+      "target_id": "TGT_DRD5_HUMAN",
+      "chembl_target_id": "CHEMBL1850",
+      "fetched": 904,
+      "kept": 756,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 148,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 129,
+      "n_molecules": 628,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.8363
+    },
+    {
+      "target_id": "TGT_ADRA1A_HUMAN",
+      "chembl_target_id": "CHEMBL229",
+      "fetched": 1000,
+      "kept": 998,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 2,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 70,
+      "n_molecules": 785,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.998
+    },
+    {
+      "target_id": "TGT_ADRA1B_HUMAN",
+      "chembl_target_id": "CHEMBL232",
+      "fetched": 1000,
+      "kept": 969,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 31,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 62,
+      "n_molecules": 785,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.969
+    },
+    {
+      "target_id": "TGT_ADRA1D_HUMAN",
+      "chembl_target_id": "CHEMBL223",
+      "fetched": 1000,
+      "kept": 998,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 2,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 60,
+      "n_molecules": 821,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.998
+    },
+    {
+      "target_id": "TGT_ADRA2A_HUMAN",
+      "chembl_target_id": "CHEMBL1867",
+      "fetched": 1000,
+      "kept": 912,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 88,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 110,
+      "n_molecules": 718,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.912
+    },
+    {
+      "target_id": "TGT_ADRA2B_HUMAN",
+      "chembl_target_id": "CHEMBL1942",
+      "fetched": 1000,
+      "kept": 536,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 464,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 58,
+      "n_molecules": 397,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.536
+    },
+    {
+      "target_id": "TGT_ADRA2C_HUMAN",
+      "chembl_target_id": "CHEMBL1916",
+      "fetched": 1000,
+      "kept": 748,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 252,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 74,
+      "n_molecules": 487,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.748
+    },
+    {
+      "target_id": "TGT_ADRB1_HUMAN",
+      "chembl_target_id": "CHEMBL213",
+      "fetched": 1000,
+      "kept": 912,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 62,
+      "dropped_unconvertible_unit": 26,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 76,
+      "n_molecules": 810,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.912
+    },
+    {
+      "target_id": "TGT_ADRB2_HUMAN",
+      "chembl_target_id": "CHEMBL210",
+      "fetched": 1000,
+      "kept": 838,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 162,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 83,
+      "n_molecules": 717,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.838
+    },
+    {
+      "target_id": "TGT_ADRB3_HUMAN",
+      "chembl_target_id": "CHEMBL246",
+      "fetched": 1000,
+      "kept": 979,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 21,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 49,
+      "n_molecules": 847,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.979
+    },
+    {
+      "target_id": "TGT_CHRM1_HUMAN",
+      "chembl_target_id": "CHEMBL216",
+      "fetched": 1000,
+      "kept": 958,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 42,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 79,
+      "n_molecules": 755,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.958
+    },
+    {
+      "target_id": "TGT_CHRM2_HUMAN",
+      "chembl_target_id": "CHEMBL211",
+      "fetched": 1000,
+      "kept": 993,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 7,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 72,
+      "n_molecules": 835,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.993
+    },
+    {
+      "target_id": "TGT_CHRM3_HUMAN",
+      "chembl_target_id": "CHEMBL245",
+      "fetched": 1000,
+      "kept": 977,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 23,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 69,
+      "n_molecules": 886,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.977
+    },
+    {
+      "target_id": "TGT_CHRM4_HUMAN",
+      "chembl_target_id": "CHEMBL1821",
+      "fetched": 1000,
+      "kept": 699,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 301,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 85,
+      "n_molecules": 574,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.699
+    },
+    {
+      "target_id": "TGT_CHRM5_HUMAN",
+      "chembl_target_id": "CHEMBL2035",
+      "fetched": 1000,
+      "kept": 649,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 351,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 71,
+      "n_molecules": 552,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.649
+    },
+    {
+      "target_id": "TGT_HRH1_HUMAN",
+      "chembl_target_id": "CHEMBL231",
+      "fetched": 1000,
+      "kept": 991,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 9,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 105,
+      "n_molecules": 872,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.991
+    },
+    {
+      "target_id": "TGT_HRH2_HUMAN",
+      "chembl_target_id": "CHEMBL1941",
+      "fetched": 1000,
+      "kept": 456,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 544,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 69,
+      "n_molecules": 420,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.456
+    },
+    {
+      "target_id": "TGT_HRH3_HUMAN",
+      "chembl_target_id": "CHEMBL264",
+      "fetched": 1000,
+      "kept": 1000,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 0,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 38,
+      "n_molecules": 737,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 1.0
+    },
+    {
+      "target_id": "TGT_HRH4_HUMAN",
+      "chembl_target_id": "CHEMBL3759",
+      "fetched": 1000,
+      "kept": 986,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 14,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 56,
+      "n_molecules": 606,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.986
+    },
+    {
+      "target_id": "TGT_OPRM1_HUMAN",
+      "chembl_target_id": "CHEMBL233",
+      "fetched": 1000,
+      "kept": 965,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 32,
+      "dropped_unconvertible_unit": 3,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 71,
+      "n_molecules": 799,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.965
+    },
+    {
+      "target_id": "TGT_OPRD1_HUMAN",
+      "chembl_target_id": "CHEMBL236",
+      "fetched": 1000,
+      "kept": 954,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 36,
+      "dropped_unconvertible_unit": 10,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 80,
+      "n_molecules": 741,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.954
+    },
+    {
+      "target_id": "TGT_OPRK1_HUMAN",
+      "chembl_target_id": "CHEMBL237",
+      "fetched": 1000,
+      "kept": 977,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 16,
+      "dropped_unconvertible_unit": 7,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 70,
+      "n_molecules": 793,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.977
+    },
+    {
+      "target_id": "TGT_OPRL1_HUMAN",
+      "chembl_target_id": "CHEMBL2014",
+      "fetched": 1000,
+      "kept": 943,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 50,
+      "dropped_unconvertible_unit": 7,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 38,
+      "n_molecules": 708,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.943
+    },
+    {
+      "target_id": "TGT_CNR1_HUMAN",
+      "chembl_target_id": "CHEMBL218",
+      "fetched": 1000,
+      "kept": 958,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 42,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 47,
+      "n_molecules": 729,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.958
+    },
+    {
+      "target_id": "TGT_CNR2_HUMAN",
+      "chembl_target_id": "CHEMBL253",
+      "fetched": 1000,
+      "kept": 955,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 45,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 56,
+      "n_molecules": 859,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.955
+    },
+    {
+      "target_id": "TGT_GPR55_HUMAN",
+      "chembl_target_id": "CHEMBL1075322",
+      "fetched": 1000,
+      "kept": 989,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 11,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 12,
+      "n_molecules": 889,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.989
+    },
+    {
+      "target_id": "TGT_ADORA1_HUMAN",
+      "chembl_target_id": "CHEMBL226",
+      "fetched": 1000,
+      "kept": 980,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 19,
+      "dropped_unconvertible_unit": 1,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 73,
+      "n_molecules": 813,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.98
+    },
+    {
+      "target_id": "TGT_ADORA2A_HUMAN",
+      "chembl_target_id": "CHEMBL251",
+      "fetched": 1000,
+      "kept": 997,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 3,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 54,
+      "n_molecules": 733,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.997
+    },
+    {
+      "target_id": "TGT_ADORA2B_HUMAN",
+      "chembl_target_id": "CHEMBL255",
+      "fetched": 1000,
+      "kept": 982,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 18,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 42,
+      "n_molecules": 820,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.982
+    },
+    {
+      "target_id": "TGT_ADORA3_HUMAN",
+      "chembl_target_id": "CHEMBL256",
+      "fetched": 1000,
+      "kept": 969,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 31,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 46,
+      "n_molecules": 744,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.969
+    },
+    {
+      "target_id": "TGT_GABBR1_HUMAN",
+      "chembl_target_id": "CHEMBL2064",
+      "fetched": 9,
+      "kept": 8,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 1,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 3,
+      "n_molecules": 7,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.8889
+    },
+    {
+      "target_id": "TGT_GRM1_HUMAN",
+      "chembl_target_id": "CHEMBL3772",
+      "fetched": 1000,
+      "kept": 934,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 66,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 76,
+      "n_molecules": 744,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.934
+    },
+    {
+      "target_id": "TGT_GRM2_HUMAN",
+      "chembl_target_id": "CHEMBL5137",
+      "fetched": 1000,
+      "kept": 964,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 36,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 83,
+      "n_molecules": 750,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.964
+    },
+    {
+      "target_id": "TGT_GRM3_HUMAN",
+      "chembl_target_id": "CHEMBL2888",
+      "fetched": 504,
+      "kept": 480,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 24,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 61,
+      "n_molecules": 279,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.9524
+    },
+    {
+      "target_id": "TGT_GRM4_HUMAN",
+      "chembl_target_id": "CHEMBL2736",
+      "fetched": 1000,
+      "kept": 901,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 99,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 62,
+      "n_molecules": 667,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.901
+    },
+    {
+      "target_id": "TGT_GRM5_HUMAN",
+      "chembl_target_id": "CHEMBL3227",
+      "fetched": 1000,
+      "kept": 957,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 43,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 53,
+      "n_molecules": 851,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.957
+    },
+    {
+      "target_id": "TGT_GRM6_HUMAN",
+      "chembl_target_id": "CHEMBL4573",
+      "fetched": 193,
+      "kept": 192,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 1,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 40,
+      "n_molecules": 164,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.9948
+    },
+    {
+      "target_id": "TGT_GRM7_HUMAN",
+      "chembl_target_id": "CHEMBL3777",
+      "fetched": 374,
+      "kept": 369,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 5,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 40,
+      "n_molecules": 320,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.9866
+    },
+    {
+      "target_id": "TGT_GRM8_HUMAN",
+      "chembl_target_id": "CHEMBL3228",
+      "fetched": 261,
+      "kept": 250,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 11,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 45,
+      "n_molecules": 207,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.9579
+    },
+    {
+      "target_id": "TGT_MTNR1A_HUMAN",
+      "chembl_target_id": "CHEMBL1945",
+      "fetched": 1000,
+      "kept": 993,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 7,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 48,
+      "n_molecules": 825,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.993
+    },
+    {
+      "target_id": "TGT_MTNR1B_HUMAN",
+      "chembl_target_id": "CHEMBL1946",
+      "fetched": 1000,
+      "kept": 983,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 17,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 50,
+      "n_molecules": 796,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.983
+    },
+    {
+      "target_id": "TGT_HCRTR1_HUMAN",
+      "chembl_target_id": "CHEMBL5113",
+      "fetched": 1000,
+      "kept": 1000,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 0,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 19,
+      "n_molecules": 659,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 1.0
+    },
+    {
+      "target_id": "TGT_HCRTR2_HUMAN",
+      "chembl_target_id": "CHEMBL4792",
+      "fetched": 1000,
+      "kept": 998,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 2,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 21,
+      "n_molecules": 697,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.998
+    },
+    {
+      "target_id": "TGT_TAAR1_HUMAN",
+      "chembl_target_id": "CHEMBL5857",
+      "fetched": 1000,
+      "kept": 995,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 5,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 6,
+      "n_molecules": 582,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.995
+    },
+    {
+      "target_id": "TGT_NPY1R_HUMAN",
+      "chembl_target_id": "CHEMBL4777",
+      "fetched": 1000,
+      "kept": 967,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 33,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 61,
+      "n_molecules": 885,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.967
+    },
+    {
+      "target_id": "TGT_NPSR1_HUMAN",
+      "chembl_target_id": "CHEMBL5162",
+      "fetched": 158,
+      "kept": 144,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 14,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 7,
+      "n_molecules": 87,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.9114
+    },
+    {
+      "target_id": "TGT_GALR1_HUMAN",
+      "chembl_target_id": "CHEMBL4894",
+      "fetched": 138,
+      "kept": 117,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 21,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 10,
+      "n_molecules": 105,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.8478
+    },
+    {
+      "target_id": "TGT_SLC6A4_HUMAN",
+      "chembl_target_id": "CHEMBL228",
+      "fetched": 1000,
+      "kept": 944,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 56,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 71,
+      "n_molecules": 681,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.944
+    },
+    {
+      "target_id": "TGT_SLC6A3_HUMAN",
+      "chembl_target_id": "CHEMBL238",
+      "fetched": 1000,
+      "kept": 930,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 70,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 72,
+      "n_molecules": 607,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.93
+    },
+    {
+      "target_id": "TGT_SLC6A2_HUMAN",
+      "chembl_target_id": "CHEMBL222",
+      "fetched": 1000,
+      "kept": 983,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 17,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 68,
+      "n_molecules": 668,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.983
+    },
+    {
+      "target_id": "TGT_SLC6A1_HUMAN",
+      "chembl_target_id": "CHEMBL1903",
+      "fetched": 220,
+      "kept": 220,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 0,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 20,
+      "n_molecules": 171,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 1.0
+    },
+    {
+      "target_id": "TGT_SLC6A11_HUMAN",
+      "chembl_target_id": "CHEMBL5208",
+      "fetched": 117,
+      "kept": 117,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 0,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 16,
+      "n_molecules": 87,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 1.0
+    },
+    {
+      "target_id": "TGT_SLC6A12_HUMAN",
+      "chembl_target_id": "CHEMBL3715",
+      "fetched": 233,
+      "kept": 213,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 20,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 13,
+      "n_molecules": 77,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.9142
+    },
+    {
+      "target_id": "TGT_SLC6A13_HUMAN",
+      "chembl_target_id": "CHEMBL4535",
+      "fetched": 62,
+      "kept": 62,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 0,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 7,
+      "n_molecules": 53,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 1.0
+    },
+    {
+      "target_id": "TGT_SLC6A5_HUMAN",
+      "chembl_target_id": "CHEMBL3060",
+      "fetched": 651,
+      "kept": 620,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 31,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 34,
+      "n_molecules": 586,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.9524
+    },
+    {
+      "target_id": "TGT_SLC6A9_HUMAN",
+      "chembl_target_id": "CHEMBL2337",
+      "fetched": 1000,
+      "kept": 998,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 0,
+      "dropped_unconvertible_unit": 2,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 38,
+      "n_molecules": 895,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.998
+    },
+    {
+      "target_id": "TGT_SLC5A7_HUMAN",
+      "chembl_target_id": "CHEMBL4507",
+      "fetched": 1000,
+      "kept": 1000,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 0,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 2,
+      "n_molecules": 958,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 1.0
+    },
+    {
+      "target_id": "TGT_SLC1A1_HUMAN",
+      "chembl_target_id": "CHEMBL2721",
+      "fetched": 420,
+      "kept": 411,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 9,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 24,
+      "n_molecules": 245,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.9786
+    },
+    {
+      "target_id": "TGT_SLC1A2_HUMAN",
+      "chembl_target_id": "CHEMBL4973",
+      "fetched": 453,
+      "kept": 453,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 0,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 24,
+      "n_molecules": 276,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 1.0
+    },
+    {
+      "target_id": "TGT_SLC1A3_HUMAN",
+      "chembl_target_id": "CHEMBL3085",
+      "fetched": 510,
+      "kept": 510,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 0,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 24,
+      "n_molecules": 265,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 1.0
+    },
+    {
+      "target_id": "TGT_SLC18A1_HUMAN",
+      "chembl_target_id": "CHEMBL1838",
+      "fetched": 4,
+      "kept": 4,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 0,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 2,
+      "n_molecules": 4,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 1.0
+    },
+    {
+      "target_id": "TGT_SLC18A2_HUMAN",
+      "chembl_target_id": "CHEMBL1893",
+      "fetched": 317,
+      "kept": 317,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 0,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 13,
+      "n_molecules": 233,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 1.0
+    },
+    {
+      "target_id": "TGT_SLC18A3_HUMAN",
+      "chembl_target_id": "CHEMBL4767",
+      "fetched": 275,
+      "kept": 275,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 0,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 14,
+      "n_molecules": 247,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 1.0
+    },
+    {
+      "target_id": "TGT_HTR3A_HUMAN",
+      "chembl_target_id": "CHEMBL1899",
+      "fetched": 1000,
+      "kept": 964,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 36,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 113,
+      "n_molecules": 773,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.964
+    },
+    {
+      "target_id": "TGT_HTR3B_HUMAN",
+      "chembl_target_id": "CHEMBL3895",
+      "fetched": 10,
+      "kept": 10,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 0,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 1,
+      "n_molecules": 2,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 1.0
+    },
+    {
+      "target_id": "TGT_CHRNA4_HUMAN",
+      "chembl_target_id": "CHEMBL1882",
+      "fetched": 81,
+      "kept": 81,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 0,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 3,
+      "n_molecules": 81,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 1.0
+    },
+    {
+      "target_id": "TGT_CHRNA7_HUMAN",
+      "chembl_target_id": "CHEMBL2492",
+      "fetched": 1000,
+      "kept": 972,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 28,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 61,
+      "n_molecules": 668,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.972
+    },
+    {
+      "target_id": "TGT_CHRNB2_HUMAN",
+      "chembl_target_id": "CHEMBL1883",
+      "fetched": 1,
+      "kept": 1,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 0,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 1,
+      "n_molecules": 1,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 1.0
+    },
+    {
+      "target_id": "TGT_CHRNA3_HUMAN",
+      "chembl_target_id": "CHEMBL3068",
+      "fetched": 51,
+      "kept": 42,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 9,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 9,
+      "n_molecules": 40,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.8235
+    },
+    {
+      "target_id": "TGT_GABRA1_HUMAN",
+      "chembl_target_id": "CHEMBL1962",
+      "fetched": 421,
+      "kept": 394,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 27,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 23,
+      "n_molecules": 370,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.9359
+    },
+    {
+      "target_id": "TGT_GABRA2_HUMAN",
+      "chembl_target_id": "CHEMBL4956",
+      "fetched": 157,
+      "kept": 154,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 3,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 10,
+      "n_molecules": 147,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.9809
+    },
+    {
+      "target_id": "TGT_GABRA5_HUMAN",
+      "chembl_target_id": "CHEMBL5112",
+      "fetched": 538,
+      "kept": 535,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 3,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 18,
+      "n_molecules": 516,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.9944
+    },
+    {
+      "target_id": "TGT_GABRB2_HUMAN",
+      "chembl_target_id": "CHEMBL1920",
+      "fetched": 1,
+      "kept": 1,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 0,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 1,
+      "n_molecules": 1,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 1.0
+    },
+    {
+      "target_id": "TGT_GRIN1_HUMAN",
+      "chembl_target_id": "CHEMBL2015",
+      "fetched": 184,
+      "kept": 184,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 0,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 11,
+      "n_molecules": 136,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 1.0
+    },
+    {
+      "target_id": "TGT_GRIN2A_HUMAN",
+      "chembl_target_id": "CHEMBL1972",
+      "fetched": 162,
+      "kept": 162,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 0,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 16,
+      "n_molecules": 143,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 1.0
+    },
+    {
+      "target_id": "TGT_GRIN2B_HUMAN",
+      "chembl_target_id": "CHEMBL1904",
+      "fetched": 1000,
+      "kept": 990,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 10,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 45,
+      "n_molecules": 801,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.99
+    },
+    {
+      "target_id": "TGT_GRIA1_HUMAN",
+      "chembl_target_id": "CHEMBL2009",
+      "fetched": 462,
+      "kept": 458,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 4,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 21,
+      "n_molecules": 341,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.9913
+    },
+    {
+      "target_id": "TGT_GRIA2_HUMAN",
+      "chembl_target_id": "CHEMBL4016",
+      "fetched": 579,
+      "kept": 556,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 23,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 39,
+      "n_molecules": 391,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.9603
+    },
+    {
+      "target_id": "TGT_GRIK1_HUMAN",
+      "chembl_target_id": "CHEMBL1918",
+      "fetched": 286,
+      "kept": 286,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 0,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 22,
+      "n_molecules": 242,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 1.0
+    },
+    {
+      "target_id": "TGT_GRIK2_HUMAN",
+      "chembl_target_id": "CHEMBL3683",
+      "fetched": 204,
+      "kept": 203,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 0,
+      "dropped_unconvertible_unit": 1,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 22,
+      "n_molecules": 170,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.9951
+    },
+    {
+      "target_id": "TGT_SCN1A_HUMAN",
+      "chembl_target_id": "CHEMBL1845",
+      "fetched": 1000,
+      "kept": 1000,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 0,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 32,
+      "n_molecules": 855,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 1.0
+    },
+    {
+      "target_id": "TGT_SCN2A_HUMAN",
+      "chembl_target_id": "CHEMBL4187",
+      "fetched": 238,
+      "kept": 236,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 2,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 57,
+      "n_molecules": 195,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.9916
+    },
+    {
+      "target_id": "TGT_SCN8A_HUMAN",
+      "chembl_target_id": "CHEMBL5202",
+      "fetched": 1000,
+      "kept": 992,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 2,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 6,
+      "n_documents": 42,
+      "n_molecules": 583,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.992
+    },
+    {
+      "target_id": "TGT_SCN9A_HUMAN",
+      "chembl_target_id": "CHEMBL4296",
+      "fetched": 1000,
+      "kept": 960,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 40,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 29,
+      "n_molecules": 817,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.96
+    },
+    {
+      "target_id": "TGT_SCN10A_HUMAN",
+      "chembl_target_id": "CHEMBL5451",
+      "fetched": 904,
+      "kept": 870,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 34,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 40,
+      "n_molecules": 804,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.9624
+    },
+    {
+      "target_id": "TGT_SCN11A_HUMAN",
+      "chembl_target_id": "CHEMBL5167",
+      "fetched": 4,
+      "kept": 4,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 0,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 3,
+      "n_molecules": 3,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 1.0
+    },
+    {
+      "target_id": "TGT_CACNA1A_HUMAN",
+      "chembl_target_id": "CHEMBL4266",
+      "fetched": 4,
+      "kept": 4,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 0,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 4,
+      "n_molecules": 4,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 1.0
+    },
+    {
+      "target_id": "TGT_CACNA1B_HUMAN",
+      "chembl_target_id": "CHEMBL4478",
+      "fetched": 823,
+      "kept": 810,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 13,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 41,
+      "n_molecules": 631,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.9842
+    },
+    {
+      "target_id": "TGT_CACNA1C_HUMAN",
+      "chembl_target_id": "CHEMBL1940",
+      "fetched": 664,
+      "kept": 659,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 5,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 115,
+      "n_molecules": 512,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.9925
+    },
+    {
+      "target_id": "TGT_CACNA1D_HUMAN",
+      "chembl_target_id": "CHEMBL4138",
+      "fetched": 30,
+      "kept": 30,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 0,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 5,
+      "n_molecules": 28,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 1.0
+    },
+    {
+      "target_id": "TGT_CACNA1G_HUMAN",
+      "chembl_target_id": "CHEMBL4641",
+      "fetched": 799,
+      "kept": 761,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 38,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 45,
+      "n_molecules": 666,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.9524
+    },
+    {
+      "target_id": "TGT_CACNA1H_HUMAN",
+      "chembl_target_id": "CHEMBL1859",
+      "fetched": 1000,
+      "kept": 1000,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 0,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 6,
+      "n_molecules": 941,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 1.0
+    },
+    {
+      "target_id": "TGT_CACNA1I_HUMAN",
+      "chembl_target_id": "CHEMBL5558",
+      "fetched": 308,
+      "kept": 305,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 3,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 14,
+      "n_molecules": 282,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.9903
+    },
+    {
+      "target_id": "TGT_CACNA2D1_HUMAN",
+      "chembl_target_id": "CHEMBL1919",
+      "fetched": 1000,
+      "kept": 1000,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 0,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 10,
+      "n_molecules": 807,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 1.0
+    },
+    {
+      "target_id": "TGT_KCNQ2_HUMAN",
+      "chembl_target_id": "CHEMBL2476",
+      "fetched": 130,
+      "kept": 130,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 0,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 18,
+      "n_molecules": 123,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 1.0
+    },
+    {
+      "target_id": "TGT_KCNQ3_HUMAN",
+      "chembl_target_id": "CHEMBL2684",
+      "fetched": 5,
+      "kept": 5,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 0,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 3,
+      "n_molecules": 5,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 1.0
+    },
+    {
+      "target_id": "TGT_KCNA1_HUMAN",
+      "chembl_target_id": "CHEMBL2309",
+      "fetched": 183,
+      "kept": 181,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 2,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 11,
+      "n_molecules": 176,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.9891
+    },
+    {
+      "target_id": "TGT_KCNH2_HUMAN",
+      "chembl_target_id": "CHEMBL240",
+      "fetched": 1000,
+      "kept": 965,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 35,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 90,
+      "n_molecules": 735,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.965
+    },
+    {
+      "target_id": "TGT_KCNJ3_HUMAN",
+      "chembl_target_id": "CHEMBL1914277",
+      "fetched": 1,
+      "kept": 1,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 0,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 1,
+      "n_molecules": 1,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 1.0
+    },
+    {
+      "target_id": "TGT_KCNJ6_HUMAN",
+      "chembl_target_id": "CHEMBL2406895",
+      "fetched": 1,
+      "kept": 1,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 0,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 1,
+      "n_molecules": 1,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 1.0
+    },
+    {
+      "target_id": "TGT_TRPV1_HUMAN",
+      "chembl_target_id": "CHEMBL4794",
+      "fetched": 1000,
+      "kept": 950,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 50,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 30,
+      "n_molecules": 648,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.95
+    },
+    {
+      "target_id": "TGT_P2RX7_HUMAN",
+      "chembl_target_id": "CHEMBL4805",
+      "fetched": 1000,
+      "kept": 994,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 6,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 36,
+      "n_molecules": 860,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.994
+    },
+    {
+      "target_id": "TGT_MAOA_HUMAN",
+      "chembl_target_id": "CHEMBL1951",
+      "fetched": 1000,
+      "kept": 926,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 69,
+      "dropped_unconvertible_unit": 5,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 68,
+      "n_molecules": 714,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.926
+    },
+    {
+      "target_id": "TGT_MAOB_HUMAN",
+      "chembl_target_id": "CHEMBL2039",
+      "fetched": 1000,
+      "kept": 932,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 68,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 58,
+      "n_molecules": 719,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.932
+    },
+    {
+      "target_id": "TGT_COMT_HUMAN",
+      "chembl_target_id": "CHEMBL2023",
+      "fetched": 236,
+      "kept": 232,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 4,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 14,
+      "n_molecules": 168,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.9831
+    },
+    {
+      "target_id": "TGT_ACHE_HUMAN",
+      "chembl_target_id": "CHEMBL220",
+      "fetched": 1000,
+      "kept": 972,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 28,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 53,
+      "n_molecules": 702,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.972
+    },
+    {
+      "target_id": "TGT_BCHE_HUMAN",
+      "chembl_target_id": "CHEMBL1914",
+      "fetched": 1000,
+      "kept": 983,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 17,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 56,
+      "n_molecules": 797,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.983
+    },
+    {
+      "target_id": "TGT_DDC_HUMAN",
+      "chembl_target_id": "CHEMBL1843",
+      "fetched": 19,
+      "kept": 17,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 2,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 2,
+      "n_molecules": 17,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.8947
+    },
+    {
+      "target_id": "TGT_TH_HUMAN",
+      "chembl_target_id": "CHEMBL1969",
+      "fetched": 5,
+      "kept": 5,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 0,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 2,
+      "n_molecules": 5,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 1.0
+    },
+    {
+      "target_id": "TGT_TPH2_HUMAN",
+      "chembl_target_id": "CHEMBL5433",
+      "fetched": 258,
+      "kept": 258,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 0,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 7,
+      "n_molecules": 141,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 1.0
+    },
+    {
+      "target_id": "TGT_PDE4A_HUMAN",
+      "chembl_target_id": "CHEMBL254",
+      "fetched": 1000,
+      "kept": 973,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 27,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 84,
+      "n_molecules": 833,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.973
+    },
+    {
+      "target_id": "TGT_PDE4B_HUMAN",
+      "chembl_target_id": "CHEMBL275",
+      "fetched": 1000,
+      "kept": 999,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 1,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 79,
+      "n_molecules": 889,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.999
+    },
+    {
+      "target_id": "TGT_PDE4D_HUMAN",
+      "chembl_target_id": "CHEMBL288",
+      "fetched": 1000,
+      "kept": 966,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 34,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 77,
+      "n_molecules": 767,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.966
+    },
+    {
+      "target_id": "TGT_PDE10A_HUMAN",
+      "chembl_target_id": "CHEMBL4409",
+      "fetched": 1000,
+      "kept": 983,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 17,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 50,
+      "n_molecules": 914,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.983
+    },
+    {
+      "target_id": "TGT_NTRK2_HUMAN",
+      "chembl_target_id": "CHEMBL4898",
+      "fetched": 1000,
+      "kept": 1000,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 0,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 25,
+      "n_molecules": 901,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 1.0
+    },
+    {
+      "target_id": "TGT_NTRK1_HUMAN",
+      "chembl_target_id": "CHEMBL2815",
+      "fetched": 1000,
+      "kept": 977,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 23,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 65,
+      "n_molecules": 855,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.977
+    },
+    {
+      "target_id": "TGT_GSK3B_HUMAN",
+      "chembl_target_id": "CHEMBL262",
+      "fetched": 1000,
+      "kept": 966,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 34,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 64,
+      "n_molecules": 909,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.966
+    },
+    {
+      "target_id": "TGT_CDK5_HUMAN",
+      "chembl_target_id": "CHEMBL4036",
+      "fetched": 1000,
+      "kept": 932,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 68,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 34,
+      "n_molecules": 845,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.932
+    },
+    {
+      "target_id": "TGT_NR3C1_HUMAN",
+      "chembl_target_id": "CHEMBL2034",
+      "fetched": 1000,
+      "kept": 905,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 94,
+      "dropped_unconvertible_unit": 1,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 36,
+      "n_molecules": 434,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.905
+    },
+    {
+      "target_id": "TGT_ESR1_HUMAN",
+      "chembl_target_id": "CHEMBL206",
+      "fetched": 1000,
+      "kept": 922,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 73,
+      "dropped_unconvertible_unit": 5,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 49,
+      "n_molecules": 657,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.922
+    },
+    {
+      "target_id": "TGT_RORA_HUMAN",
+      "chembl_target_id": "CHEMBL5868",
+      "fetched": 354,
+      "kept": 338,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 16,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 65,
+      "n_molecules": 293,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.9548
+    },
+    {
+      "target_id": "TGT_SIGMAR1_HUMAN",
+      "chembl_target_id": "CHEMBL287",
+      "fetched": 1000,
+      "kept": 963,
+      "dropped_unmapped_type": 0,
+      "dropped_no_value": 37,
+      "dropped_unconvertible_unit": 0,
+      "dropped_ambiguous_unit": 0,
+      "n_documents": 57,
+      "n_molecules": 825,
+      "notes": [
+        "only standardised ChEMBL measurements ingested",
+        "censored values retained with their qualifier",
+        "absent pairs are unlabelled, not negative"
+      ],
+      "retention_rate": 0.963
+    }
+  ],
+  "descriptor_set_version": "desc-v1",
+  "descriptor_columns": [
+    "mol_weight",
+    "clogp",
+    "tpsa",
+    "desc_exact_mass",
+    "desc_heavy_atoms",
+    "desc_num_rings",
+    "desc_num_aromatic_rings",
+    "desc_num_saturated_rings",
+    "desc_num_bridgehead_atoms",
+    "desc_fraction_csp3",
+    "desc_num_rotatable_bonds",
+    "desc_num_hbd",
+    "desc_num_hba",
+    "desc_num_heteroatoms",
+    "desc_num_charged_atoms",
+    "desc_formal_charge",
+    "desc_num_stereocentres",
+    "desc_num_amide_bonds",
+    "desc_num_basic_nitrogens",
+    "desc_num_acidic_groups",
+    "desc_max_partial_charge_gap"
+  ]
+}

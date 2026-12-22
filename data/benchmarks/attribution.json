@@ -1,0 +1,31 @@
+{
+  "schema_version": "npn-data-attribution-1.0",
+  "entries": [
+    {
+      "scope": [
+        "benchmarks/evidence_retrieval/v1/*",
+        "data/benchmarks/applicability_calibration.json",
+        "data/benchmarks/calibration_analysis.json",
+        "data/benchmarks/evaluation_v6.json",
+        "data/benchmarks/leakage_audit_v5.json",
+        "data/benchmarks/leakage_audit_v6.json"
+      ],
+      "source": "ChEMBL database, EMBL-EBI",
+      "source_url": "https://www.ebi.ac.uk/chembl/",
+      "license": "CC BY-SA 3.0 Unported",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "attribution": "Contains selected or aggregate data derived from the ChEMBL database (EMBL-EBI), adapted for NeuropharmacologyNext benchmark and evaluation workflows.",
+      "share_alike": true,
+      "limitations": "The complete frozen candidate Parquet populations are included under data/candidates/ and documented by data/candidates/attribution.json. The frozen raw ChEMBL cache and identity-resolution index are not included. Evidence Retrieval v1 records candidate_id cns_chembl_candidate_20261219 and cannot be fully reproduced from this public copy without those omitted source assets."
+    },
+    {
+      "scope": [
+        "benchmarks/molecular_identity/v1/*"
+      ],
+      "source": "NPN synthetic benchmark cases; structures and expected states constructed for identity-policy tests",
+      "license": "Project test assets",
+      "note": "The molecular-identity benchmark uses benchmark-constructed synthetic references and is not a ChEMBL population dataset."
+    }
+  ],
+  "note": "Machine-readable attribution metadata. See DATA_LICENSES.md for human-readable data-license and redistribution guidance."
+}

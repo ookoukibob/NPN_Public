@@ -1,0 +1,355 @@
+name: verify
+
+# WHAT THIS RUNS, AND WHAT IT DELIBERATELY DOES NOT
+#
+# This job verifies the schema/projection/contract layer and runs the affinity suites so their real status is
+# visible. It does NOT retrain the model: the artifact (data/models/*.joblib) and the PostgreSQL ChEMBL
+# snapshot are git-ignored and cannot be produced on a hosted runner. Tests needing them SKIP with a stated
+# reason, and their counts are printed — never counted as passing.
+#
+# THE DEFECT THIS WORKFLOW FIXED IN ITSELF
+#
+# The previous affinity step read:
+#
+#     set +e
+#     python -m pytest ...
+#     status=$?
+#     echo "exit status: $status"
+#     exit 0
+#
+# Run 5 therefore reported SUCCESS while the affinity suites printed "6 passed, 35 skipped, 23 errors" and
+# pytest exited 1. The 23 errors came from an `assert EVAL.exists()` inside a fixture, which raises a setup
+# ERROR rather than skipping — and the shell discarded the exit code that would have shown it.
+#
+# Both halves are fixed: the fixtures now skip on a missing report (skip is for an absent optional resource
+# only; a corrupt report still fails), and this step no longer captures the exit code at all. pytest's own
+# status reaches the job, so failed / error / collection-error / import-error all fail the workflow.
+#
+# WHAT THIS DOES NOT MEAN
+#
+# A green check here says the executed tests passed. It does NOT say the model trained, the conformal
+# coverage was recomputed, or population conservation held against real data. Those need the artifact and
+# the database, and are evidenced by the local strict-mode run recorded in the phase report.
+
+on:
+  push:
+    branches:
+      - "agent/**"
+      - "sync/**"
+  pull_request:
+    branches:
+      - "agent/**"
+      - "main"
+  workflow_dispatch:
+
+jobs:
+  schema:
+    name: schema, contract and affinity tests (no database)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install the core package and test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e services/np-core
+          # Pinned to the stack this suite was verified against. Unpinned, a newer starlette requires
+          # `httpx2` and the TestClient import fails at collection, before any assertion runs.
+          pip install "starlette==1.10.0" "fastapi>=0.110,<1" "httpx>=0.27" pytest pyyaml
+
+      - name: Record the resolved dependency versions
+        run: |
+          python - <<'PY'
+          import importlib.metadata as md
+          for name in ("starlette", "fastapi", "httpx", "pytest"):
+              try:
+                  print(f"{name:12} {md.version(name)}")
+              except md.PackageNotFoundError:
+                  print(f"{name:12} NOT INSTALLED")
+          PY
+
+      - name: Confirm the test client imports
+        run: |
+          python - <<'PY'
+          from fastapi.testclient import TestClient  # noqa: F401
+          print("TestClient import: OK")
+          PY
+
+      - name: Preflight — which optional assets are absent, and what that costs
+        run: |
+          echo "=== optional assets ==="
+          for f in data/models/drd2_ki_regressor.joblib \
+                   data/experiments/phase-03.6/drd2_ki_regression/evaluation.json; do
+            if [ -f "$f" ]; then echo "PRESENT: $f"; else echo "ABSENT : $f"; fi
+          done
+          echo "PostgreSQL ChEMBL snapshot: not available on a hosted runner by design"
+          echo
+          echo "Absent evaluation report  -> population/metric agreement tests SKIP"
+          echo "Absent model artifact     -> estimator/interval/provenance tests SKIP"
+          echo "Skips are reported in the pytest output; they are never counted as passes."
+
+      - name: Schema, projection and contract tests
+        run: |
+          python -m pytest \
+            services/np-core/tests/test_projection_semantics.py \
+            services/np-core/tests/test_error_disclosure.py \
+            services/np-core/tests/test_annotation_taxonomy_v2.py \
+            -o addopts="" -q -rs --tb=short \
+            -k "not test_the_real_cards_report_complete_and_keep_their_limitations \
+                and not test_the_real_ensemble_reports_complete \
+                and not test_the_real_served_block_keeps_its_scientific_caveats"
+
+      # The three deselected above assert on live /api/models model cards. With no artifact the endpoint
+      # returns a reduced body, so they FAIL rather than skip, and they pass locally where artifacts exist.
+      # They are excluded on purpose — not converted to skips, and never reported as passing.
+
+      - name: Applicability-domain logic (no artifact, no database)
+        run: |
+          # Pure-function tests: fingerprint contract, Tanimoto mechanics, top-k LOO self-exclusion,
+          # cluster construction and fallback, cluster-bootstrap grouping, statistical units, detector
+          # denominators. RDKit is installed via `pip install -e services/np-core`; nothing here needs the
+          # model artifact, the evaluation report, PostgreSQL or the ChEMBL snapshot.
+          python -m pytest \
+            services/np-core/tests/test_applicability_domain.py \
+            services/np-core/tests/test_applicability_domain_v2.py \
+            services/np-core/tests/test_applicability_domain_loo.py \
+            -o addopts="" -q -rs --tb=short
+
+      - name: P0 containment (training gate, validity propagation)
+        run: |
+          # Phase 3.8.5. These are the controls that prevent the Phase 3.8.3 failure class:
+          #   - the training entrypoint refuses an unqualified frame (no provenance, digest mismatch,
+          #     missing semantic columns, unresolved annotation);
+          #   - /api/reliability publishes no metric for a withheld scope, and a family aggregate
+          #     inherits its members' validity.
+          # Both suites call real functions and real routes; neither mocks the enforcement layer.
+          python -m pytest \
+            services/np-core/tests/test_p0_containment.py \
+            services/np-core/tests/test_p0_reliability_containment.py \
+            -o addopts="" -q -rs --tb=short
+
+      - name: Candidate reconstruction (semantic preservation, signed-null sentinel)
+        run: |
+          # Phase 3.8.6 / 3.8.7. Three suites:
+          #   test_candidate_reconstruction.py - a quarantined payload becomes a row, not a discard; no
+          #     label column; the content digest binds the file; a dirty tree cannot claim derivation.
+          #   test_stringified_null_sentinel.py - the four-character 'nan' sentinel is rejected by the
+          #     writer, and the ingest path actually calls it (a function that exists but is unused is
+          #     not a control - that is precisely the defect this suite pins).
+          #   test_semantic_normalisation.py - one qualifier vocabulary ('unspecified' never becomes '='),
+          #     and a FIELD-AWARE text policy: 'nan' is dropped only in the two fields where the audit
+          #     proves it is a serialisation artifact, never in a field where it could be real text.
+          # The live-store assertions skip without NPN_REQUIRE_DATABASE_TESTS, and are run in the
+          # database job where PostgreSQL is present.
+          python -m pytest \
+            services/np-core/tests/test_candidate_reconstruction.py \
+            services/np-core/tests/test_stringified_null_sentinel.py \
+            services/np-core/tests/test_semantic_normalisation.py \
+            -o addopts="" -q -rs --tb=short
+
+      - name: Canonical-store remediation and provenance contract
+        run: |
+          # Phase 3.8.8 / 3.8.9. Three suites:
+          #   test_canonical_store_migration.py - the migration is PREPARED, not applied. Pins that --apply
+          #     refuses without an EXACT NPN_OWNER_AUTHORIZED=1, that no statement UPDATEs `qualifier`
+          #     directly (the historical value must survive), that sentinel removal is confined to the two
+          #     audited columns, and that the correction is derived from the payload rather than guessed.
+          #   test_provenance_contract.py - the cache is the source; its content identity is anchored by a
+          #     tracked 64-hex snapshot digest; regeneration is impossible because the fetch pins no
+          #     release; the builder now verifies the cache on read.
+          #   test_artifact_and_cache_integrity.py - a persisted artifact with a pointer, cache verification
+          #     that fails closed on a modified/missing/extra file, separated version axes, and a provenance
+          #     matrix whose overall status is the weakest component.
+          python -m pytest \
+            services/np-core/tests/test_canonical_store_migration.py \
+            services/np-core/tests/test_provenance_contract.py \
+            services/np-core/tests/test_artifact_and_cache_integrity.py \
+            -o addopts="" -q -rs --tb=short
+
+      - name: Semantic consistency regression (Phase 3.9.1 / 3.9.1.1)
+        run: |
+          # Runs the semantic contract and consumer tests on every pull request:
+          #   test_phase_3_9_1_semantics.py      - G-02/G-03 mapping, modality and effect separation
+          #   test_phase_3_9_1_1_semantics.py    - downstream profile/graph/API/SQLite/loader semantics
+          #   test_phase_3_9_1_1_cross_pipeline.py - actual candidate records through the full pipeline
+          #   test_phase_3_9_1_2_residual_consumers.py - shared scope rule, label provenance,
+          #     dataset manifest scope distribution, legacy SQLite upgrade/idempotency
+          #   test_phase_3_9_2_benchmarks.py    - benchmark schema, manifest hashes, harness
+          #     failure-detection logic on synthetic evidence (full benchmark is local-only)
+          #   test_phase_3_9_3_contract.py      - Evidence Contract v1 typed semantics, schema,
+          #     measurement/pA2/censoring, comparability, provenance, conflicts, abstention and
+          #     fixture-backed records (no frozen assets required)
+          #   test_phase_3_9_4_remediation.py   - endpoint/text/pA2 remediation classification,
+          #     identity states, deterministic assay extraction, comparability guard and
+          #     non-granting qualification framework (no frozen assets required)
+          #   test_phase_3_9_5_validation.py    - comparability v2 three-axis model, identity
+          #     resolver outcome mapping, blind extraction validation protocol, pA2 review
+          #     queue and qualification gate validation (synthetic/no frozen assets required)
+          #   test_layer_a.py / test_data.py     - identity invariance and ChEMBL conversion
+          #   test_store.py / test_mechanism.py / test_evidence.py / test_api.py
+          # Cache-dependent assertions skip with a stated reason when the git-ignored ChEMBL cache
+          # is absent on a hosted runner; they are never converted to passes.
+          # test_unavailable_predictions_do_not_carry_a_score needs the git-ignored model artifact
+          # (it failed on the hosted runner because no adapter was loaded) and is deselected
+          # explicitly here, not converted to a skip; all other API/semantic tests run.
+          python -m pytest \
+            services/np-core/tests/test_phase_3_9_1_semantics.py \
+            services/np-core/tests/test_phase_3_9_1_1_semantics.py \
+            services/np-core/tests/test_phase_3_9_1_1_cross_pipeline.py \
+            services/np-core/tests/test_phase_3_9_1_2_residual_consumers.py \
+            services/np-core/tests/test_phase_3_9_2_benchmarks.py \
+            services/np-core/tests/test_phase_3_9_3_contract.py \
+            services/np-core/tests/test_phase_3_9_4_remediation.py \
+            services/np-core/tests/test_phase_3_9_5_validation.py \
+            services/np-core/tests/test_layer_a.py \
+            services/np-core/tests/test_data.py \
+            services/np-core/tests/test_store.py \
+            services/np-core/tests/test_mechanism.py \
+            services/np-core/tests/test_evidence.py \
+            services/np-core/tests/test_api.py \
+            -k "not test_unavailable_predictions_do_not_carry_a_score" \
+            -o addopts="" -q -rs --tb=short
+
+      - name: Affinity suites (exit status is NOT captured)
+        run: |
+          python -m pytest \
+            services/np-core/tests/test_affinity_regression.py \
+            services/np-core/tests/test_affinity_population_consistency.py \
+            services/np-core/tests/test_affinity_card_projection.py \
+            services/np-core/tests/test_affinity_card_provenance.py \
+            -o addopts="" -q -rs --tb=short
+
+      # pytest's own exit status reaches the job. failed, error, collection error and import error all fail
+      # the workflow. A run in which every test skipped is a test-selection problem, not a success — the
+      # suite's non-skippable tests (conformal function behaviour, schema shape) still execute and would
+      # fail loudly if they were broken.
+
+      - name: State what was and was not verified
+        run: |
+          echo "Verified here: schema shape, release-boundary projection, error disclosure, taxonomy, and"
+          echo "  whichever affinity tests do not need the git-ignored artifact or evaluation report."
+          echo "Skipped in CI (stated in the pytest output): population conservation, real conformal"
+          echo "  coverage, and artifact-backed provenance — all require local generated files."
+          echo "NOT exercised anywhere in CI: model training, the PostgreSQL cohort, real residuals."
+
+  database:
+    name: PostgreSQL — migrations, schema contract and canonical SQL behaviour
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    # A real PostgreSQL, so the canonical SQL is executed rather than only inspected.
+    #
+    # LIMIT OF THIS JOB, stated plainly: it holds NO ChEMBL snapshot. It proves the migrations apply, the
+    # schema contract holds and the canonical queries execute and filter correctly on a small hand-built
+    # fixture. It does NOT prove the scientific cohorts; those numbers are verified locally against the real
+    # snapshot and recorded in the phase reports.
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: npn
+          POSTGRES_PASSWORD: npn
+          POSTGRES_DB: npn_ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+
+    env:
+      NPN_DATABASE_URL: postgresql://npn:npn@127.0.0.1:5432/npn_ci
+      PYTHONIOENCODING: utf-8
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install the core package
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e services/np-core
+          pip install "starlette==1.10.0" "fastapi>=0.110,<1" "httpx>=0.27" pytest pyyaml
+
+      - name: Confirm PostgreSQL is reachable and the driver is installed
+        run: |
+          # This step also proves psycopg comes in from the package install, not from someone's venv.
+          python - <<'PY'
+          import os
+          import psycopg
+
+          url = os.environ["NPN_DATABASE_URL"]
+          with psycopg.connect(url, connect_timeout=5) as c, c.cursor() as cur:
+              cur.execute("SELECT version()")
+              print("connected:", cur.fetchone()[0][:40])
+              cur.execute("SELECT current_database()")
+              print("database :", cur.fetchone()[0])
+              cur.execute("SELECT to_regclass('npn.source_activity')")
+              print("npn schema migrated:", cur.fetchone()[0] is not None)
+          print("psycopg imported from the installed package, PostgreSQL reachable")
+          PY
+
+      - name: Apply the migrations in order
+        run: |
+          python scripts/apply_migrations.py
+
+      - name: Schema contract and canonical SQL behaviour
+        run: |
+          # Executes the live canonical queries against the migrated schema and checks the cohort filters
+          # on a purpose-built fixture. A failure here is a real SQL or schema defect.
+          #
+          # Phase 3.8.6 note: the stringified-null sentinel counts (323,667 / 460,841 / 144,391) are facts
+          # about the LOCAL production snapshot, not about this freshly-migrated CI database. Asserting
+          # them here would fail on an empty schema for the wrong reason, so those assertions live in
+          # test_stringified_null_sentinel.py and skip unless NPN_REQUIRE_DATABASE_TESTS is set — which
+          # this job deliberately does not set. The schema-independent half of that suite (the writer
+          # rejects the sentinel; the ingest path calls it) runs in the schema job.
+          python -m pytest services/np-core/tests/test_postgres_schema_contract.py \
+            -o addopts="" -q -rs --tb=short
+
+      - name: State what this job proved
+        run: |
+          echo "Proved here: migrations apply in order, schema contract holds, live canonical SQL executes"
+          echo "  against a real PostgreSQL and its filters behave on a small fixture."
+          echo "NOT proved here: the scientific cohorts (11,358 / 8,267 / 7,693 / 6,127). Those need the"
+          echo "  ChEMBL snapshot, which a hosted runner does not carry; they are verified locally and"
+          echo "  recorded in docs/validation/phase-03.5 and phase-03.6."
+
+  frontend:
+    name: frontend — lockfile install, typecheck and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    # Reproducible install from the committed apps/web/package-lock.json (npm ci), then the same
+    # two commands CONTRIBUTING documents locally. No dependency upgrade is performed here: npm ci
+    # installs exactly the locked versions. The build runs the TypeScript project build before Vite.
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+
+      - name: Install frontend dependencies from the lockfile
+        working-directory: apps/web
+        run: npm ci
+
+      - name: TypeScript typecheck
+        working-directory: apps/web
+        run: npm run typecheck
+
+      - name: Production build
+        working-directory: apps/web
+        run: npm run build

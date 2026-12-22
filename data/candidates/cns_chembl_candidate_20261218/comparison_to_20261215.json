@@ -1,0 +1,204 @@
+{
+  "activity_ids_same_ordered": true,
+  "activity_ids_unique": true,
+  "assay_modality_new": {
+    "adme": 4216,
+    "binding": 458744,
+    "functional": 82805,
+    "toxicity": 3036,
+    "unknown": 26
+  },
+  "common_changed_columns": [
+    "mechanism"
+  ],
+  "dataset_ids": {
+    "new": "cns_chembl_candidate_20261218",
+    "old": "cns_chembl_candidate_20261215"
+  },
+  "disposition_new": {
+    "CANDIDATE_ELIGIBLE_FOR_FURTHER_REVIEW": 323913,
+    "QUARANTINED_UNRESOLVED_SEMANTICS": 224914
+  },
+  "disposition_old": {
+    "CANDIDATE_ELIGIBLE_FOR_FURTHER_REVIEW": 323913,
+    "QUARANTINED_UNRESOLVED_SEMANTICS": 224914
+  },
+  "disposition_same": true,
+  "files": {
+    "data/candidates/cns_chembl_candidate_20261215/cns_chembl_candidate_20261215.activities.parquet": {
+      "bytes": 59188728,
+      "sha256": "ec990d62415955b2a6a87de0ff220a4d71eefd03ddd72987d144c2ba359ef9b1"
+    },
+    "data/candidates/cns_chembl_candidate_20261215/cns_chembl_candidate_20261215.manifest.json": {
+      "bytes": 3218,
+      "sha256": "60bd47c622304c53a3689467d201776115417be1f7594f8e93e3b269aea3df93"
+    },
+    "data/candidates/cns_chembl_candidate_20261215/pointer.json": {
+      "bytes": 1194,
+      "sha256": "ae7f44c695ed0c999aab378bb0a30ad77341519b3033546fe5a15e20ae2c89be"
+    },
+    "data/candidates/cns_chembl_candidate_20261215/version_declaration.json": {
+      "bytes": 1295,
+      "sha256": "0c57ddec7de3815602989e7531c87070131039d5c6dd6ff9419d30bfb3ca2388"
+    },
+    "data/candidates/cns_chembl_candidate_20261218/cns_chembl_candidate_20261218.activities.parquet": {
+      "bytes": 59258094,
+      "sha256": "778f687048d30ee038de412f90a4d664bd3284be3285540353e5f7806484ecb0"
+    },
+    "data/candidates/cns_chembl_candidate_20261218/cns_chembl_candidate_20261218.manifest.json": {
+      "bytes": 4205,
+      "sha256": "2516109a556fc3febb8b0b12401f097d8401e1a680f1859f81c356940df6a76a"
+    },
+    "data/candidates/cns_chembl_candidate_20261218/pointer.json": {
+      "bytes": 1202,
+      "sha256": "9edb5246af0f6ead3e77d3135ce5c95aded07cf055ebe37ee5e990e9b552144b"
+    },
+    "data/candidates/cns_chembl_candidate_20261218/version_declaration.json": {
+      "bytes": 1017,
+      "sha256": "0d6053c4bb0febca9e618caa61779cc245242ecf92fe2e7b46d547078ca5152e"
+    }
+  },
+  "functional_effect_new": {
+    "activator": 31,
+    "agonist": 4762,
+    "antagonist": 2323,
+    "inhibitor": 117,
+    "inverse_agonist": 218,
+    "nan": 466022,
+    "negative_allosteric_modulator": 283,
+    "partial_agonist": 637,
+    "positive_allosteric_modulator": 518,
+    "substrate": 20,
+    "unknown": 73896
+  },
+  "g02": {
+    "new_inhibitor_antagonist_rows": 0,
+    "new_mechanism_of_inhibitor_rows": {
+      "enzyme_inhibitor": 10241,
+      "nan": 107,
+      "transporter_inhibitor": 459,
+      "unknown": 3078
+    },
+    "old_antagonist_rows": 22699,
+    "old_antagonist_to_new": {
+      "antagonist": 8706,
+      "enzyme_inhibitor": 10241,
+      "transporter_inhibitor": 459,
+      "unknown": 3293
+    },
+    "old_mechanism_of_inhibitor_rows": {
+      "antagonist": 13778,
+      "nan": 107
+    },
+    "raw_inhibitor_candidate_rows": 13885
+  },
+  "g03": {
+    "new_binding_only_by_endpoint": {
+      "kd": 2676,
+      "ki": 176313
+    },
+    "new_binding_only_by_modality": {
+      "binding": 178989
+    },
+    "new_binding_only_by_source_action": {
+      "BINDING AGENT": 4680,
+      "nan": 174309
+    },
+    "new_f_binding_only": 0,
+    "new_functional_effect_explicit_rows": 8909,
+    "new_functional_effect_unknown_rows": 73896,
+    "new_functional_rows_functional_effect_null": 0,
+    "new_nonfunctional_rows_functional_effect_nonnull": 0,
+    "new_unknown_to_new_binding_only": 0,
+    "old_f_binding_only": 10640,
+    "old_f_binding_only_to_new_mechanism": {
+      "unknown": 10640
+    },
+    "old_lowercase_ic50_ec50_binding_only": {
+      "n": 239,
+      "new_assay_type": {
+        "B": 236,
+        "T": 3
+      },
+      "new_functional_effect": {
+        "nan": 239
+      },
+      "new_mechanism": {
+        "unknown": 239
+      },
+      "new_modality": {
+        "binding": 236,
+        "toxicity": 3
+      },
+      "new_source_action": {
+        "BINDING AGENT": 239
+      },
+      "old_assay_type": {
+        "B": 236,
+        "T": 3
+      }
+    }
+  },
+  "mechanism_changed_rows": 27557,
+  "mechanism_new": {
+    "agonist": 8779,
+    "antagonist": 8706,
+    "binding_only": 178989,
+    "channel_blocker": 528,
+    "channel_opener": 1,
+    "enzyme_inhibitor": 10241,
+    "inverse_agonist": 360,
+    "nan": 80275,
+    "negative_allosteric_modulator": 431,
+    "partial_agonist": 1306,
+    "positive_allosteric_modulator": 1105,
+    "transporter_inhibitor": 459,
+    "transporter_substrate": 18,
+    "unknown": 257629
+  },
+  "mechanism_old": {
+    "agonist": 9084,
+    "antagonist": 22699,
+    "binding_only": 191042,
+    "channel_blocker": 1657,
+    "channel_opener": 1,
+    "inverse_agonist": 367,
+    "nan": 80275,
+    "negative_allosteric_modulator": 443,
+    "partial_agonist": 1308,
+    "positive_allosteric_modulator": 1143,
+    "unknown": 240808
+  },
+  "new_columns": [
+    "assay_modality",
+    "functional_effect",
+    "source_action_type",
+    "target_family"
+  ],
+  "old_dtypes_preserved": true,
+  "semantic_nulls_new": {
+    "assay_modality": 0,
+    "functional_effect": 466022,
+    "source_action_type": 505777,
+    "target_family": 0
+  },
+  "shape": {
+    "new": [
+      548827,
+      49
+    ],
+    "old": [
+      548827,
+      45
+    ]
+  },
+  "target_family_new": {
+    "enzyme": 56069,
+    "gpcr": 333412,
+    "ion_channel": 74186,
+    "kinase": 26538,
+    "nuclear_receptor": 20630,
+    "other": 6508,
+    "transporter": 31484
+  }
+}

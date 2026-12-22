@@ -1,0 +1,23 @@
+{
+  "dataset_id": "cns_chembl_candidate_20261215",
+  "evidence": {
+    "schema_version": "45 columns, unchanged layout from Phase 3.8.6; no structural change",
+    "semantic_contract_version": "qualifier 'unspecified' is preserved on 82,196 rows and absent relations were not promoted to '='; the field-aware text normalisation is applied. Both are semantic 1.1.0 properties. Semantic 1.0.0 would have promoted absent relation to '=' or carried the literal placeholder.",
+    "transformation_version": "the normalisation implementation that produced these values"
+  },
+  "manifest_sha256": "60bd47c622304c53a3689467d201776115417be1f7594f8e93e3b269aea3df93",
+  "note": "This artifact was built at commit a5587bc (Phase 3.8.7), before the version axes were split. The original manifest is preserved byte-for-byte; these declarations are added alongside it and were determined from the artifact's actual content.",
+  "qualifier_distribution": {
+    "<": 11112,
+    "<=": 66,
+    "=": 386689,
+    ">": 68396,
+    ">=": 330,
+    "unspecified": 82196,
+    "~": 38
+  },
+  "schema_version": "cns-candidate-1.0.0",
+  "semantic_contract_version": "cns-semantics-1.1.0",
+  "source_snapshot_id": "chembl-snapshot-20261201T075425Z",
+  "transformation_version": "cns-transform-1.1.0"
+}

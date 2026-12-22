@@ -1,0 +1,16 @@
+{
+  "artifact_bytes": 59258002,
+  "artifact_path": "data/candidates/cns_chembl_candidate_20261219/cns_chembl_candidate_20261219.activities.parquet",
+  "artifact_sha256": "c3425d6fd1f88cc499402a77f00f7a643ab781eff551282069a096dd3ffdf650",
+  "builder_commit": "454f04221f34689d9cef2ec1c5ff70e1eef608f5",
+  "columns": 49,
+  "dataset_id": "cns_chembl_candidate_20261219",
+  "dataset_status": "CANDIDATE_NOT_QUALIFIED_FOR_TRAINING",
+  "retrieval": "The artifact is a versioned file at `artifact_path` (or within the local staging root if untracked); verify with scripts/verify_candidate_artifact.py --dataset-id <dataset_id> --root <root>. No network retrieval is required. Do not substitute an artifact from another dataset id.",
+  "rows": 548827,
+  "schema": "cns-candidate-1.1.0",
+  "semantic_contract_version": "cns-semantics-1.3.0",
+  "source_snapshot_id": "chembl-snapshot-20261201T075425Z",
+  "transformation_version": "cns-transform-1.3.0",
+  "verification": "sha256 of the file must equal artifact_sha256, its byte size must equal artifact_bytes, and the row/column counts recorded in the manifest must match the parquet. A missing or mismatched file is a failure, not a fallback."
+}

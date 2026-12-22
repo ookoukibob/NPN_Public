@@ -1,0 +1,2565 @@
+{
+ "aggregate_method": "sha256(for f in sorted(*.json): name || 0x00 || bytes) \u2014 the builder scheme, preserved exactly",
+ "cache_content_sha256": "2f0e0cf3349c50d9d12ce531ff07d309fe4ecb719edca5e3c069f5af97f85762",
+ "cache_id": "chembl-snapshot-20261201T075425Z",
+ "digest_schemes": {
+  "cache_content_sha256": "sha256(name || 0x00 || bytes) over sorted(*.json) \u2014 the builder scheme",
+  "snapshot_pages_only_sha256": "the frozen snapshot attestation scheme; different recipe, so the two digests are NOT comparable"
+ },
+ "facts_vs_inferences": {
+  "facts": [
+   "n_files",
+   "cache_content_sha256",
+   "files[*].bytes",
+   "files[*].sha256"
+  ],
+  "inferences": [
+   "source_release (unknown; see source_release_note)"
+  ]
+ },
+ "files": {
+  "chembl_act_CHEMBL1075322_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 1604183,
+   "sha256": "f59792cf3d57dc47c448c864c89e32d99081520b0160d481adf7f4a46651d873"
+  },
+  "chembl_act_CHEMBL1075322_Ki_Kd_IC50_EC50_1000_1000.json": {
+   "bytes": 235550,
+   "sha256": "877fb79d6634bae98ddfffd660955aa3535648ded28fe54e6a834bf6bb767d43"
+  },
+  "chembl_act_CHEMBL1805_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 297717,
+   "sha256": "f96de604e2573df1b13db56c772f6c107ceab0ebc3771f0cf60e7811a1a9d9dc"
+  },
+  "chembl_act_CHEMBL1821_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 1495473,
+   "sha256": "317e174549c01f921b2fe6be8a49cc168b8f3ea824251de685c1538876f81960"
+  },
+  "chembl_act_CHEMBL1821_Ki_Kd_IC50_EC50_1000_1000.json": {
+   "bytes": 1465943,
+   "sha256": "457ecf2c9ea464e696148a1686f9e689158916122542dc08b82cad1bdc89fa5f"
+  },
+  "chembl_act_CHEMBL1821_Ki_Kd_IC50_EC50_2000_1000.json": {
+   "bytes": 1495131,
+   "sha256": "15ec1a210a9abc88a5af761563a1522a5a55e01cb351de64bd79b81a932a0b06"
+  },
+  "chembl_act_CHEMBL1821_Ki_Kd_IC50_EC50_3000_1000.json": {
+   "bytes": 1619223,
+   "sha256": "2c3d4e9febf3a4b7848e1f1d99c611447d5c19c2d0d32a5c7d74cac9e8345cad"
+  },
+  "chembl_act_CHEMBL1821_Ki_Kd_IC50_EC50_4000_1000.json": {
+   "bytes": 1659773,
+   "sha256": "2cd32986160ad505d15400a11cafd53fa89d710ae5625d82aa4eb813ca681cd0"
+  },
+  "chembl_act_CHEMBL1833_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 1487562,
+   "sha256": "77bc0390227c4137cec001501336dee754958add0f00af42dbe28693f527ab4e"
+  },
+  "chembl_act_CHEMBL1833_Ki_Kd_IC50_EC50_1000_1000.json": {
+   "bytes": 1486440,
+   "sha256": "63257baf4b28de860ff4abf751375f038a61dbc02daf317bc0022de38f7c9598"
+  },
+  "chembl_act_CHEMBL1833_Ki_Kd_IC50_EC50_2000_1000.json": {
+   "bytes": 1495169,
+   "sha256": "d46bbe03ad666b39d3aa38d88446548327eba75bf06a587e4207b178b8ff6f90"
+  },
+  "chembl_act_CHEMBL1833_Ki_Kd_IC50_EC50_3000_1000.json": {
+   "bytes": 1500354,
+   "sha256": "f040d0a88f55fdfa3ff21b64b85193601042a4ef0eb8bd1f50c88514427f5000"
+  },
+  "chembl_act_CHEMBL1833_Ki_Kd_IC50_EC50_4000_1000.json": {
+   "bytes": 1719214,
+   "sha256": "387695463505fbc12799af3c9805610c69cc111e7b9b5e66a7212461ab90b177"
+  },
+  "chembl_act_CHEMBL1833_Ki_Kd_IC50_EC50_5000_1000.json": {
+   "bytes": 564396,
+   "sha256": "7116c2310e8aa0c13df9c622f4d71696850a2f6c5863f65870d75a972c69dcdc"
+  },
+  "chembl_act_CHEMBL1838_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 6606,
+   "sha256": "d4112603fa06f7ab32830d098c854be9bf982fbd31a294507bd59ec57d1db769"
+  },
+  "chembl_act_CHEMBL1843_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 30848,
+   "sha256": "166b51c5bc31138ddbea6cfe37f7d4ec6a8e58f1a74f928a7e401c5c998cc053"
+  },
+  "chembl_act_CHEMBL1845_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 3166677,
+   "sha256": "838a934d7d9d0e53583e61340c7a705c321f8d208831a9bdede44b99b37a5652"
+  },
+  "chembl_act_CHEMBL1845_Ki_Kd_IC50_EC50_1000_1000.json": {
+   "bytes": 343629,
+   "sha256": "192a2d8a1c11592ea8565aff19c6c6011a28677488d6da04c8fd54601bd643a1"
+  },
+  "chembl_act_CHEMBL1850_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 1379517,
+   "sha256": "fc30adfb638873ffa5683c1f883cd6bd3e2fad3e9f898b72a155c23b09552c3c"
+  },
+  "chembl_act_CHEMBL1859_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 1622153,
+   "sha256": "623064887b83c360a0a192b1c429570e681db1d541bf2af58f046db5b6586c2e"
+  },
+  "chembl_act_CHEMBL1859_Ki_Kd_IC50_EC50_1000_1000.json": {
+   "bytes": 2256834,
+   "sha256": "a9540663942b09ef8700772600bf80763ad22c14a2d12f3540f0d614efbc9ced"
+  },
+  "chembl_act_CHEMBL1859_Ki_Kd_IC50_EC50_2000_1000.json": {
+   "bytes": 340953,
+   "sha256": "22ee04e1dcb069124aaa8186f67df8c703ea9a6e238cec57aba2824c3d1ef5a1"
+  },
+  "chembl_act_CHEMBL1867_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 1479939,
+   "sha256": "27710a8dd09880921436168c7749642aae18603f344652696e2b219f6923515d"
+  },
+  "chembl_act_CHEMBL1867_Ki_Kd_IC50_EC50_1000_1000.json": {
+   "bytes": 1459132,
+   "sha256": "a4bef6f0d3d56be3ee0284e80b5c72c5ce65cd1e4623d0e9cc2bd95eee7a3526"
+  },
+  "chembl_act_CHEMBL1867_Ki_Kd_IC50_EC50_2000_1000.json": {
+   "bytes": 1462005,
+   "sha256": "235bc0848c64b4917e6481dd464d3ebed3fcee32822c6f76cdeaf84929aae135"
+  },
+  "chembl_act_CHEMBL1867_Ki_Kd_IC50_EC50_3000_1000.json": {
+   "bytes": 670452,
+   "sha256": "af3c0d6f44c1feede9f50a37100fb99738e57abe3353775e067403994c742d33"
+  },
+  "chembl_act_CHEMBL1882_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 190092,
+   "sha256": "27fd653f6cb6992a682d98ef5e3cb4d7271ae833cdf32cf465528b704809bd9c"
+  },
+  "chembl_act_CHEMBL1883_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 1574,
+   "sha256": "d60f4971c97065c31379d758742c4fae3468b9e5eae2e53a039e3e019e7b625a"
+  },
+  "chembl_act_CHEMBL1893_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 693835,
+   "sha256": "4873ee5468c49ba30383dfd27c3a14a0ea26bd31381c46e028c7393eb7c475b9"
+  },
+  "chembl_act_CHEMBL1898_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 1499587,
+   "sha256": "1de2ac9cb0e08ebb4d15359cb3363adb272edd8bb57843e11bbccc0ce65e9ef8"
+  },
+  "chembl_act_CHEMBL1898_Ki_Kd_IC50_EC50_1000_1000.json": {
+   "bytes": 1252585,
+   "sha256": "c07d0cb2dcd6208de17a6a06539819bb1f81c9339c4b6f606800095d48af302b"
+  },
+  "chembl_act_CHEMBL1899_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 1737469,
+   "sha256": "1005f99b3efc9db2ebd87df15de1d030ad101419112f6eae36f46f7ccd126001"
+  },
+  "chembl_act_CHEMBL1899_Ki_Kd_IC50_EC50_1000_1000.json": {
+   "bytes": 2127395,
+   "sha256": "6df7ec55988eb509cf0ae5e907739f07e9909296f9bc900303a4c61a7c09e680"
+  },
+  "chembl_act_CHEMBL1903_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 338892,
+   "sha256": "34654d795f6b81bddfc278b184f0369c7efcfbb2b4b9108a176be8ff91e2d152"
+  },
+  "chembl_act_CHEMBL1904_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 2418611,
+   "sha256": "d731c63bedf9af3c1bae860d2892ebfeff53b99dcbe30882916df17b5b1c007a"
+  },
+  "chembl_act_CHEMBL1904_Ki_Kd_IC50_EC50_1000_1000.json": {
+   "bytes": 4423799,
+   "sha256": "a797d9ed456e133ebfeb4a51fc15a4c6bbb360b5a947f6187cd09585d8729bd2"
+  },
+  "chembl_act_CHEMBL1904_Ki_Kd_IC50_EC50_2000_1000.json": {
+   "bytes": 1015779,
+   "sha256": "9c61967cf0c34b376f0971575b0d0abd577ae224ad9a17ed217a186bc36ed819"
+  },
+  "chembl_act_CHEMBL1914277_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 1606,
+   "sha256": "14d459957cc65ce987beb69f6195da14d1ee947e0c70a217b3cfebacd4d0f3d7"
+  },
+  "chembl_act_CHEMBL1914_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 1442619,
+   "sha256": "db31867c612a3f22e8e5ea029697066a4a4554c69779daa1056b1e95e042a6dc"
+  },
+  "chembl_act_CHEMBL1914_Ki_Kd_IC50_EC50_1000_1000.json": {
+   "bytes": 1466318,
+   "sha256": "fa50d9fb7cc393a71d7252485822d85beb05c3df942ef59f75ba4c14dad6e761"
+  },
+  "chembl_act_CHEMBL1914_Ki_Kd_IC50_EC50_2000_1000.json": {
+   "bytes": 1538542,
+   "sha256": "91a72d8fd304d827d7b3e08e87f6360a41d16c6aba689a16ca84ea39032458ed"
+  },
+  "chembl_act_CHEMBL1914_Ki_Kd_IC50_EC50_3000_1000.json": {
+   "bytes": 1556612,
+   "sha256": "636de3b3d7e143f4feec2376ad5783a81d5ff9ab3e7f68f6265cbe4989722814"
+  },
+  "chembl_act_CHEMBL1914_Ki_Kd_IC50_EC50_4000_1000.json": {
+   "bytes": 1839275,
+   "sha256": "fc50038523436aa67a0e9660a2ddb2487a8d336c095dd98fcef97f928d535584"
+  },
+  "chembl_act_CHEMBL1914_Ki_Kd_IC50_EC50_5000_1000.json": {
+   "bytes": 1924207,
+   "sha256": "cf9fff1cd2e3200a7e59e7d89fc7696e99cfe3889a2801be1de67411150dc201"
+  },
+  "chembl_act_CHEMBL1914_Ki_Kd_IC50_EC50_6000_1000.json": {
+   "bytes": 259528,
+   "sha256": "65d11d99480e0a1295b5edf6a3629805235fc80b17f1437d1a5f9f0ee3c33bdc"
+  },
+  "chembl_act_CHEMBL1916_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 1476037,
+   "sha256": "a3cac51e7a94897876c6e7f8015d2b5e8f168aabc949ca4bb8a7bdfcf95e2c30"
+  },
+  "chembl_act_CHEMBL1916_Ki_Kd_IC50_EC50_1000_1000.json": {
+   "bytes": 1450925,
+   "sha256": "5d1e67ab0c99560b8ae004fbde4951191020eefafe6e5f775d997e0c49ee8387"
+  },
+  "chembl_act_CHEMBL1916_Ki_Kd_IC50_EC50_2000_1000.json": {
+   "bytes": 1542298,
+   "sha256": "f397730a6a810def099167ff7a0e946e46e9bdbe3d32292a27e94cd4534807fe"
+  },
+  "chembl_act_CHEMBL1916_Ki_Kd_IC50_EC50_3000_1000.json": {
+   "bytes": 3318,
+   "sha256": "dd9676c45b8b17e51da66525774ecf8078d1c0569d85ab53e0f9cdb6fe3f3378"
+  },
+  "chembl_act_CHEMBL1918_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 432770,
+   "sha256": "514d45a7e56a1de35018677cd99a3a30115f69b0fd79d2b8dabad1acb25ce298"
+  },
+  "chembl_act_CHEMBL1919_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 2113340,
+   "sha256": "cbe390b7d3292a1be60c73aceded861ff483e40fd3a4dc27d80c5843bafa64ed"
+  },
+  "chembl_act_CHEMBL1919_Ki_Kd_IC50_EC50_1000_1000.json": {
+   "bytes": 856555,
+   "sha256": "b7b3014f0bcae2fd922298490593109dbc1f9935f4576c6bc40d918e8e362a68"
+  },
+  "chembl_act_CHEMBL1920_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 1820,
+   "sha256": "1d66ff3084c4f261763cb34ee2b8c193df35b381540f3624772b8463a766dcd9"
+  },
+  "chembl_act_CHEMBL1940_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 1193306,
+   "sha256": "e8b3d33ac3cb973d0102e77ce228ff42eb595b8cc2ce567455b36b5b4b761f36"
+  },
+  "chembl_act_CHEMBL1941_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 1464148,
+   "sha256": "68e6412aa624d81f3b3adf6a071803973e487bb9635dc6fc14e568f697866063"
+  },
+  "chembl_act_CHEMBL1941_Ki_Kd_IC50_EC50_1000_1000.json": {
+   "bytes": 1447881,
+   "sha256": "e7ac349a790dd6b734e4467d0140d002446e314ab16f16ad43e5baf0a8b85173"
+  },
+  "chembl_act_CHEMBL1941_Ki_Kd_IC50_EC50_2000_1000.json": {
+   "bytes": 1424544,
+   "sha256": "f61e325387684146b1ee069d75e4e668ed5703e1a98066d706389f60fae943f3"
+  },
+  "chembl_act_CHEMBL1942_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 1477083,
+   "sha256": "e70b4ae345ae001f931c371dfe215e4385faf3667bfe5eae4d05fdb0c1cb839a"
+  },
+  "chembl_act_CHEMBL1942_Ki_Kd_IC50_EC50_1000_1000.json": {
+   "bytes": 1461388,
+   "sha256": "1d4a3f373ef11cf1a38ca8f89774af540a00bcbf8e4428c9d3189ecba71cfaa2"
+  },
+  "chembl_act_CHEMBL1942_Ki_Kd_IC50_EC50_2000_1000.json": {
+   "bytes": 1112428,
+   "sha256": "1a21b38fe8c370c67ae290f646021edc82b1636b2a5e22e6bf9324eda6afce33"
+  },
+  "chembl_act_CHEMBL1945_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 1491214,
+   "sha256": "fa19a2c929e0448dbd74e08457870ff153823f2c7678c956d0f99a5697e42e2b"
+  },
+  "chembl_act_CHEMBL1945_Ki_Kd_IC50_EC50_1000_1000.json": {
+   "bytes": 1196442,
+   "sha256": "d4f3c0354548996fd45e3b39fa1d35e7b5d5dab7b80128a4a83c90d6ce06f5b3"
+  },
+  "chembl_act_CHEMBL1946_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 1490436,
+   "sha256": "511cb0b8e82aa848ae3773a70ab14d0527198ae1e8ff5e506deefe839787dbb6"
+  },
+  "chembl_act_CHEMBL1946_Ki_Kd_IC50_EC50_1000_1000.json": {
+   "bytes": 871108,
+   "sha256": "c8d0eca2455733f2d9acf8dfc6568d9d64205fbd88af8fe509f8ecd05772ed4d"
+  },
+  "chembl_act_CHEMBL1951_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 1496019,
+   "sha256": "6666bfa5ed73e190ddae296171edba4b96791aba6078af6e47dca91e930ab6f1"
+  },
+  "chembl_act_CHEMBL1951_Ki_Kd_IC50_EC50_1000_1000.json": {
+   "bytes": 1465147,
+   "sha256": "d8f34e42fa8271cfe4c952414b5b60de51e34c1047bca17677268188613193e4"
+  },
+  "chembl_act_CHEMBL1951_Ki_Kd_IC50_EC50_2000_1000.json": {
+   "bytes": 1473959,
+   "sha256": "6af7b131dee70dc6cf20054f1f11c1649788dd5d3b9f051e457b43ebfb789e88"
+  },
+  "chembl_act_CHEMBL1951_Ki_Kd_IC50_EC50_3000_1000.json": {
+   "bytes": 1541551,
+   "sha256": "cc77499520c07c1cf3bfd8bde485bbccc31eeb29b3a073ed628e2feafb5f676d"
+  },
+  "chembl_act_CHEMBL1951_Ki_Kd_IC50_EC50_4000_1000.json": {
+   "bytes": 1813528,
+   "sha256": "ab3ae58c64d8010cd3f223f087c387c466d43a3b688280f2ca8c4839e4ba6b20"
+  },
+  "chembl_act_CHEMBL1951_Ki_Kd_IC50_EC50_5000_1000.json": {
+   "bytes": 1549880,
+   "sha256": "9d4d6731b23def31d7f089c9a5e66f5b8d503d15d4f201ddb62c14aa9ea6767c"
+  },
+  "chembl_act_CHEMBL1951_Ki_Kd_IC50_EC50_6000_1000.json": {
+   "bytes": 1802885,
+   "sha256": "675f7e5eef7aaecee2e8bc4baa9c5d418886874aa15a72d0d64e084625daeb4b"
+  },
+  "chembl_act_CHEMBL1951_Ki_Kd_IC50_EC50_7000_1000.json": {
+   "bytes": 2343400,
+   "sha256": "f7973023fdfe1a8a6f28580a733ad98f3ceb56bc9bd594e396fba711694bc8c0"
+  },
+  "chembl_act_CHEMBL1951_Ki_Kd_IC50_EC50_8000_1000.json": {
+   "bytes": 2459570,
+   "sha256": "c1a86db8a879792b79e5422f30864da923cb897ccf848d876df22130f3807af0"
+  },
+  "chembl_act_CHEMBL1951_Ki_Kd_IC50_EC50_9000_1000.json": {
+   "bytes": 1788060,
+   "sha256": "35c6ddccac3c0f4ade29304edf73fdad44cd35f74643fc66bcf71526a02b9a91"
+  },
+  "chembl_act_CHEMBL1962_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 906652,
+   "sha256": "aed35274cd7e19dd2ca951ae1a8210426ce013f8bd750391249f21a089465bf5"
+  },
+  "chembl_act_CHEMBL1969_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 7266,
+   "sha256": "b1e9cb2fdf1ce5f265313807517aa4306f55add40720cfcb5f5029e03c594059"
+  },
+  "chembl_act_CHEMBL1972_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 276021,
+   "sha256": "f8bea3558b9655d4bed1df17d58214a025d94700c1a331a8d5dbfc410c4d9998"
+  },
+  "chembl_act_CHEMBL1983_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 1493603,
+   "sha256": "08558f7ce542ed18d9c118449ac8b095c6b91a316468dcdba7e0d3a6f65b8e49"
+  },
+  "chembl_act_CHEMBL1983_Ki_Kd_IC50_EC50_1000_1000.json": {
+   "bytes": 1521079,
+   "sha256": "095dddb4975b006128bceae16ddd71cdb6d088d77838430c45c64ab77cf69940"
+  },
+  "chembl_act_CHEMBL1983_Ki_Kd_IC50_EC50_2000_1000.json": {
+   "bytes": 66170,
+   "sha256": "42f8eb8c9bc3a3f4be3bd885d87e0d97272dc4795987591a8dbefa644fa037fa"
+  },
+  "chembl_act_CHEMBL2009_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 1451317,
+   "sha256": "4e4e201f2b67b4e5ecbd25bc099735e71ae21be45526d1952f10bb61e950c404"
+  },
+  "chembl_act_CHEMBL2014_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 1505364,
+   "sha256": "1f80196f133ef86548658419b482c2bd6b3fe520a952641096a869a24bb0f8a7"
+  },
+  "chembl_act_CHEMBL2014_Ki_Kd_IC50_EC50_1000_1000.json": {
+   "bytes": 1496556,
+   "sha256": "6124d21e8756902ee3c026382e670b4ac5ea841927921da9004e1457d7ef6353"
+  },
+  "chembl_act_CHEMBL2014_Ki_Kd_IC50_EC50_2000_1000.json": {
+   "bytes": 1941274,
+   "sha256": "5fdf04b81ffcdeb878c290cc62a4ecf4403c67a92c1479cc55df93772b13263c"
+  },
+  "chembl_act_CHEMBL2014_Ki_Kd_IC50_EC50_3000_1000.json": {
+   "bytes": 2838366,
+   "sha256": "a1f3143dc7a003984f47b13b6a5da966186b741fcba8fec17a712f453a51f813"
+  },
+  "chembl_act_CHEMBL2015_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 308866,
+   "sha256": "5d0b6729293e1b7dd476b8c9e5cfdeacee13a7474e9b4a4656a83da53b3c5268"
+  },
+  "chembl_act_CHEMBL2023_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 388391,
+   "sha256": "b53a8e561e495c2ace3e9532fcf08000671b89098f840ec6d97e920eb8716e54"
+  },
+  "chembl_act_CHEMBL2034_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 1476477,
+   "sha256": "c16611ce426b1c1f8ecb864dd01f2ebd26c7ce7b508f109401e1f794402e4591"
+  },
+  "chembl_act_CHEMBL2034_Ki_Kd_IC50_EC50_1000_1000.json": {
+   "bytes": 1475631,
+   "sha256": "776fa6c78e984a9fd570a685ca6fc7783e37f8a79c4d715adcae3b4e1b76fceb"
+  },
+  "chembl_act_CHEMBL2034_Ki_Kd_IC50_EC50_2000_1000.json": {
+   "bytes": 1512607,
+   "sha256": "c3379b7554045199f73082ac573998acf0ebcc7c6a10a879637f8bdaa0cdd88b"
+  },
+  "chembl_act_CHEMBL2034_Ki_Kd_IC50_EC50_3000_1000.json": {
+   "bytes": 1516786,
+   "sha256": "1c152aed454b27b9703951177e197e728492789864dc901b6c2d83080e17b909"
+  },
+  "chembl_act_CHEMBL2034_Ki_Kd_IC50_EC50_4000_1000.json": {
+   "bytes": 1445332,
+   "sha256": "30a90475b7d0c4c155daa55b06df34a12c6920455fb70883252b778f50dac437"
+  },
+  "chembl_act_CHEMBL2034_Ki_Kd_IC50_EC50_5000_1000.json": {
+   "bytes": 1496005,
+   "sha256": "f90e082a3387c9bf76c748938b2993f353c626c9beeae288c04de697b2546999"
+  },
+  "chembl_act_CHEMBL2034_Ki_Kd_IC50_EC50_6000_1000.json": {
+   "bytes": 1540366,
+   "sha256": "cbc9547101376e8eb012a00d5acff91393cd839664b7b28722e0190f86c4e927"
+  },
+  "chembl_act_CHEMBL2034_Ki_Kd_IC50_EC50_7000_1000.json": {
+   "bytes": 1597195,
+   "sha256": "5f0a4dededf84fd9864ab5ac18e6040d2f60830eb9f48394ca434f9db458d7f4"
+  },
+  "chembl_act_CHEMBL2034_Ki_Kd_IC50_EC50_8000_1000.json": {
+   "bytes": 2121993,
+   "sha256": "f86a6db3b08707bced02afdf536a08f62b6dcf3689d463ab2ed4b067cf4f6546"
+  },
+  "chembl_act_CHEMBL2034_Ki_Kd_IC50_EC50_9000_1000.json": {
+   "bytes": 699961,
+   "sha256": "872a6e47fbaa3349c433baf0c5a079d47d71c84c235aadbd145bcf7ce018e9e9"
+  },
+  "chembl_act_CHEMBL2035_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 1494798,
+   "sha256": "6550dedc1a50e3edf942976e7d33911e6da1706156f3c8ca4012fa4c1a7e815e"
+  },
+  "chembl_act_CHEMBL2035_Ki_Kd_IC50_EC50_1000_1000.json": {
+   "bytes": 1464874,
+   "sha256": "6d0cf2b2276d9a70380478d5ad405e76b3536001ebc3bb9a43f7b8abbdb9f86f"
+  },
+  "chembl_act_CHEMBL2035_Ki_Kd_IC50_EC50_2000_1000.json": {
+   "bytes": 1503090,
+   "sha256": "3650a2ec252d12249badb13a568be39a98b8f4e9834e8487baa473881770d470"
+  },
+  "chembl_act_CHEMBL2035_Ki_Kd_IC50_EC50_3000_1000.json": {
+   "bytes": 1281450,
+   "sha256": "23774b48c8b823ecca4ed106504a51f4989b9aed71c4ce81844b4f69f4b20cbd"
+  },
+  "chembl_act_CHEMBL2039_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 1494284,
+   "sha256": "a922b77340636157851c062c83d1526b043a68b09ff0bf1516cda097ed971196"
+  },
+  "chembl_act_CHEMBL2039_Ki_Kd_IC50_EC50_10000_1000.json": {
+   "bytes": 49307,
+   "sha256": "f3df7f9dcebb24260912febd8ebb4813a75346c4c287c97485c65dc871113987"
+  },
+  "chembl_act_CHEMBL2039_Ki_Kd_IC50_EC50_1000_1000.json": {
+   "bytes": 1545067,
+   "sha256": "d4da35408501ffb5f3760cd5c673368360a52f0a610e8cedc84005989b8a7aec"
+  },
+  "chembl_act_CHEMBL2039_Ki_Kd_IC50_EC50_2000_1000.json": {
+   "bytes": 1666005,
+   "sha256": "0c9337717fd0d310f7fffe6ecd355d4085b850416f523c9f75eea87699366c93"
+  },
+  "chembl_act_CHEMBL2039_Ki_Kd_IC50_EC50_3000_1000.json": {
+   "bytes": 1794571,
+   "sha256": "e9f9c720b6da1b607b4a9f47f86cc8f2b9451f14be08e7c460bccc73e41c0121"
+  },
+  "chembl_act_CHEMBL2039_Ki_Kd_IC50_EC50_4000_1000.json": {
+   "bytes": 1598786,
+   "sha256": "e0f87924760d97fd5c2a7d73aa99733c347e7505bb9c1ff5a7b1b04af6b5b4d8"
+  },
+  "chembl_act_CHEMBL2039_Ki_Kd_IC50_EC50_5000_1000.json": {
+   "bytes": 1758573,
+   "sha256": "6067efc22620e43cbe6616937f9413a20cb6c48e4aae82d007f1153e27c7dd06"
+  },
+  "chembl_act_CHEMBL2039_Ki_Kd_IC50_EC50_6000_1000.json": {
+   "bytes": 1886194,
+   "sha256": "b6af1742899c97889e51e7590321df13744f8f0a430747b29b06ca6c50838b5c"
+  },
+  "chembl_act_CHEMBL2039_Ki_Kd_IC50_EC50_7000_1000.json": {
+   "bytes": 2519626,
+   "sha256": "751e04528dc99116e6bdba24bdc0b8c9113efce7e151ac0a2a073a4f3ec9862f"
+  },
+  "chembl_act_CHEMBL2039_Ki_Kd_IC50_EC50_8000_1000.json": {
+   "bytes": 2477901,
+   "sha256": "700eae1c15f6754dda37b1f2f361cfdf657604bbf8c5d801ea0c162773dd3d91"
+  },
+  "chembl_act_CHEMBL2039_Ki_Kd_IC50_EC50_9000_1000.json": {
+   "bytes": 2112603,
+   "sha256": "3696464e268ea0520978087b0e70f03910501437d337cede5c95546ed4514b13"
+  },
+  "chembl_act_CHEMBL2056_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 1455445,
+   "sha256": "cb8ced1b32d79ca8fd1d01c481c0f7b730c9375e2f561083bfa4c7b4e9f34f80"
+  },
+  "chembl_act_CHEMBL2056_Ki_Kd_IC50_EC50_1000_1000.json": {
+   "bytes": 1443890,
+   "sha256": "bcb6f6f9d0364e4876f1ccd1f0c097565f94a3a923a2d058a71a8665e5dc5736"
+  },
+  "chembl_act_CHEMBL2056_Ki_Kd_IC50_EC50_2000_1000.json": {
+   "bytes": 1442549,
+   "sha256": "2a944d0d5f5e8fe24ea63242da198388cbbf032db11dc1ea6707f11ec230c1ba"
+  },
+  "chembl_act_CHEMBL2056_Ki_Kd_IC50_EC50_3000_1000.json": {
+   "bytes": 1704641,
+   "sha256": "0e1cff057c2790a8de5ec8eb53dc06bde797cae58abe0ae29d12362f7fb40839"
+  },
+  "chembl_act_CHEMBL2056_Ki_Kd_IC50_EC50_4000_1000.json": {
+   "bytes": 1846551,
+   "sha256": "5cae7a140be7744b942afb259b7e915cc7e61d98226d5fb30f42d3109a0f04cb"
+  },
+  "chembl_act_CHEMBL2064_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 13929,
+   "sha256": "e426369be2bdfbd26ed72dfbf8bd7da53a9f3dab8076f10b6b7be72e8f9d3a94"
+  },
+  "chembl_act_CHEMBL206_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 1469942,
+   "sha256": "f6316a52c74c7539ea2e9c7bc8f35c8027f4b930c89f65498489c9d37d6386a0"
+  },
+  "chembl_act_CHEMBL206_Ki_Kd_IC50_EC50_10000_1000.json": {
+   "bytes": 3270116,
+   "sha256": "ef5e998c9a06e849ee224c6bdf9c95e4dc23d73dc1d071c101e8df3e9b26bc80"
+  },
+  "chembl_act_CHEMBL206_Ki_Kd_IC50_EC50_1000_1000.json": {
+   "bytes": 1454589,
+   "sha256": "cb99309fd10441c2aca99f63c689d27e4c43fcf064b2a9f1b6ae00b3aea2e3fd"
+  },
+  "chembl_act_CHEMBL206_Ki_Kd_IC50_EC50_2000_1000.json": {
+   "bytes": 1541419,
+   "sha256": "46039f020402f28c3bb97ac91d7b6156762980e1476a58b4ea2f3e0b9e9f4345"
+  },
+  "chembl_act_CHEMBL206_Ki_Kd_IC50_EC50_3000_1000.json": {
+   "bytes": 1491767,
+   "sha256": "6408e2fb4fa3082c325c2c9df27472cda35cb17ebee88ed9f7c8ec352d766596"
+  },
+  "chembl_act_CHEMBL206_Ki_Kd_IC50_EC50_4000_1000.json": {
+   "bytes": 1433073,
+   "sha256": "35537edc4cbadb2f4df112afe7cc84304f9e1712eae8f066e963c61cc8c7587c"
+  },
+  "chembl_act_CHEMBL206_Ki_Kd_IC50_EC50_5000_1000.json": {
+   "bytes": 1565298,
+   "sha256": "ea3d6c93e1c124ba444700d667f05fceb4443964748826c96f792832917c6de6"
+  },
+  "chembl_act_CHEMBL206_Ki_Kd_IC50_EC50_6000_1000.json": {
+   "bytes": 1554450,
+   "sha256": "86593b05bb764c140e4c0380ebe3ea22efe289d2d0f712aa4bc8fc456bd6cea4"
+  },
+  "chembl_act_CHEMBL206_Ki_Kd_IC50_EC50_7000_1000.json": {
+   "bytes": 1808567,
+   "sha256": "4c5b15e954509407d2abced18cdb22fdf35a20ad59a7298104f011ad310a6a05"
+  },
+  "chembl_act_CHEMBL206_Ki_Kd_IC50_EC50_8000_1000.json": {
+   "bytes": 2274867,
+   "sha256": "4acd4b1e544a5a629c633d159087cf479e0d4e4a85c08abf85dd614cc76c8f43"
+  },
+  "chembl_act_CHEMBL206_Ki_Kd_IC50_EC50_9000_1000.json": {
+   "bytes": 3714449,
+   "sha256": "d9c3b53325a24b99e99590877bc6c1721e8eb5ce1299863574539be9812bdddf"
+  },
+  "chembl_act_CHEMBL210_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 1504282,
+   "sha256": "ebd79cbce9bf146867b81ae840c571dd1ea8bb2d6c4170a191ec72f8d6bfa856"
+  },
+  "chembl_act_CHEMBL210_Ki_Kd_IC50_EC50_1000_1000.json": {
+   "bytes": 1504360,
+   "sha256": "7536dea74a3c32e95578f2dfb5fecedbf578a336106683f1ff2037493c75ec02"
+  },
+  "chembl_act_CHEMBL210_Ki_Kd_IC50_EC50_2000_1000.json": {
+   "bytes": 1448420,
+   "sha256": "0ec2a535507b495d21633ec1af4c29e5f10f054cd22eef3ca55a706cc7d9dc5d"
+  },
+  "chembl_act_CHEMBL210_Ki_Kd_IC50_EC50_3000_1000.json": {
+   "bytes": 1463919,
+   "sha256": "98dd81fa4770894f643a265dc0ac56c65551fc5f514dd6bf278e6ab536883727"
+  },
+  "chembl_act_CHEMBL210_Ki_Kd_IC50_EC50_4000_1000.json": {
+   "bytes": 1742594,
+   "sha256": "efbc3472112c420c60d6594dff505a2974fbbe29e7e0e2a03550f6baa434ccf8"
+  },
+  "chembl_act_CHEMBL210_Ki_Kd_IC50_EC50_5000_1000.json": {
+   "bytes": 1516603,
+   "sha256": "1fae7807e34a94a16ece713b3883523ca46380652b03de442e602b0fa9de17bb"
+  },
+  "chembl_act_CHEMBL211_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 1506616,
+   "sha256": "db5f83bc760a7942b0eefe212a8ee8b8253167814b244fedc65393974dbf155e"
+  },
+  "chembl_act_CHEMBL211_Ki_Kd_IC50_EC50_1000_1000.json": {
+   "bytes": 1515401,
+   "sha256": "c0385131c4b9880419f0d8e9811192a1aafbf54aaf4b3b44786732d690873a9b"
+  },
+  "chembl_act_CHEMBL211_Ki_Kd_IC50_EC50_2000_1000.json": {
+   "bytes": 1466147,
+   "sha256": "e3527dc6335578ba09c489b3ac8ce44eb206046997d90e6971046791e8b4e64b"
+  },
+  "chembl_act_CHEMBL211_Ki_Kd_IC50_EC50_3000_1000.json": {
+   "bytes": 1483554,
+   "sha256": "dd920dd174eb9937bd8b3ccfa5db4c18a828b1fe796ccc62ae37af0685ddf07c"
+  },
+  "chembl_act_CHEMBL211_Ki_Kd_IC50_EC50_4000_1000.json": {
+   "bytes": 1694315,
+   "sha256": "2640c75889b62167e65be2101d1a38c58fd758fb279f0b4a333aaea8c54f99d9"
+  },
+  "chembl_act_CHEMBL211_Ki_Kd_IC50_EC50_5000_1000.json": {
+   "bytes": 509402,
+   "sha256": "716f4c32d75e7afa4e138bd10b0979a980f157c4b79dde39e58370308b6a5179"
+  },
+  "chembl_act_CHEMBL213_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 1511464,
+   "sha256": "9dc03749ea93ef10393677e0a0b83ed7c0a3f10450639108661f83cbd72fda8b"
+  },
+  "chembl_act_CHEMBL213_Ki_Kd_IC50_EC50_1000_1000.json": {
+   "bytes": 1479615,
+   "sha256": "032083b88fbf13ba64b9cfa1c3422447fde6d6ead48d9a77ff85249932a22a28"
+  },
+  "chembl_act_CHEMBL213_Ki_Kd_IC50_EC50_2000_1000.json": {
+   "bytes": 1451929,
+   "sha256": "a9d126f53a685bc656da669014718857b7900db8fadb84b3039b1854891aee81"
+  },
+  "chembl_act_CHEMBL213_Ki_Kd_IC50_EC50_3000_1000.json": {
+   "bytes": 1504749,
+   "sha256": "8800857f3fcdcbd3c1082dd9be6d3e684e40dbec538ce2a77c210c1770ac0081"
+  },
+  "chembl_act_CHEMBL213_Ki_Kd_IC50_EC50_4000_1000.json": {
+   "bytes": 377173,
+   "sha256": "000184c556b63aa2b85a5f5c75732287f2475ec58d7d84928bf56fa1da154035"
+  },
+  "chembl_act_CHEMBL214_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 1490174,
+   "sha256": "7bb870a20077825a9cbd83a17ca5ca7076369ea2fc352aca7f11f9adca546fa1"
+  },
+  "chembl_act_CHEMBL214_Ki_Kd_IC50_EC50_1000_1000.json": {
+   "bytes": 1493059,
+   "sha256": "c078ffeb1bda971d6e377745b6dc6d84bd4682d6379d1277fed26cb058b0b3c3"
+  },
+  "chembl_act_CHEMBL214_Ki_Kd_IC50_EC50_2000_1000.json": {
+   "bytes": 1471251,
+   "sha256": "484776d6b375ff0ac0d2e02558637d141cdb832082dd12832855c876654dbaa8"
+  },
+  "chembl_act_CHEMBL214_Ki_Kd_IC50_EC50_3000_1000.json": {
+   "bytes": 1471107,
+   "sha256": "1f7b01af5af63b6d4627bd04103d62852fc0ec03a7a85a5c40dcb17734c44c62"
+  },
+  "chembl_act_CHEMBL214_Ki_Kd_IC50_EC50_4000_1000.json": {
+   "bytes": 1489614,
+   "sha256": "1bad715dfe9f11e7d6f175db3d86a6e6a2c537b353fe0c0480453ef2f44d145f"
+  },
+  "chembl_act_CHEMBL214_Ki_Kd_IC50_EC50_5000_1000.json": {
+   "bytes": 1556882,
+   "sha256": "02bcf6cc1c52f6bf623c6877942da98afd2afb67de8f82f09e3e1004c5fdb167"
+  },
+  "chembl_act_CHEMBL214_Ki_Kd_IC50_EC50_6000_1000.json": {
+   "bytes": 1531632,
+   "sha256": "7bbc6b7c0295455b1f26cd793dc61fdec2f79b009e0b27693876add02a16cf70"
+  },
+  "chembl_act_CHEMBL214_Ki_Kd_IC50_EC50_7000_1000.json": {
+   "bytes": 1857103,
+   "sha256": "0363b004c11cb525ff0a8b577c321234b4b36c3fc7e60b902ffd3a195d87307a"
+  },
+  "chembl_act_CHEMBL214_Ki_Kd_IC50_EC50_8000_1000.json": {
+   "bytes": 2615198,
+   "sha256": "ccf5eefe836ab06ac33843ffb5dfb52ad66bb57171d7bd92640c34f5c4af81ea"
+  },
+  "chembl_act_CHEMBL214_Ki_Kd_IC50_EC50_9000_1000.json": {
+   "bytes": 412717,
+   "sha256": "89755fb7a5963f693e8bd64ae659165fdf362207da8dca525866b38fde70630c"
+  },
+  "chembl_act_CHEMBL216_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 1502703,
+   "sha256": "07f061b8fbb6e5f4631e5673a95a7b3799067e792303208e35c4892e0144bca7"
+  },
+  "chembl_act_CHEMBL216_Ki_Kd_IC50_EC50_1000_1000.json": {
+   "bytes": 1503756,
+   "sha256": "bd384ed21162a4e85d352c2e96e4a6b49ad50bea8394ce5581af644692572b9a"
+  },
+  "chembl_act_CHEMBL216_Ki_Kd_IC50_EC50_2000_1000.json": {
+   "bytes": 1466419,
+   "sha256": "352bf46cb1f65a81cb480c9a6205a4136fe4c9bab976fec7a8367300b3d4f8bd"
+  },
+  "chembl_act_CHEMBL216_Ki_Kd_IC50_EC50_3000_1000.json": {
+   "bytes": 1465119,
+   "sha256": "f9b2a3ee84ae91af1f4705d2275b1ae7482bc95bcb8a57c4dc1d833b90cabc0b"
+  },
+  "chembl_act_CHEMBL216_Ki_Kd_IC50_EC50_4000_1000.json": {
+   "bytes": 1511526,
+   "sha256": "e35f4dd96ef06c7aa7fcb52e1ebf50cbe5e527c398ccb6f38098a24213965088"
+  },
+  "chembl_act_CHEMBL216_Ki_Kd_IC50_EC50_5000_1000.json": {
+   "bytes": 2017422,
+   "sha256": "54c5699824009f9284936864649b47345ac1d549763f66cfd041dec2807c2bd6"
+  },
+  "chembl_act_CHEMBL216_Ki_Kd_IC50_EC50_6000_1000.json": {
+   "bytes": 482168,
+   "sha256": "70e7838040a57ccea40d1565a304923199b1c3a9ec67eb5b2a9995a4af75e9e2"
+  },
+  "chembl_act_CHEMBL217_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 1481792,
+   "sha256": "c5c8710e56a158f9d5ed159c8a34c050a17486ce1307c2a1ffde43a2a57cac3c"
+  },
+  "chembl_act_CHEMBL217_Ki_Kd_IC50_EC50_10000_1000.json": {
+   "bytes": 1528820,
+   "sha256": "7c4b55daaafce18df6eb7d2861c5a97c0571d31ea2dad190f3b4063670aebd52"
+  },
+  "chembl_act_CHEMBL217_Ki_Kd_IC50_EC50_1000_1000.json": {
+   "bytes": 1484643,
+   "sha256": "c1a50a2b024b4b1283dfa24b033158244a0ce4d69d885e05988088da117e5f7d"
+  },
+  "chembl_act_CHEMBL217_Ki_Kd_IC50_EC50_11000_1000.json": {
+   "bytes": 1749987,
+   "sha256": "142c6e778afe9e75ec8c80dd3bcfacee503a82bc25a1e7e981b1e2eb882545a3"
+  },
+  "chembl_act_CHEMBL217_Ki_Kd_IC50_EC50_12000_1000.json": {
+   "bytes": 1729463,
+   "sha256": "b26e092fcfcebab7830bd6314626e8bc6b424963d0a3e3873a4d0da95314176c"
+  },
+  "chembl_act_CHEMBL217_Ki_Kd_IC50_EC50_13000_1000.json": {
+   "bytes": 1530755,
+   "sha256": "3ca598538e0c39d82ebd620e4c0406e4494e532b0b3873f3c83f4c8bf55274af"
+  },
+  "chembl_act_CHEMBL217_Ki_Kd_IC50_EC50_14000_1000.json": {
+   "bytes": 1521316,
+   "sha256": "a449994bf08f3a86a19627d5702cc2b69a941f0729560d7d247b2a8b39a22ede"
+  },
+  "chembl_act_CHEMBL217_Ki_Kd_IC50_EC50_15000_1000.json": {
+   "bytes": 1893473,
+   "sha256": "f06691c60e949cbd165db9ea33f8d481ae51465098e3f6e78ef2d4d8e157ac90"
+  },
+  "chembl_act_CHEMBL217_Ki_Kd_IC50_EC50_16000_1000.json": {
+   "bytes": 1911412,
+   "sha256": "af50899f299461954b36db245e160794019e961d53838d0be803ea2aafcdc21c"
+  },
+  "chembl_act_CHEMBL217_Ki_Kd_IC50_EC50_17000_1000.json": {
+   "bytes": 2977772,
+   "sha256": "fa436a3a0e36c57e8ca47676d444f2eb96cee7f3596baba6ba1e6d7c183827fc"
+  },
+  "chembl_act_CHEMBL217_Ki_Kd_IC50_EC50_18000_1000.json": {
+   "bytes": 2702873,
+   "sha256": "b47d353873deabcbfbe56aadfaeed0c141c694f656f6a832e6dbc064f8c992e8"
+  },
+  "chembl_act_CHEMBL217_Ki_Kd_IC50_EC50_19000_1000.json": {
+   "bytes": 1556285,
+   "sha256": "e1cdb8708ff71c887894188f7e596818d7914faa025fd0eb61f76ee837cb259f"
+  },
+  "chembl_act_CHEMBL217_Ki_Kd_IC50_EC50_2000_1000.json": {
+   "bytes": 1491864,
+   "sha256": "f9ef4f6bddcfebdea46c2b45d5c12e6cffc90fcee475c87a0023be559bbdc3f0"
+  },
+  "chembl_act_CHEMBL217_Ki_Kd_IC50_EC50_3000_1000.json": {
+   "bytes": 1459034,
+   "sha256": "b0bd9c8c2c15fdb207f8112d9a08c1d11502ab90b3305d376e25a91c17b76b69"
+  },
+  "chembl_act_CHEMBL217_Ki_Kd_IC50_EC50_4000_1000.json": {
+   "bytes": 1459700,
+   "sha256": "b7977f1beeb5ac0c25580a39cc34cab9fbbe0cdf9bcf6b1117a3a651eec4b807"
+  },
+  "chembl_act_CHEMBL217_Ki_Kd_IC50_EC50_5000_1000.json": {
+   "bytes": 1461599,
+   "sha256": "51c7a4c1bf9416ea99b81a6e0bb382c67c93794a2d650ba626f0d596f3396a8e"
+  },
+  "chembl_act_CHEMBL217_Ki_Kd_IC50_EC50_6000_1000.json": {
+   "bytes": 1468618,
+   "sha256": "d194a9878ad7edd71a0f02c99256f19abc04c8a9367b744f162a5396ba1f65a7"
+  },
+  "chembl_act_CHEMBL217_Ki_Kd_IC50_EC50_7000_1000.json": {
+   "bytes": 1442014,
+   "sha256": "26422933c16d39d933ee6bc30f6ff47ef2d80a3b06947257952af6a6801a09ba"
+  },
+  "chembl_act_CHEMBL217_Ki_Kd_IC50_EC50_8000_1000.json": {
+   "bytes": 1462499,
+   "sha256": "1d88f68cfc714e549e867367ced285757c6103527e9f48992826ad1ca05a4001"
+  },
+  "chembl_act_CHEMBL217_Ki_Kd_IC50_EC50_9000_1000.json": {
+   "bytes": 1498474,
+   "sha256": "d86d40c865d562b5a8061b6359e265057682b001e95ff5c43d0038108338c4c4"
+  },
+  "chembl_act_CHEMBL2182_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 505094,
+   "sha256": "5488f58e19f471895008e181e3d5f6c28b81c241d712c7ca634301485d3f67ef"
+  },
+  "chembl_act_CHEMBL218_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 1473533,
+   "sha256": "52ee013799a67b0cf1e5988fae4bccaa55ebcd578bdf8f50459f21a1dec76fa1"
+  },
+  "chembl_act_CHEMBL218_Ki_Kd_IC50_EC50_10000_1000.json": {
+   "bytes": 2793826,
+   "sha256": "c51c3ab001edb637c93d548b4e5d94635ee2ed7637728639846ed1df6721a02c"
+  },
+  "chembl_act_CHEMBL218_Ki_Kd_IC50_EC50_1000_1000.json": {
+   "bytes": 1455264,
+   "sha256": "56ab8c4a9a60fe44f9328377310a707f41703b235b21fa29743250a84fd2df1f"
+  },
+  "chembl_act_CHEMBL218_Ki_Kd_IC50_EC50_11000_1000.json": {
+   "bytes": 1526455,
+   "sha256": "0218088ba1256be3084930dbc8de8533ff0e9a6d0666647293e80ab986ba4b8c"
+  },
+  "chembl_act_CHEMBL218_Ki_Kd_IC50_EC50_12000_1000.json": {
+   "bytes": 1656523,
+   "sha256": "442ad699737c15ed494919186e6be251e589855cd1f320a05d7885e405db4e54"
+  },
+  "chembl_act_CHEMBL218_Ki_Kd_IC50_EC50_13000_1000.json": {
+   "bytes": 2105578,
+   "sha256": "ddfe1e1999b0c977a37bb9e89e623341163373aa565f3f197c602f62d6367dee"
+  },
+  "chembl_act_CHEMBL218_Ki_Kd_IC50_EC50_14000_1000.json": {
+   "bytes": 2867325,
+   "sha256": "6b6595b7ff00a02e1319081478b50c59b0b49e7f7943f141e9350b1abcc64c3e"
+  },
+  "chembl_act_CHEMBL218_Ki_Kd_IC50_EC50_15000_1000.json": {
+   "bytes": 725489,
+   "sha256": "3ef08efbf3108007571a4a77913e224a959c83787644ebad5bf9aa568e696fd8"
+  },
+  "chembl_act_CHEMBL218_Ki_Kd_IC50_EC50_2000_1000.json": {
+   "bytes": 1476561,
+   "sha256": "206d9e2e317ab2bc701415e84215f5220dcad2547cf13f0bd5814c9a5a0d37cf"
+  },
+  "chembl_act_CHEMBL218_Ki_Kd_IC50_EC50_3000_1000.json": {
+   "bytes": 1480836,
+   "sha256": "7a5234eb387bc32e5b3229a420ee502329198876d6b5b896c43db22a827b8ba4"
+  },
+  "chembl_act_CHEMBL218_Ki_Kd_IC50_EC50_4000_1000.json": {
+   "bytes": 1495590,
+   "sha256": "9b56f1d3ed27770bb1023532aabbad5c6afdc462fec58e0362db01b6c67e6562"
+  },
+  "chembl_act_CHEMBL218_Ki_Kd_IC50_EC50_5000_1000.json": {
+   "bytes": 1446086,
+   "sha256": "ba170070dce581e9e83b112095152551ce84ebe8283ef7cd28da4435d855da4b"
+  },
+  "chembl_act_CHEMBL218_Ki_Kd_IC50_EC50_6000_1000.json": {
+   "bytes": 1445773,
+   "sha256": "3f77fb5208af4f1b1a295f34029a4de22acb53a24f4d37010f54176f4d6d1098"
+  },
+  "chembl_act_CHEMBL218_Ki_Kd_IC50_EC50_7000_1000.json": {
+   "bytes": 1486944,
+   "sha256": "d281eab640182c5ce2989321e2ddc523389b14d370e59c458df9a4eb593673ba"
+  },
+  "chembl_act_CHEMBL218_Ki_Kd_IC50_EC50_8000_1000.json": {
+   "bytes": 1498410,
+   "sha256": "a34a999b00764f34b27552680fa57f6521f7f33cdbf81880a7a900290ec231a6"
+  },
+  "chembl_act_CHEMBL218_Ki_Kd_IC50_EC50_9000_1000.json": {
+   "bytes": 1771536,
+   "sha256": "3b8eab9c6eae8c41122a86d4b51d4e7bef51bde389e79959ea932c582311c69a"
+  },
+  "chembl_act_CHEMBL219_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 1478405,
+   "sha256": "1f74bafea31f6af9afd97d8c09b910e247e5c80d82a8eff737967eebbd3c5c21"
+  },
+  "chembl_act_CHEMBL219_Ki_Kd_IC50_EC50_1000_1000.json": {
+   "bytes": 1482436,
+   "sha256": "e6941288d0242433e0c40ca2c77126263d6627dba873364650afce0f6f39bb45"
+  },
+  "chembl_act_CHEMBL219_Ki_Kd_IC50_EC50_2000_1000.json": {
+   "bytes": 1455822,
+   "sha256": "32c1b1bf582336fde33ff29d0d7f0393718cebfa24e0f6a7ad4438a3879393bd"
+  },
+  "chembl_act_CHEMBL219_Ki_Kd_IC50_EC50_3000_1000.json": {
+   "bytes": 1440718,
+   "sha256": "2504340d226b879ce8a29239d5db7c335c340883c6edecba45fad3a91a4ada1d"
+  },
+  "chembl_act_CHEMBL219_Ki_Kd_IC50_EC50_4000_1000.json": {
+   "bytes": 1456592,
+   "sha256": "491e414d2064016f326c4425a6cc5b8b44b034db5d6c13b84407f299a219560b"
+  },
+  "chembl_act_CHEMBL219_Ki_Kd_IC50_EC50_5000_1000.json": {
+   "bytes": 1611268,
+   "sha256": "e185470fc334d795a2c124e82cc84b36c8595d31456235d69331403a5051dae8"
+  },
+  "chembl_act_CHEMBL219_Ki_Kd_IC50_EC50_6000_1000.json": {
+   "bytes": 1639916,
+   "sha256": "3b1546be2c03031b1ec27ca33dd01d00de5fc3e35d700696c7c6f939d9dae21c"
+  },
+  "chembl_act_CHEMBL220_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 1455344,
+   "sha256": "77e8f1979a621b508346a42fd59ef542c836dbca5442c9373181b8d8334010c8"
+  },
+  "chembl_act_CHEMBL220_Ki_Kd_IC50_EC50_10000_1000.json": {
+   "bytes": 1906237,
+   "sha256": "5c7539d65a3d5243396a3b99516c052dfb063ef411fa861510456cd2181705d6"
+  },
+  "chembl_act_CHEMBL220_Ki_Kd_IC50_EC50_1000_1000.json": {
+   "bytes": 1441911,
+   "sha256": "4194a19e1d349c953f632d35e6149f6cd1676fe0a6f090388f1119d100221677"
+  },
+  "chembl_act_CHEMBL220_Ki_Kd_IC50_EC50_11000_1000.json": {
+   "bytes": 1856463,
+   "sha256": "2a9c49b2619d55d9752fdb97652cae1a0b90f825883eec5a88dc8471d15ddc52"
+  },
+  "chembl_act_CHEMBL220_Ki_Kd_IC50_EC50_12000_1000.json": {
+   "bytes": 789243,
+   "sha256": "5e7c473268210dd21c61efa00fd2de9aa880f0d3dcd2f3cf136347f5fe9d2466"
+  },
+  "chembl_act_CHEMBL220_Ki_Kd_IC50_EC50_2000_1000.json": {
+   "bytes": 1436750,
+   "sha256": "7a90e9021ddc12dabfefba8d09aea7d4670c8fa09ce2b446f63b57dc89f5ac85"
+  },
+  "chembl_act_CHEMBL220_Ki_Kd_IC50_EC50_3000_1000.json": {
+   "bytes": 1460737,
+   "sha256": "d6aaf3616981e072028d8248c1156030838aa86560519359904f1035fbfbfc6b"
+  },
+  "chembl_act_CHEMBL220_Ki_Kd_IC50_EC50_4000_1000.json": {
+   "bytes": 1443258,
+   "sha256": "a704b826b344d9aa65785089551dc1d5bc3d4490a0128abb91130d8791a52850"
+  },
+  "chembl_act_CHEMBL220_Ki_Kd_IC50_EC50_5000_1000.json": {
+   "bytes": 1482032,
+   "sha256": "2c8339e9c6e453082a448ae620b48d3d18910565aa83f509c048bc4292372fb3"
+  },
+  "chembl_act_CHEMBL220_Ki_Kd_IC50_EC50_6000_1000.json": {
+   "bytes": 1511557,
+   "sha256": "0249347bbe058180e1b1edd62a1fc091a9bf13bd27c7d90ca1428cce331e3bf4"
+  },
+  "chembl_act_CHEMBL220_Ki_Kd_IC50_EC50_7000_1000.json": {
+   "bytes": 1584511,
+   "sha256": "c93ba268e0305db48956dc6a133489a2bf0714b0b84ae95e7c9ef9919efc5ebf"
+  },
+  "chembl_act_CHEMBL220_Ki_Kd_IC50_EC50_8000_1000.json": {
+   "bytes": 1571949,
+   "sha256": "8e03a60a0fbd5d8c69092f3947850f5acfa3389c27cb63e35b79e99decd68706"
+  },
+  "chembl_act_CHEMBL220_Ki_Kd_IC50_EC50_9000_1000.json": {
+   "bytes": 1667825,
+   "sha256": "7efe3bfe4d7440f3ac4ce36c1d9c22b9fac019ae5ccfba6102530947aa9fccd7"
+  },
+  "chembl_act_CHEMBL222_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 1474673,
+   "sha256": "5b06df54ae0e31ec7752906cc3cc50447a0e6fe02ca5e7ad503bc017c59288e3"
+  },
+  "chembl_act_CHEMBL222_Ki_Kd_IC50_EC50_1000_1000.json": {
+   "bytes": 1476165,
+   "sha256": "8199948b2c06b0a201e6edc20e522d60267b2f55f6227b518119bb8d3c591121"
+  },
+  "chembl_act_CHEMBL222_Ki_Kd_IC50_EC50_2000_1000.json": {
+   "bytes": 1491795,
+   "sha256": "41f1bdef0c0dba0c2173c83f18ee3c9d59ac28ef7589f64169cdc231f78372aa"
+  },
+  "chembl_act_CHEMBL222_Ki_Kd_IC50_EC50_3000_1000.json": {
+   "bytes": 1491047,
+   "sha256": "dc4f40eb68c50d7530207cc0d674b1523d260cad3cd1929accdd354ab3328285"
+  },
+  "chembl_act_CHEMBL222_Ki_Kd_IC50_EC50_4000_1000.json": {
+   "bytes": 1474289,
+   "sha256": "a73812bc438369a58fed7e166891a49e200107d9b0079c4708315328d840055e"
+  },
+  "chembl_act_CHEMBL222_Ki_Kd_IC50_EC50_5000_1000.json": {
+   "bytes": 1657755,
+   "sha256": "5cf1a6dc711a0be2f868f97a939b17bac4e5b40cee7c578f3971750d140442d2"
+  },
+  "chembl_act_CHEMBL222_Ki_Kd_IC50_EC50_6000_1000.json": {
+   "bytes": 2088138,
+   "sha256": "254dfb9e1e3061638494000787e54b1e01c373ea2e96093f193f0544a77825de"
+  },
+  "chembl_act_CHEMBL222_Ki_Kd_IC50_EC50_7000_1000.json": {
+   "bytes": 600266,
+   "sha256": "2efda25a56bb4e33c13367c9f54d03b7d9cc49d75e9677da006a7a75afe410c1"
+  },
+  "chembl_act_CHEMBL223_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 1495718,
+   "sha256": "6145511c905e0f1a49e567a9e31c2b364a5e3cb4fa7010ee0aecc32392d6ca84"
+  },
+  "chembl_act_CHEMBL223_Ki_Kd_IC50_EC50_1000_1000.json": {
+   "bytes": 1466897,
+   "sha256": "3f96f961f5f6de5081cd47d0a8fefbd24ed6737eff5ecefb1ebb05240ff409e0"
+  },
+  "chembl_act_CHEMBL223_Ki_Kd_IC50_EC50_2000_1000.json": {
+   "bytes": 1456401,
+   "sha256": "520afba30b87048ddfcddd6e972deceffe5b52748be733dc2f2d35e6f43c1ae2"
+  },
+  "chembl_act_CHEMBL223_Ki_Kd_IC50_EC50_3000_1000.json": {
+   "bytes": 1048849,
+   "sha256": "5590d7e37614b5ace9abaaee36a862e216e1967f7e623f272f415616f78d19f4"
+  },
+  "chembl_act_CHEMBL224_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 1491701,
+   "sha256": "0bcd2678c80b3852378accdd90b363b6c6d852921dd2647e0933a57e45f00248"
+  },
+  "chembl_act_CHEMBL224_Ki_Kd_IC50_EC50_10000_1000.json": {
+   "bytes": 2689790,
+   "sha256": "7e707ba461afcd00b5291d88273c776a706018794b90aa2cffb57e33075a76cd"
+  },
+  "chembl_act_CHEMBL224_Ki_Kd_IC50_EC50_1000_1000.json": {
+   "bytes": 1478744,
+   "sha256": "d1f605f7b767b92523de4d3e30e8bc1cf4e0e78324ea16976eb9f8a08d71acfe"
+  },
+  "chembl_act_CHEMBL224_Ki_Kd_IC50_EC50_11000_1000.json": {
+   "bytes": 1928794,
+   "sha256": "7c0d835ce92f2151538dcfb8f51ab233481d7de0770e9adf9775364a0c1c95b2"
+  },
+  "chembl_act_CHEMBL224_Ki_Kd_IC50_EC50_2000_1000.json": {
+   "bytes": 1483789,
+   "sha256": "aa66f6d0d4985d567069fbf426271a58130bedde9030fbabd41abd84e6ad2ce3"
+  },
+  "chembl_act_CHEMBL224_Ki_Kd_IC50_EC50_3000_1000.json": {
+   "bytes": 1480675,
+   "sha256": "fd51f97bbd618a4576293473ce01857d7ef09575e372f31e1b09af2644b27a6c"
+  },
+  "chembl_act_CHEMBL224_Ki_Kd_IC50_EC50_4000_1000.json": {
+   "bytes": 1474054,
+   "sha256": "b513cb5ed74b2ac41e24ac010a380d8eca006a5cebd54a6539af0f2f5d3605a8"
+  },
+  "chembl_act_CHEMBL224_Ki_Kd_IC50_EC50_5000_1000.json": {
+   "bytes": 1501111,
+   "sha256": "446594c228d24d8731048ad697ed91aab0c20c84b72072b2523eab105d4af76b"
+  },
+  "chembl_act_CHEMBL224_Ki_Kd_IC50_EC50_6000_1000.json": {
+   "bytes": 1854356,
+   "sha256": "07e92b1bea06f9c6b3371b7cc1d98a04b008aa14739d3ca1b66018178f865bd2"
+  },
+  "chembl_act_CHEMBL224_Ki_Kd_IC50_EC50_7000_1000.json": {
+   "bytes": 1557544,
+   "sha256": "1e9d366c6da5fe7d3a04846d4456ded5106e014ebdcfa1f9717e8b83d0b9b957"
+  },
+  "chembl_act_CHEMBL224_Ki_Kd_IC50_EC50_8000_1000.json": {
+   "bytes": 1702631,
+   "sha256": "7c4ac7db2914187237c2b4f331ff56b918ae2db6f6916e36525269cc87760ef9"
+  },
+  "chembl_act_CHEMBL224_Ki_Kd_IC50_EC50_9000_1000.json": {
+   "bytes": 1835029,
+   "sha256": "babdfc75264d302903ada12da57e00dcb72afc7eb75f4175991fa5188c1ecfb6"
+  },
+  "chembl_act_CHEMBL225_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 1498446,
+   "sha256": "3dd6445f5fc77dc44f794f90b39ed05a7e8c7b79972511e656b6863a9d9bd6ec"
+  },
+  "chembl_act_CHEMBL225_Ki_Kd_IC50_EC50_1000_1000.json": {
+   "bytes": 1486193,
+   "sha256": "467017940e54f02968e2a77e2cbb99b78044f2fdb2cd1cbfd60a8dec61c9c6ab"
+  },
+  "chembl_act_CHEMBL225_Ki_Kd_IC50_EC50_2000_1000.json": {
+   "bytes": 1472874,
+   "sha256": "d737ee8c25a301e34e2a7a34635f51a58005314388725b102da05fcc48245951"
+  },
+  "chembl_act_CHEMBL225_Ki_Kd_IC50_EC50_3000_1000.json": {
+   "bytes": 1486685,
+   "sha256": "3285d9e881f460d5a0491377b4010abe82b33bd0fc33e9ebaeb06c234e10235c"
+  },
+  "chembl_act_CHEMBL225_Ki_Kd_IC50_EC50_4000_1000.json": {
+   "bytes": 1478979,
+   "sha256": "65cfe47219f3c6e659c45f3517940cb023c0d76b5ec8b84fe69c16ffdc6e500a"
+  },
+  "chembl_act_CHEMBL225_Ki_Kd_IC50_EC50_5000_1000.json": {
+   "bytes": 1544046,
+   "sha256": "3da0b16fc94dbb69e7e81e40e03e4a11344024e3f638e4276a46a22803f1f1cb"
+  },
+  "chembl_act_CHEMBL225_Ki_Kd_IC50_EC50_6000_1000.json": {
+   "bytes": 1558384,
+   "sha256": "51241db3110dbe2de93e6bd8024bb7e63afa2a146d9e11815e1ea8d7f472d4bb"
+  },
+  "chembl_act_CHEMBL225_Ki_Kd_IC50_EC50_7000_1000.json": {
+   "bytes": 1995277,
+   "sha256": "1b16f1b8f01c73dc52f5cb01e589a6b2e0d7b8a10ed3da16dcc1a93b50316abe"
+  },
+  "chembl_act_CHEMBL225_Ki_Kd_IC50_EC50_8000_1000.json": {
+   "bytes": 708780,
+   "sha256": "2eb7e50859976ddb9749ebe8ae0383b6fc9d90fd9fd71cf870c6c97cfa44b908"
+  },
+  "chembl_act_CHEMBL226_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 1473707,
+   "sha256": "eacad0b504707141ab6da6b898e0ae8c66a83ff5c8990357ff08f9a96bd4cdd2"
+  },
+  "chembl_act_CHEMBL226_Ki_Kd_IC50_EC50_1000_1000.json": {
+   "bytes": 1480583,
+   "sha256": "dfc06d88ae0073647b2e3bab94883f11342782611909e4bbaae27c9d68aa3202"
+  },
+  "chembl_act_CHEMBL226_Ki_Kd_IC50_EC50_2000_1000.json": {
+   "bytes": 1470501,
+   "sha256": "b21e0893d1a716b8549d2704410b980afba23a825da7df0251ca4b7770b6af04"
+  },
+  "chembl_act_CHEMBL226_Ki_Kd_IC50_EC50_3000_1000.json": {
+   "bytes": 1483578,
+   "sha256": "0b2679fdf67b5dfc88c513a9feb3fb5dd70426540da188673d3fd9adbfa95ccc"
+  },
+  "chembl_act_CHEMBL226_Ki_Kd_IC50_EC50_4000_1000.json": {
+   "bytes": 1429172,
+   "sha256": "32f6a21b175f6c2c57db01b19dd348d309143eaf7f9dcd2b4ca4e9c9f329ce86"
+  },
+  "chembl_act_CHEMBL226_Ki_Kd_IC50_EC50_5000_1000.json": {
+   "bytes": 1463873,
+   "sha256": "1cbde9d11ee7843bd0285eb453334e84145507afc71f46dd375ff205cdf8e0ff"
+  },
+  "chembl_act_CHEMBL226_Ki_Kd_IC50_EC50_6000_1000.json": {
+   "bytes": 1513940,
+   "sha256": "aec3589ce4b4bff21aa04e965d8fde4f8eb0f2c8ee021088edf33fcf13faf599"
+  },
+  "chembl_act_CHEMBL226_Ki_Kd_IC50_EC50_7000_1000.json": {
+   "bytes": 1629752,
+   "sha256": "59f91df57c6e6a02c2b4736e24cbcab100213ea5e4f4c97bdc4fbee5150abf22"
+  },
+  "chembl_act_CHEMBL226_Ki_Kd_IC50_EC50_8000_1000.json": {
+   "bytes": 1790511,
+   "sha256": "8a8ae09b2e9b670500314b7ceecabe8fe0082c64745b1d0aa67bd1bbe85f4ff6"
+  },
+  "chembl_act_CHEMBL226_Ki_Kd_IC50_EC50_9000_1000.json": {
+   "bytes": 1586463,
+   "sha256": "f285785eec38603ec585475ab2c5103facefaec7775fda8e402616651db98526"
+  },
+  "chembl_act_CHEMBL228_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 1485467,
+   "sha256": "4f19dfa7bf70e9a37100f3e89ca0961fd5cbc4605c938c55fb906016ab0d5427"
+  },
+  "chembl_act_CHEMBL228_Ki_Kd_IC50_EC50_1000_1000.json": {
+   "bytes": 1464780,
+   "sha256": "95b6677ce5253b7add870adc82b9f497089f6fe4d1eb1c5845d46c3793af2398"
+  },
+  "chembl_act_CHEMBL228_Ki_Kd_IC50_EC50_2000_1000.json": {
+   "bytes": 1453070,
+   "sha256": "61bc20867b677f22cc9df841cec1bd8002c35f0e72a4b3061a9130ad5c6c8fef"
+  },
+  "chembl_act_CHEMBL228_Ki_Kd_IC50_EC50_3000_1000.json": {
+   "bytes": 1467702,
+   "sha256": "997e49efc65faae7c0d8e76e79e72e756d54f51289cf0aaaa8e01d87f7e63a4d"
+  },
+  "chembl_act_CHEMBL228_Ki_Kd_IC50_EC50_4000_1000.json": {
+   "bytes": 1499164,
+   "sha256": "974ca0ac57b48db197526fc390dc24d7f2bfda5b71665c5c49eaf4e4d92f64fb"
+  },
+  "chembl_act_CHEMBL228_Ki_Kd_IC50_EC50_5000_1000.json": {
+   "bytes": 1481660,
+   "sha256": "c2b663908694d0ecb3ed78f75782f972c72ce11e5a2ef15682e816352f894128"
+  },
+  "chembl_act_CHEMBL228_Ki_Kd_IC50_EC50_6000_1000.json": {
+   "bytes": 1484830,
+   "sha256": "1f97832c90449e156e356e0628e3c529d208f9e2087038abd4e4d521c005360c"
+  },
+  "chembl_act_CHEMBL228_Ki_Kd_IC50_EC50_7000_1000.json": {
+   "bytes": 1717142,
+   "sha256": "7bd16d5b61f81e74c05d87c297ef3de8258a8dbf37787433e71052849035f26c"
+  },
+  "chembl_act_CHEMBL228_Ki_Kd_IC50_EC50_8000_1000.json": {
+   "bytes": 1759283,
+   "sha256": "f50d68e18ebfedd0ae379a5484bc554790e72abbbccde364ab8c49539fcd1dbf"
+  },
+  "chembl_act_CHEMBL228_Ki_Kd_IC50_EC50_9000_1000.json": {
+   "bytes": 2680112,
+   "sha256": "d5d444c4938a0fbdbb79d12787ab1a4ceeda2aabd14058ec9529e8857cd95ffb"
+  },
+  "chembl_act_CHEMBL229_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 1494312,
+   "sha256": "0439f88be3056a6fdbf19f15504423d1c532e37d92e44ca45b39ce999a021b1c"
+  },
+  "chembl_act_CHEMBL229_Ki_Kd_IC50_EC50_1000_1000.json": {
+   "bytes": 1480656,
+   "sha256": "92078cd96d652b2adbf1d6f002735a6d66aae52317c1a77808f65b0fda2165ee"
+  },
+  "chembl_act_CHEMBL229_Ki_Kd_IC50_EC50_2000_1000.json": {
+   "bytes": 1499360,
+   "sha256": "905beb16d9e45ee5b7b592d6314b824778f79ff95869cc9530be90c21f643482"
+  },
+  "chembl_act_CHEMBL2309_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 381601,
+   "sha256": "4631dfe8a4cfd0065ab303cd7d6cd3e9c3a2e838c7c4e75f11a1296ebd52814f"
+  },
+  "chembl_act_CHEMBL231_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 1459189,
+   "sha256": "3b8c5389d99d6703a3c0256d173469fd447bbb8d23fbf79f467c49a242f4228c"
+  },
+  "chembl_act_CHEMBL231_Ki_Kd_IC50_EC50_1000_1000.json": {
+   "bytes": 1463711,
+   "sha256": "f11076f86b2a97e7a455b45e99d22cb7dd93267a690de3bc91bcc2ea2467c10a"
+  },
+  "chembl_act_CHEMBL231_Ki_Kd_IC50_EC50_2000_1000.json": {
+   "bytes": 1448580,
+   "sha256": "f754cd1e633f484e1404e7b77cec060b6fbade57e1c23f10ccdf9983c2e109bd"
+  },
+  "chembl_act_CHEMBL231_Ki_Kd_IC50_EC50_3000_1000.json": {
+   "bytes": 1493120,
+   "sha256": "26e0af20d2227c4ef71497f79796326dc67f8395d2e01f4508ac10a75cec8924"
+  },
+  "chembl_act_CHEMBL231_Ki_Kd_IC50_EC50_4000_1000.json": {
+   "bytes": 1129833,
+   "sha256": "f5a9e04c5951ddfcf2d5905fc0dbedd6f0a35a11b9481e2ce8d00218ba6f30ff"
+  },
+  "chembl_act_CHEMBL232_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 1489103,
+   "sha256": "a3ac3b8d0360ec6936448663c5306b16f2af6c0c5a57b5ed8bbf3f323a7bb121"
+  },
+  "chembl_act_CHEMBL232_Ki_Kd_IC50_EC50_1000_1000.json": {
+   "bytes": 1489506,
+   "sha256": "5e056a3657b2f41b98b57698db762ac4000a493da21c7bc56b011fbb0a238b2a"
+  },
+  "chembl_act_CHEMBL232_Ki_Kd_IC50_EC50_2000_1000.json": {
+   "bytes": 575680,
+   "sha256": "ebc5876c196861356792b22ac52cabca3d1ce0e47f35def53809349da2150958"
+  },
+  "chembl_act_CHEMBL2337_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 1629219,
+   "sha256": "aeb57579dd9486d5f8909437fec8ffb6a229a5dbf6ee8e622dd45ed39f563b92"
+  },
+  "chembl_act_CHEMBL2337_Ki_Kd_IC50_EC50_1000_1000.json": {
+   "bytes": 1882433,
+   "sha256": "60822a6e832a7ed01a9f46aea9ab113ca31f311efc553a924736ebed7493eb34"
+  },
+  "chembl_act_CHEMBL2337_Ki_Kd_IC50_EC50_2000_1000.json": {
+   "bytes": 117730,
+   "sha256": "92c5ab3412d6113544c42bfd71b073354c1ede377e5263d075ae7712f6586baa"
+  },
+  "chembl_act_CHEMBL233_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 1501355,
+   "sha256": "548cb3fd988c386643025d62f5dff10b7fa9d94aff4e17110c8ba6739916dedd"
+  },
+  "chembl_act_CHEMBL233_Ki_Kd_IC50_EC50_10000_1000.json": {
+   "bytes": 1572387,
+   "sha256": "6c9f330a3f796fae5b50c935087a699d280c14aa3a92d6a575340cfc92df3041"
+  },
+  "chembl_act_CHEMBL233_Ki_Kd_IC50_EC50_1000_1000.json": {
+   "bytes": 1483933,
+   "sha256": "b894bc65b536a1c363a8f52aac96a9aad9f5c8aba0c40ad7b67a2e4786ab97f0"
+  },
+  "chembl_act_CHEMBL233_Ki_Kd_IC50_EC50_11000_1000.json": {
+   "bytes": 1911514,
+   "sha256": "4aa33222b93d689c610632e71f5b0bcfbc1891c008ead6a90a6c62b2bd12c701"
+  },
+  "chembl_act_CHEMBL233_Ki_Kd_IC50_EC50_12000_1000.json": {
+   "bytes": 2096602,
+   "sha256": "26badd3217dd06c0ded44b002c67f5f6b41ac33dfbd3a66f792d48f33ff91b5c"
+  },
+  "chembl_act_CHEMBL233_Ki_Kd_IC50_EC50_13000_1000.json": {
+   "bytes": 2867715,
+   "sha256": "a2ff15dd9d70e835696f829e3e6ce9317e2215d00415cc1963f5f034b0396d2e"
+  },
+  "chembl_act_CHEMBL233_Ki_Kd_IC50_EC50_14000_1000.json": {
+   "bytes": 2674935,
+   "sha256": "15cc57f4f9969bc959dc74fdc81be3f7351db663556d7eecef1aba0b6effb5a8"
+  },
+  "chembl_act_CHEMBL233_Ki_Kd_IC50_EC50_15000_1000.json": {
+   "bytes": 3072783,
+   "sha256": "12f597ce16429e35c453e4dee7d06854d97541e7688607527f954cc0a79c1a2d"
+  },
+  "chembl_act_CHEMBL233_Ki_Kd_IC50_EC50_16000_1000.json": {
+   "bytes": 637075,
+   "sha256": "b76b378189142284592d795955c0978058637a6eebbf50c54ca73ab2bc69d25d"
+  },
+  "chembl_act_CHEMBL233_Ki_Kd_IC50_EC50_2000_1000.json": {
+   "bytes": 1487431,
+   "sha256": "845e2f8fcd8851fea46a3175dc75afcfcf5e01560cff6439f16e59f7c1a43b2e"
+  },
+  "chembl_act_CHEMBL233_Ki_Kd_IC50_EC50_3000_1000.json": {
+   "bytes": 1487498,
+   "sha256": "e4e3bcd194c8b1bbcf686a53dd453ded282a49e9baf203631f8249326ab425df"
+  },
+  "chembl_act_CHEMBL233_Ki_Kd_IC50_EC50_4000_1000.json": {
+   "bytes": 1521272,
+   "sha256": "2655f2de0d7a920c6d74f9d3e8e1cc3d688f53e0dd48de902458a92f6f72c5cc"
+  },
+  "chembl_act_CHEMBL233_Ki_Kd_IC50_EC50_5000_1000.json": {
+   "bytes": 1451215,
+   "sha256": "31f1c3cad677e35e236288007f042ac2edc56c610a0b5a6524e3c4f777729d3c"
+  },
+  "chembl_act_CHEMBL233_Ki_Kd_IC50_EC50_6000_1000.json": {
+   "bytes": 1515880,
+   "sha256": "27c82ee756569aec7dcd9e9304c2d6dfce6c79fa58c97ddb6368ca7bf86b21ff"
+  },
+  "chembl_act_CHEMBL233_Ki_Kd_IC50_EC50_7000_1000.json": {
+   "bytes": 1536437,
+   "sha256": "c0aa1e75a2e085308effee4ef5c46e621d0c9dea2556bc1f30a77b17563a0ff0"
+  },
+  "chembl_act_CHEMBL233_Ki_Kd_IC50_EC50_8000_1000.json": {
+   "bytes": 1715928,
+   "sha256": "025a8b8bf74e289dc1a692b35e713750ca3f5ec82a50a08a7ce71e31ea1f5ab2"
+  },
+  "chembl_act_CHEMBL233_Ki_Kd_IC50_EC50_9000_1000.json": {
+   "bytes": 2224223,
+   "sha256": "23b3693fe7302ce4d8fe4381a7543487674b5116579cd45a020f4eab92d46149"
+  },
+  "chembl_act_CHEMBL234_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 1490830,
+   "sha256": "cd66b2bc5212f9f37984d30227befb7b7002a7632b3995f0978cb35785ad183b"
+  },
+  "chembl_act_CHEMBL234_Ki_Kd_IC50_EC50_10000_1000.json": {
+   "bytes": 2597166,
+   "sha256": "01c24cbb3761ee7c6740e6c785c603d25b3898c6034d9f8343ca91341333bad1"
+  },
+  "chembl_act_CHEMBL234_Ki_Kd_IC50_EC50_1000_1000.json": {
+   "bytes": 1484915,
+   "sha256": "ea844db77f7766eb7d294c57021e2bc7e2639e9348ad6066d45d8c48083f4458"
+  },
+  "chembl_act_CHEMBL234_Ki_Kd_IC50_EC50_11000_1000.json": {
+   "bytes": 2636195,
+   "sha256": "d4de8a2300f280ba1feb312d35f05ec91b4f71e1b941047ac89416fedb8377bb"
+  },
+  "chembl_act_CHEMBL234_Ki_Kd_IC50_EC50_2000_1000.json": {
+   "bytes": 1458916,
+   "sha256": "2af3706f932394cbc3f7002765e199891abea52d6877470e61c6dd5da14f1f69"
+  },
+  "chembl_act_CHEMBL234_Ki_Kd_IC50_EC50_3000_1000.json": {
+   "bytes": 1477986,
+   "sha256": "a530097cf0ece4a19a9af8aa39146a1c21e6bbe5771f893be5b8a68ee041e071"
+  },
+  "chembl_act_CHEMBL234_Ki_Kd_IC50_EC50_4000_1000.json": {
+   "bytes": 1442980,
+   "sha256": "f97c70a7e3d2b7cb332df04530d27fbe7a65ecd37b9c71695310e79f011e6604"
+  },
+  "chembl_act_CHEMBL234_Ki_Kd_IC50_EC50_5000_1000.json": {
+   "bytes": 1446023,
+   "sha256": "dc38d4c91f597a81d46f40b3a59bcd3f65218d09866e700103f6b2125a0cfd48"
+  },
+  "chembl_act_CHEMBL234_Ki_Kd_IC50_EC50_6000_1000.json": {
+   "bytes": 1636897,
+   "sha256": "c877ab05ea0fa006d9898de03e4c9d6200ce1d98970c6f6efe3506ecca75c5fe"
+  },
+  "chembl_act_CHEMBL234_Ki_Kd_IC50_EC50_7000_1000.json": {
+   "bytes": 1737460,
+   "sha256": "be1a90d9ca01a6cd7124b33424a2d19fea216b5bf48ab64a05ef1698753e9411"
+  },
+  "chembl_act_CHEMBL234_Ki_Kd_IC50_EC50_8000_1000.json": {
+   "bytes": 1535218,
+   "sha256": "1ca6aabddceaf49e3ae12bd04b4d66cae69842cb20a6de4f9b1729668c639197"
+  },
+  "chembl_act_CHEMBL234_Ki_Kd_IC50_EC50_9000_1000.json": {
+   "bytes": 1911442,
+   "sha256": "50f4898ec06427113cfd8b6106adac89f657680f0c9574355ace4398711dd57a"
+  },
+  "chembl_act_CHEMBL236_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 1518096,
+   "sha256": "aabce9f3bf0c98bbcdc5ed0ac8d75b8334bcfd61d348c3b92c5223d91aabbe67"
+  },
+  "chembl_act_CHEMBL236_Ki_Kd_IC50_EC50_10000_1000.json": {
+   "bytes": 2072407,
+   "sha256": "d0ac03190651118359557c839c916e39e3d28e0dd6a5e23e19166267141135d1"
+  },
+  "chembl_act_CHEMBL236_Ki_Kd_IC50_EC50_1000_1000.json": {
+   "bytes": 1516406,
+   "sha256": "90d38343649b64afe47e29104abac4d39a9e54e05d76e7708646257f31095d07"
+  },
+  "chembl_act_CHEMBL236_Ki_Kd_IC50_EC50_11000_1000.json": {
+   "bytes": 116395,
+   "sha256": "da6a7d25fe3ebf53906cd9088ca209a71312d78cb5b78b17a95eeed5aeb30b2b"
+  },
+  "chembl_act_CHEMBL236_Ki_Kd_IC50_EC50_2000_1000.json": {
+   "bytes": 1505387,
+   "sha256": "e3ffe82eb3753b0611229e594c18218cff49ee65c1f90d8e6c2767ae0b84fb91"
+  },
+  "chembl_act_CHEMBL236_Ki_Kd_IC50_EC50_3000_1000.json": {
+   "bytes": 1497853,
+   "sha256": "e7ed7101653e2b6a89eed24178c1d2e8ef9d0217b16d6c4a3e00ed9142f00ac9"
+  },
+  "chembl_act_CHEMBL236_Ki_Kd_IC50_EC50_4000_1000.json": {
+   "bytes": 1524167,
+   "sha256": "76f03bf71068106806f265b21bd948bbb2ed11f96249acd47ff3f5ae7f65fd88"
+  },
+  "chembl_act_CHEMBL236_Ki_Kd_IC50_EC50_5000_1000.json": {
+   "bytes": 1544052,
+   "sha256": "3b0fcb94c80b38f0fbd3de34b89b93ea83c04f3e7d2c19edfee898a09da70cb7"
+  },
+  "chembl_act_CHEMBL236_Ki_Kd_IC50_EC50_6000_1000.json": {
+   "bytes": 1455553,
+   "sha256": "9f85706bb8eb51fd87b728d7c1a93dd1a160c229d62b606b09f1e378dc0faf6c"
+  },
+  "chembl_act_CHEMBL236_Ki_Kd_IC50_EC50_7000_1000.json": {
+   "bytes": 1508625,
+   "sha256": "b7105c02f9e7c99cf03bcba019b2fd58f5b7cc686995538cdd32df72fcc5eb32"
+  },
+  "chembl_act_CHEMBL236_Ki_Kd_IC50_EC50_8000_1000.json": {
+   "bytes": 1762133,
+   "sha256": "0801208616ebde0ea9eaf5e3b014e9df1394f66431542c33525ccc35f99e6c70"
+  },
+  "chembl_act_CHEMBL236_Ki_Kd_IC50_EC50_9000_1000.json": {
+   "bytes": 1775494,
+   "sha256": "a907b12a9b13ed5fd84c0f6f9982b2578e6a1f75c85af407cc0f711af35cd352"
+  },
+  "chembl_act_CHEMBL237_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 1506557,
+   "sha256": "0ba61748617741a24cd6113a4acc9611af3e7d21e593d509098cde1e4703e7bd"
+  },
+  "chembl_act_CHEMBL237_Ki_Kd_IC50_EC50_10000_1000.json": {
+   "bytes": 1845393,
+   "sha256": "143fdc2fc33be2b153df6509377c32a0a34bcc36afb611bb784a4468a70b7f75"
+  },
+  "chembl_act_CHEMBL237_Ki_Kd_IC50_EC50_1000_1000.json": {
+   "bytes": 1480878,
+   "sha256": "c84d2d87f15e7f4a2bc6af8177ac4233b4617bdfb064211a99587bf021c95b1e"
+  },
+  "chembl_act_CHEMBL237_Ki_Kd_IC50_EC50_11000_1000.json": {
+   "bytes": 2734958,
+   "sha256": "30eda1ddbaffeed37b3054315b86521bffc1fe502a26509bd548fa26e1201101"
+  },
+  "chembl_act_CHEMBL237_Ki_Kd_IC50_EC50_12000_1000.json": {
+   "bytes": 2662526,
+   "sha256": "c177fc178a560ad7af1c1feb8bf8f008a992219073b3479354b8fb4bbfd582d8"
+  },
+  "chembl_act_CHEMBL237_Ki_Kd_IC50_EC50_13000_1000.json": {
+   "bytes": 1349616,
+   "sha256": "8b9d0f7de1a2b80d7977da992de443ccee8cee92af64628fed40ea09cafc6f81"
+  },
+  "chembl_act_CHEMBL237_Ki_Kd_IC50_EC50_2000_1000.json": {
+   "bytes": 1489655,
+   "sha256": "cde57db13bb44041c7f57dc0f03911b5a8576531e811b96936a4bbe5ff6ff321"
+  },
+  "chembl_act_CHEMBL237_Ki_Kd_IC50_EC50_3000_1000.json": {
+   "bytes": 1514660,
+   "sha256": "8e4ebba79949900a643ab281579fb72ec79584339a8092ea06c674753714a2e9"
+  },
+  "chembl_act_CHEMBL237_Ki_Kd_IC50_EC50_4000_1000.json": {
+   "bytes": 1657949,
+   "sha256": "4f0dae2eeff821adf790a610821f9b7bb4e649d9888b49a74c302d1608bb2955"
+  },
+  "chembl_act_CHEMBL237_Ki_Kd_IC50_EC50_5000_1000.json": {
+   "bytes": 1474276,
+   "sha256": "360f5863b58dbf567c134f3539f236ffa1fcb0c2d9fefb31d977e2e4b9fe5951"
+  },
+  "chembl_act_CHEMBL237_Ki_Kd_IC50_EC50_6000_1000.json": {
+   "bytes": 1462209,
+   "sha256": "f50fa1ab06a9f188dd361776f6087ce7d51b45873b407cae2352740636305976"
+  },
+  "chembl_act_CHEMBL237_Ki_Kd_IC50_EC50_7000_1000.json": {
+   "bytes": 1520434,
+   "sha256": "964af246b3b1e39f29309e0b292f1b2d7743f1c19b3373e988d8da4a32c60948"
+  },
+  "chembl_act_CHEMBL237_Ki_Kd_IC50_EC50_8000_1000.json": {
+   "bytes": 1935398,
+   "sha256": "67a7b8751d46e6564435cfc2cd1338253fea8bb1cc41c98969b1263513733a84"
+  },
+  "chembl_act_CHEMBL237_Ki_Kd_IC50_EC50_9000_1000.json": {
+   "bytes": 1880124,
+   "sha256": "36166155263a79a19cd236c926cb7914136df849be45a3453709f59e904ab0c1"
+  },
+  "chembl_act_CHEMBL238_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 1482108,
+   "sha256": "61421f770d95aa9f1d623a6f3d22a1440f413c8abd61e1c724bba777b41950fe"
+  },
+  "chembl_act_CHEMBL238_Ki_Kd_IC50_EC50_1000_1000.json": {
+   "bytes": 1450783,
+   "sha256": "5ac1c1f3e0ff6ece6c16625023ad004e2deef241a5df19d899f076dc9183d938"
+  },
+  "chembl_act_CHEMBL238_Ki_Kd_IC50_EC50_2000_1000.json": {
+   "bytes": 1482283,
+   "sha256": "76976aec9915a7ca4e77879d22adffb65d035afea417ee2fe5d57e0cad0618fb"
+  },
+  "chembl_act_CHEMBL238_Ki_Kd_IC50_EC50_3000_1000.json": {
+   "bytes": 1473955,
+   "sha256": "ba5faa6c0413108e66b1679989961c4c50ce7531baacdba741e9edf55f7e4325"
+  },
+  "chembl_act_CHEMBL238_Ki_Kd_IC50_EC50_4000_1000.json": {
+   "bytes": 1461953,
+   "sha256": "5ede9378fcfa061a85e3500d4aa554410dfb7e98eb4449f441deb60d20dde743"
+  },
+  "chembl_act_CHEMBL238_Ki_Kd_IC50_EC50_5000_1000.json": {
+   "bytes": 1632926,
+   "sha256": "3565cb80f08ce5b32105c669c65aebacb15a71c1d8dbc27bfae16ef8037eea81"
+  },
+  "chembl_act_CHEMBL238_Ki_Kd_IC50_EC50_6000_1000.json": {
+   "bytes": 2012854,
+   "sha256": "650c183dee6f2f55c306bd85222aaea960bc79a9ae88d4c1337bb145400d0517"
+  },
+  "chembl_act_CHEMBL238_Ki_Kd_IC50_EC50_7000_1000.json": {
+   "bytes": 1589242,
+   "sha256": "5c514898c3ef0e21a1915602cd351971b4e1a15ac9a6b0df1714529e2a3409f0"
+  },
+  "chembl_act_CHEMBL2406895_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 1565,
+   "sha256": "6a7bf7b0d5532dae3a721a797f2099e4ee7bc4b1c46dc9aa44cdef71aa8b9160"
+  },
+  "chembl_act_CHEMBL240_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 1502719,
+   "sha256": "ab61dd0fa9c9764e8338b946d8650cca69be851e362f6cf3626fd1ace1280998"
+  },
+  "chembl_act_CHEMBL240_Ki_Kd_IC50_EC50_10000_1000.json": {
+   "bytes": 1488000,
+   "sha256": "1573b406ecca8ed8f6f785e12165640bb72e1d6de10cea39d57a5d1c399d098f"
+  },
+  "chembl_act_CHEMBL240_Ki_Kd_IC50_EC50_1000_1000.json": {
+   "bytes": 1484104,
+   "sha256": "2c62565c06f64d1cc686ef78135598b482d0f9d84af4265573a83d7aa69965df"
+  },
+  "chembl_act_CHEMBL240_Ki_Kd_IC50_EC50_11000_1000.json": {
+   "bytes": 1506917,
+   "sha256": "0063c96c4853b6651507527ed534a94ab3538b23873b7a0ea1cd8ef59ca56a19"
+  },
+  "chembl_act_CHEMBL240_Ki_Kd_IC50_EC50_12000_1000.json": {
+   "bytes": 1560550,
+   "sha256": "a150422157420139810743328616efe8c6e5a0542a7501b4c66c6a93b33f2ad7"
+  },
+  "chembl_act_CHEMBL240_Ki_Kd_IC50_EC50_13000_1000.json": {
+   "bytes": 1768451,
+   "sha256": "a25cb3c7e69584dbea519805d15b9f96dd9b7143b9a54a0ae969c5ff02d001d0"
+  },
+  "chembl_act_CHEMBL240_Ki_Kd_IC50_EC50_14000_1000.json": {
+   "bytes": 1503161,
+   "sha256": "bd89620c62dd3c233bca9861b5b9c9baefa9d6e8b85b94b84b8dbe1ae80bde34"
+  },
+  "chembl_act_CHEMBL240_Ki_Kd_IC50_EC50_15000_1000.json": {
+   "bytes": 1484784,
+   "sha256": "745b6ff3dfa0835d1e33212f82d1de2af318c9d247b9676e78f6012e76093afa"
+  },
+  "chembl_act_CHEMBL240_Ki_Kd_IC50_EC50_16000_1000.json": {
+   "bytes": 1625251,
+   "sha256": "1f74b8977940d926730fa7fe76af56f12369253bb70fbf1e073fadeedbdbd8d5"
+  },
+  "chembl_act_CHEMBL240_Ki_Kd_IC50_EC50_17000_1000.json": {
+   "bytes": 1666656,
+   "sha256": "90cccad0e98d9d26fda410f9f96481259a7994ba193541e05300f9e112655011"
+  },
+  "chembl_act_CHEMBL240_Ki_Kd_IC50_EC50_18000_1000.json": {
+   "bytes": 1590751,
+   "sha256": "587e9d4676155aa4d25059d2b6fbdcea5c1ed8f11c0ef4d2deb72fa4e3a85f09"
+  },
+  "chembl_act_CHEMBL240_Ki_Kd_IC50_EC50_19000_1000.json": {
+   "bytes": 2145775,
+   "sha256": "1949698d3adbac3b7c4634b23b9ac76fee44c2bc77fadbfd2813e2f3df4d0023"
+  },
+  "chembl_act_CHEMBL240_Ki_Kd_IC50_EC50_20000_1000.json": {
+   "bytes": 3473425,
+   "sha256": "be626b5ccb632528afafd972ad5cb908d4b86d6d11c1fe50eaa12db624d276db"
+  },
+  "chembl_act_CHEMBL240_Ki_Kd_IC50_EC50_2000_1000.json": {
+   "bytes": 1506712,
+   "sha256": "0d698e5035b5247ee920f54ca194f0b3d0835adbfaaa981cee65243974858057"
+  },
+  "chembl_act_CHEMBL240_Ki_Kd_IC50_EC50_21000_1000.json": {
+   "bytes": 2454867,
+   "sha256": "9838562f414ad3365e587bf470c580617b8ac5242f32b6cd7f339857cf10d43c"
+  },
+  "chembl_act_CHEMBL240_Ki_Kd_IC50_EC50_22000_1000.json": {
+   "bytes": 2039488,
+   "sha256": "4f38ac38b068c0da5bd77b82b6857fcfd3b370917c621f8b6943326cdcef1dbb"
+  },
+  "chembl_act_CHEMBL240_Ki_Kd_IC50_EC50_23000_1000.json": {
+   "bytes": 182905,
+   "sha256": "0732675b795fced2a1acd03baabd7272937b904738f8a1a5d53567acf85c57a0"
+  },
+  "chembl_act_CHEMBL240_Ki_Kd_IC50_EC50_3000_1000.json": {
+   "bytes": 1487413,
+   "sha256": "a6e8d2343d488d0dfc79223777b6f3d9733c4d7246a4c0d611de039aebb91959"
+  },
+  "chembl_act_CHEMBL240_Ki_Kd_IC50_EC50_4000_1000.json": {
+   "bytes": 1502726,
+   "sha256": "26c4d67e3bcd23be94a68ee8459cb8e80b00241705f64f00acd8027886074901"
+  },
+  "chembl_act_CHEMBL240_Ki_Kd_IC50_EC50_5000_1000.json": {
+   "bytes": 1504322,
+   "sha256": "69ab89439a9198bb89e3a8e45cb5f6fff97fd95e379a0b5ed4eda6add8d548ae"
+  },
+  "chembl_act_CHEMBL240_Ki_Kd_IC50_EC50_6000_1000.json": {
+   "bytes": 1486098,
+   "sha256": "2ae360d309490d3c38af1f1feafe0412d62f70b94d7ac3491cdd13ee2f296835"
+  },
+  "chembl_act_CHEMBL240_Ki_Kd_IC50_EC50_7000_1000.json": {
+   "bytes": 1488090,
+   "sha256": "794f6f670ee89589dd782939b292c0cde33f852146ace0df4930d3a92b7f794f"
+  },
+  "chembl_act_CHEMBL240_Ki_Kd_IC50_EC50_8000_1000.json": {
+   "bytes": 1495674,
+   "sha256": "68440463dd714b0cebde9aa2fee68a6f2396770cf9572783ed3918606c35ae6c"
+  },
+  "chembl_act_CHEMBL240_Ki_Kd_IC50_EC50_9000_1000.json": {
+   "bytes": 1489720,
+   "sha256": "e144517baf163a49f11cf3f0e62fbf694a7c24779338ab9d9b785682249850b6"
+  },
+  "chembl_act_CHEMBL245_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 1527558,
+   "sha256": "34119563e51f36a8e4811866c808f1aa9e02d8cb5522d1919121dabf69685c80"
+  },
+  "chembl_act_CHEMBL245_Ki_Kd_IC50_EC50_1000_1000.json": {
+   "bytes": 1496914,
+   "sha256": "8d0f3cb118087a276e906532d60535c3049d9f3d32c8cd36bdf569fd6c2f365e"
+  },
+  "chembl_act_CHEMBL245_Ki_Kd_IC50_EC50_2000_1000.json": {
+   "bytes": 1464395,
+   "sha256": "8ec2fd063e423ad26b7e4a2a2e48eaba021f5875f0022ad9fc0a8ddd27c03d04"
+  },
+  "chembl_act_CHEMBL245_Ki_Kd_IC50_EC50_3000_1000.json": {
+   "bytes": 1509754,
+   "sha256": "b4718c80baf427210b8b0dbd8c6943f8d1f3ce68ee6d35cc5085f7a4feca7a57"
+  },
+  "chembl_act_CHEMBL245_Ki_Kd_IC50_EC50_4000_1000.json": {
+   "bytes": 1868181,
+   "sha256": "c3b6341743ad34f64ad812b62ae7044a676e11f82c44abc736017fb7f3c4debb"
+  },
+  "chembl_act_CHEMBL245_Ki_Kd_IC50_EC50_5000_1000.json": {
+   "bytes": 2423383,
+   "sha256": "346e6b5139f247cfe0c538adfcc0657a9f40c7cc73e0286f33a7b7dd79f583c2"
+  },
+  "chembl_act_CHEMBL246_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 1483636,
+   "sha256": "4d8a92acfdb5c3872bf61498901dd329c1a874c8eafc6fa6087cae5ffa22cca5"
+  },
+  "chembl_act_CHEMBL246_Ki_Kd_IC50_EC50_1000_1000.json": {
+   "bytes": 1484683,
+   "sha256": "9959e9eff8e585171affc3ec94dbefbaf3c21fc3ad1d5201a06687ffc7347004"
+  },
+  "chembl_act_CHEMBL246_Ki_Kd_IC50_EC50_2000_1000.json": {
+   "bytes": 1452250,
+   "sha256": "3f44aadf6e974a967b7b6ce871ea40839e45c7761a749da36ddd93a9905b91bd"
+  },
+  "chembl_act_CHEMBL246_Ki_Kd_IC50_EC50_3000_1000.json": {
+   "bytes": 1321564,
+   "sha256": "b7aca5c119ee1e2c0f588af49fb7523bafffe408bae85945791bcd04ec9b2e0f"
+  },
+  "chembl_act_CHEMBL2476_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 223173,
+   "sha256": "88bb8dd99a8552eb213de0e619c23c30a42f61bf0cfc05ca50f4c9d8e991d57b"
+  },
+  "chembl_act_CHEMBL2492_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 1517258,
+   "sha256": "7503354c17b1b4bea10b2f6fe6161ab24d9860608ade50eb994ed252e6a2560e"
+  },
+  "chembl_act_CHEMBL2492_Ki_Kd_IC50_EC50_1000_1000.json": {
+   "bytes": 1744373,
+   "sha256": "9bf1ad9d63f6f49d66c16336a2e2c7a012baa37b11a3c15db7c8e52599596e0f"
+  },
+  "chembl_act_CHEMBL2492_Ki_Kd_IC50_EC50_2000_1000.json": {
+   "bytes": 1656487,
+   "sha256": "b9fd1ca2be9fe8d1e92543a53465d92b573865f9fe6cb60ebfe3ea9b36ee9324"
+  },
+  "chembl_act_CHEMBL251_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 1483313,
+   "sha256": "f7833a53f810e3861e62dae3df40ba8151602ea65b968c7d166d1e2578ec25bf"
+  },
+  "chembl_act_CHEMBL251_Ki_Kd_IC50_EC50_10000_1000.json": {
+   "bytes": 2370818,
+   "sha256": "2af8fa79e8b0eb6634d84e1c5c65fd92d2a3b3dd1c4e2625e66057324c7e30f4"
+  },
+  "chembl_act_CHEMBL251_Ki_Kd_IC50_EC50_1000_1000.json": {
+   "bytes": 1481673,
+   "sha256": "5f67d3378f1e133577abc3e8d39a60f695171998fa35b526d793e4403052775d"
+  },
+  "chembl_act_CHEMBL251_Ki_Kd_IC50_EC50_11000_1000.json": {
+   "bytes": 1840559,
+   "sha256": "8168f7bf361244c8de2e3783dd0d6e7ee1c52138ce8a785dc1f45b0d3a3ec524"
+  },
+  "chembl_act_CHEMBL251_Ki_Kd_IC50_EC50_12000_1000.json": {
+   "bytes": 1957196,
+   "sha256": "6061d3403262ff2738b20cce75ea47533f5574a833fdde25c2c03f8ac9e95f1a"
+  },
+  "chembl_act_CHEMBL251_Ki_Kd_IC50_EC50_2000_1000.json": {
+   "bytes": 1470081,
+   "sha256": "2c921ba6e4f3ca791d7835f76804e37a005e448735b088dfb4dd802cd76d1efa"
+  },
+  "chembl_act_CHEMBL251_Ki_Kd_IC50_EC50_3000_1000.json": {
+   "bytes": 1495037,
+   "sha256": "1ad885977fec654bdd37a66f2093514de50fa44d0944d54097220ea51744baef"
+  },
+  "chembl_act_CHEMBL251_Ki_Kd_IC50_EC50_4000_1000.json": {
+   "bytes": 1463145,
+   "sha256": "60d0200b87b757ed73226a46aa0c7ce4ac52dffd2885076d3247fc2ab36c9f41"
+  },
+  "chembl_act_CHEMBL251_Ki_Kd_IC50_EC50_5000_1000.json": {
+   "bytes": 1431449,
+   "sha256": "b747c4c66e74192aad55137b69541b7fcf584bba8a39852e90e9583291a6d3f5"
+  },
+  "chembl_act_CHEMBL251_Ki_Kd_IC50_EC50_6000_1000.json": {
+   "bytes": 1483833,
+   "sha256": "91d0fa0d987d822ccb5daf8b8752dffc8c16f9c77adb49bfc30aa88cc205970d"
+  },
+  "chembl_act_CHEMBL251_Ki_Kd_IC50_EC50_7000_1000.json": {
+   "bytes": 1521863,
+   "sha256": "166c91c8992446556c98e730f191c70fe31537ed92c9119c171ce8ede3ae3d6a"
+  },
+  "chembl_act_CHEMBL251_Ki_Kd_IC50_EC50_8000_1000.json": {
+   "bytes": 1626184,
+   "sha256": "b5cf9013ab7a84d92711a5caec883105af6c738214104cee7b591435ad48b10b"
+  },
+  "chembl_act_CHEMBL251_Ki_Kd_IC50_EC50_9000_1000.json": {
+   "bytes": 1716646,
+   "sha256": "ab2d7ab37b18c641b58e5dae40f4f85f45854640ec5b01f705d2c0216c16972c"
+  },
+  "chembl_act_CHEMBL253_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 1461228,
+   "sha256": "a78f442aadec51d4c035e7cce70245d2c3d73e3a4d29b5bcaa3a8e6a15f47db9"
+  },
+  "chembl_act_CHEMBL253_Ki_Kd_IC50_EC50_10000_1000.json": {
+   "bytes": 1518146,
+   "sha256": "8939d7dbd069716b917d7abce297c0d05304dc934adc15b4910e62bc64239c13"
+  },
+  "chembl_act_CHEMBL253_Ki_Kd_IC50_EC50_1000_1000.json": {
+   "bytes": 1458626,
+   "sha256": "70965a500a5c70b0b7a9a34b57d463e18b85d6e94ee7693fa4cc6b9d90961422"
+  },
+  "chembl_act_CHEMBL253_Ki_Kd_IC50_EC50_11000_1000.json": {
+   "bytes": 1745871,
+   "sha256": "89789d9583968d84491324b385f2afc3ee3374d50fd0c385a294d33c2d205b8c"
+  },
+  "chembl_act_CHEMBL253_Ki_Kd_IC50_EC50_12000_1000.json": {
+   "bytes": 2442847,
+   "sha256": "d7fac6702102af7ec8c310223aa03d60b9be4603eeb6f22b2ce7bc8e7662a672"
+  },
+  "chembl_act_CHEMBL253_Ki_Kd_IC50_EC50_13000_1000.json": {
+   "bytes": 2788022,
+   "sha256": "7b2cc9aa8018e3ad331b8ab290962e7046e4acf539d9228030d6cd1e40cf0fa4"
+  },
+  "chembl_act_CHEMBL253_Ki_Kd_IC50_EC50_14000_1000.json": {
+   "bytes": 343869,
+   "sha256": "3426092e15f0333226b611ae48ab6b8956b671b2c46676dec4be14d148b1d1c0"
+  },
+  "chembl_act_CHEMBL253_Ki_Kd_IC50_EC50_2000_1000.json": {
+   "bytes": 1470895,
+   "sha256": "e37eb6951c36a6f1066c5459750a56be12467bdc016db6eea00551ef098e4bc7"
+  },
+  "chembl_act_CHEMBL253_Ki_Kd_IC50_EC50_3000_1000.json": {
+   "bytes": 1476467,
+   "sha256": "d39e854a16294f1aed515848c5fb47cbc8102d69e9f41643ac84a6a513c4ecce"
+  },
+  "chembl_act_CHEMBL253_Ki_Kd_IC50_EC50_4000_1000.json": {
+   "bytes": 1505836,
+   "sha256": "a3c1d594444eda819d1f122e2cb060e254f7fc3c466db0823a010ce02813bad2"
+  },
+  "chembl_act_CHEMBL253_Ki_Kd_IC50_EC50_5000_1000.json": {
+   "bytes": 1492552,
+   "sha256": "464ef5b4c1bc5a65aeb29c850b03b1cf5cb2d643a9697b7327f388596347bee8"
+  },
+  "chembl_act_CHEMBL253_Ki_Kd_IC50_EC50_6000_1000.json": {
+   "bytes": 1489323,
+   "sha256": "96d9239f8572a97dea551303b51925510fe03b24187bad5c2453485e66071f6c"
+  },
+  "chembl_act_CHEMBL253_Ki_Kd_IC50_EC50_7000_1000.json": {
+   "bytes": 1586592,
+   "sha256": "32c99ef699cd92ccf33ad3d500a122ec9806a6f8dd893346e2ed500bf9fb4602"
+  },
+  "chembl_act_CHEMBL253_Ki_Kd_IC50_EC50_8000_1000.json": {
+   "bytes": 2115335,
+   "sha256": "864cf6612a39f228085634e4fb49c99457e71fabee89df7ce6c09fd5eb7f40ba"
+  },
+  "chembl_act_CHEMBL253_Ki_Kd_IC50_EC50_9000_1000.json": {
+   "bytes": 2863177,
+   "sha256": "e504aed9b96d02ba0287fecc2c6509c937f6e58edf6290f1212a81c027c1394d"
+  },
+  "chembl_act_CHEMBL254_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 1603760,
+   "sha256": "0a3a56a95fb6782fed66f923d772089770cceabd8acb2aab5d1f592df0cbb846"
+  },
+  "chembl_act_CHEMBL254_Ki_Kd_IC50_EC50_1000_1000.json": {
+   "bytes": 932596,
+   "sha256": "d1cc14f45962cb6e51daf3f55167488eb4b085104761bb9cb18dff28a5bc5892"
+  },
+  "chembl_act_CHEMBL255_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 1479317,
+   "sha256": "31f2269f85c8f27b4680344e96a063a136ec0239e948aa0ee0bdd62b5dcd5869"
+  },
+  "chembl_act_CHEMBL255_Ki_Kd_IC50_EC50_1000_1000.json": {
+   "bytes": 1488685,
+   "sha256": "ce771aa9385e1174e9a8482005f66a843d81dc0672ce3f466d58059d174c7b34"
+  },
+  "chembl_act_CHEMBL255_Ki_Kd_IC50_EC50_2000_1000.json": {
+   "bytes": 1493488,
+   "sha256": "c03de2ebb88608df6ab54b1ca62e4a3628a4fe216f53ada9f72f3a9e8cd08442"
+  },
+  "chembl_act_CHEMBL255_Ki_Kd_IC50_EC50_3000_1000.json": {
+   "bytes": 1513087,
+   "sha256": "04581e88d7152bf0ef5f8593ebe1454c98c28aedde18d2f06657afef3c78a673"
+  },
+  "chembl_act_CHEMBL255_Ki_Kd_IC50_EC50_4000_1000.json": {
+   "bytes": 1694411,
+   "sha256": "31c9f02ba89239d50f1788c90c94f0ac965a4019a6bf332f65b48f3a26b75bdd"
+  },
+  "chembl_act_CHEMBL255_Ki_Kd_IC50_EC50_5000_1000.json": {
+   "bytes": 2194865,
+   "sha256": "0245f591870c48647a861b270e9f147b1b91ad0a90940845f6ff4467a573a17a"
+  },
+  "chembl_act_CHEMBL255_Ki_Kd_IC50_EC50_6000_1000.json": {
+   "bytes": 285746,
+   "sha256": "c934d27bb31bc9da79a282352cf2c76e86a105b933934a37b217c5102d699965"
+  },
+  "chembl_act_CHEMBL256_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 1489556,
+   "sha256": "4fde7911f4e45abd356882cc2bcd38182c337e9424f7aa5f4914cbdbc2e5e293"
+  },
+  "chembl_act_CHEMBL256_Ki_Kd_IC50_EC50_10000_1000.json": {
+   "bytes": 1074948,
+   "sha256": "92625fb46f40de8ea30058d9f9819e6bf9a2bba0fc16a3b918f75281368d6d8e"
+  },
+  "chembl_act_CHEMBL256_Ki_Kd_IC50_EC50_1000_1000.json": {
+   "bytes": 1482553,
+   "sha256": "f7442834e86a3cddad601a9cb14b6b017eac0d354f5ff6f384e802fcf8e85fad"
+  },
+  "chembl_act_CHEMBL256_Ki_Kd_IC50_EC50_2000_1000.json": {
+   "bytes": 1475548,
+   "sha256": "c6d4d8271835746bc009fce08f5a6e14113745992b4e8c580e24624aadb08fd8"
+  },
+  "chembl_act_CHEMBL256_Ki_Kd_IC50_EC50_3000_1000.json": {
+   "bytes": 1495175,
+   "sha256": "3e4fe0e15915f9dcf5b3abc07f5a322606b028ed9d2f93033e51036e170c696c"
+  },
+  "chembl_act_CHEMBL256_Ki_Kd_IC50_EC50_4000_1000.json": {
+   "bytes": 1462248,
+   "sha256": "1b98af51ff5cc28b3ea841065dd8105f085f5c496f0a09b002aa886727d9f4a8"
+  },
+  "chembl_act_CHEMBL256_Ki_Kd_IC50_EC50_5000_1000.json": {
+   "bytes": 1430813,
+   "sha256": "3d4e714a4b4bf722636571c6d10a17bace1e56f0375925df24d2287c4ad2398d"
+  },
+  "chembl_act_CHEMBL256_Ki_Kd_IC50_EC50_6000_1000.json": {
+   "bytes": 1494836,
+   "sha256": "6a1180f8259057f474051151333f3e863609c8e2a15070591f50f1ba92add2d2"
+  },
+  "chembl_act_CHEMBL256_Ki_Kd_IC50_EC50_7000_1000.json": {
+   "bytes": 1535987,
+   "sha256": "91a11a967bd9f4691e5bd73186ced832755f09183a2adf3eb92b1b3cfd82929f"
+  },
+  "chembl_act_CHEMBL256_Ki_Kd_IC50_EC50_8000_1000.json": {
+   "bytes": 1561325,
+   "sha256": "961630ec8b502a8176151a67a83d82ed77997fa616bf2f42e9e2a232e1ac4661"
+  },
+  "chembl_act_CHEMBL256_Ki_Kd_IC50_EC50_9000_1000.json": {
+   "bytes": 2118193,
+   "sha256": "b276c9c6e16cc1c2e33d7265d0c8e0ea3a66e509c3630795767bfab973260c0e"
+  },
+  "chembl_act_CHEMBL2614_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 111,
+   "sha256": "037003a7f3631e9dad89108fdea19fea07b7bdc2b8ba71c985fc55d69c999ba9"
+  },
+  "chembl_act_CHEMBL262_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 1458679,
+   "sha256": "fc2e721e0cff90f81a3a133169169a7a27009db3f893eb39719f0f2ffa4ca03d"
+  },
+  "chembl_act_CHEMBL262_Ki_Kd_IC50_EC50_10000_1000.json": {
+   "bytes": 932415,
+   "sha256": "ca7f7112f0b6ea46dc240d41841719d519d93e4c3f7c1f9eebe746e9e0bd45ac"
+  },
+  "chembl_act_CHEMBL262_Ki_Kd_IC50_EC50_1000_1000.json": {
+   "bytes": 1464882,
+   "sha256": "67475124a7e2677f3a39d0e36093b2da612ece16561cef1be08eecaa87db61a7"
+  },
+  "chembl_act_CHEMBL262_Ki_Kd_IC50_EC50_2000_1000.json": {
+   "bytes": 1433174,
+   "sha256": "a3350ee03374f2a938f1ef14532f2daa47ee7e1f0af1ca66d9ebeea91f407bbb"
+  },
+  "chembl_act_CHEMBL262_Ki_Kd_IC50_EC50_3000_1000.json": {
+   "bytes": 1492496,
+   "sha256": "304e282e17d7e6bbe95cc2c33b179e0701ff0e9b5ef3860581a0e804711dcc0e"
+  },
+  "chembl_act_CHEMBL262_Ki_Kd_IC50_EC50_4000_1000.json": {
+   "bytes": 1662722,
+   "sha256": "b74c33bcdc2b294f1627f0fe758c3513caddcec945ceb0fd7fd53282de7f25b2"
+  },
+  "chembl_act_CHEMBL262_Ki_Kd_IC50_EC50_5000_1000.json": {
+   "bytes": 1820297,
+   "sha256": "07c11102fc8ed3c965ab1447c3e47f405b45eab241e578562bb4583b104595ef"
+  },
+  "chembl_act_CHEMBL262_Ki_Kd_IC50_EC50_6000_1000.json": {
+   "bytes": 2115932,
+   "sha256": "1d64e3914fdcd381dc246df2779a541af9d5dfe33f217684ac433a48695fb68d"
+  },
+  "chembl_act_CHEMBL262_Ki_Kd_IC50_EC50_7000_1000.json": {
+   "bytes": 3036674,
+   "sha256": "f403818c7d3d5d86e73c8754e74130e3a985e3f0c0e0f5a47d200214a5c4969a"
+  },
+  "chembl_act_CHEMBL262_Ki_Kd_IC50_EC50_8000_1000.json": {
+   "bytes": 2503488,
+   "sha256": "e700796be00f47f1c092fb43656bd1c4c688af3eca223537e237222bfd457487"
+  },
+  "chembl_act_CHEMBL262_Ki_Kd_IC50_EC50_9000_1000.json": {
+   "bytes": 2752761,
+   "sha256": "4a237a9830007288bbd2dd6094dbc79782199f76a930b457ef2213e493314059"
+  },
+  "chembl_act_CHEMBL264_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 1475740,
+   "sha256": "71f7b7cabb356d2acc9b5432cd62d629f7a44713a3c5d924079a84303620a450"
+  },
+  "chembl_act_CHEMBL264_Ki_Kd_IC50_EC50_1000_1000.json": {
+   "bytes": 1471921,
+   "sha256": "52ef2589c1760610994492471de7ab8d0fe6c88082f628ca8978288fe72cc519"
+  },
+  "chembl_act_CHEMBL264_Ki_Kd_IC50_EC50_2000_1000.json": {
+   "bytes": 1481994,
+   "sha256": "12e1e96d2513c244efef98bd7928092c6782f6a1490bb2ca6732ef075e85f1b3"
+  },
+  "chembl_act_CHEMBL264_Ki_Kd_IC50_EC50_3000_1000.json": {
+   "bytes": 1491542,
+   "sha256": "adbdc215b418384e78b1dafbc40ff3a9556a1512795f9fe23512a5d34a213f5c"
+  },
+  "chembl_act_CHEMBL264_Ki_Kd_IC50_EC50_4000_1000.json": {
+   "bytes": 1521104,
+   "sha256": "3d6f7cdcae3a5fb738780559b329c62bd5db3036c7f7725f69362e898d129c7f"
+  },
+  "chembl_act_CHEMBL264_Ki_Kd_IC50_EC50_5000_1000.json": {
+   "bytes": 1797544,
+   "sha256": "1a57b0781c58d004c57874ba0a9ae579ad5df25c1742b2d65f1c0c5d1343f5d6"
+  },
+  "chembl_act_CHEMBL264_Ki_Kd_IC50_EC50_6000_1000.json": {
+   "bytes": 2069956,
+   "sha256": "80145a026be3e2172b611da83363140bdaab8ac50020a5177d35c4f3aeb6d1b5"
+  },
+  "chembl_act_CHEMBL2684_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 7774,
+   "sha256": "13248ac362c2022126bb088d04ee69a88ea8a8b39a80551b6740ea7e62bf5074"
+  },
+  "chembl_act_CHEMBL2721_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 655687,
+   "sha256": "ec2dbb2441b6ae8f6c2a1cb3f15fc22d22620f70e84645c4ab7c90f7cd68afe4"
+  },
+  "chembl_act_CHEMBL2736_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 1542434,
+   "sha256": "901f1c58632fbea9300a0e41b8310455fcf9836c07ad69b604197adcb03fb120"
+  },
+  "chembl_act_CHEMBL2736_Ki_Kd_IC50_EC50_1000_1000.json": {
+   "bytes": 2483195,
+   "sha256": "d28dd339d162b882da59bb616905871200ad2ab34a639dc87b4b2e40fbdbbffc"
+  },
+  "chembl_act_CHEMBL2736_Ki_Kd_IC50_EC50_2000_1000.json": {
+   "bytes": 1129935,
+   "sha256": "07e850aacdb49cd76821e33e32fa818a1dab15681b19ef8f0ce31878fa3b63f3"
+  },
+  "chembl_act_CHEMBL275_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 1495711,
+   "sha256": "e61f648be9e1dce897be263b6da90ec54c392b0f5ef750142a1a74a895a1ee06"
+  },
+  "chembl_act_CHEMBL275_Ki_Kd_IC50_EC50_1000_1000.json": {
+   "bytes": 1667518,
+   "sha256": "3fe6d439e903090d038c886fa4dfaaec9c087a21141688f16589c6cd4e6334cb"
+  },
+  "chembl_act_CHEMBL275_Ki_Kd_IC50_EC50_2000_1000.json": {
+   "bytes": 2554685,
+   "sha256": "2c9c31c1ca079bd2bac3fb9db813a959771e009c7d61328c37ae18490553df47"
+  },
+  "chembl_act_CHEMBL275_Ki_Kd_IC50_EC50_3000_1000.json": {
+   "bytes": 2681946,
+   "sha256": "a2213e56f48968ab54897b35fcee86a5396eb0871a34cc8292ac8ea779b57c4a"
+  },
+  "chembl_act_CHEMBL2815_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 1443195,
+   "sha256": "eae2b4588144edbb7580ee21c08340efa3956355837267ac30f863e75792555f"
+  },
+  "chembl_act_CHEMBL2815_Ki_Kd_IC50_EC50_10000_1000.json": {
+   "bytes": 2752718,
+   "sha256": "2bdcd25c5aac4a13a1afb12d97585f531e298a9582f80fd9e4be8957f5cd6e3c"
+  },
+  "chembl_act_CHEMBL2815_Ki_Kd_IC50_EC50_1000_1000.json": {
+   "bytes": 1774900,
+   "sha256": "8425413bd41dfd53065d148ec6fec852ef0a681c0ce2c406a325916fc451188b"
+  },
+  "chembl_act_CHEMBL2815_Ki_Kd_IC50_EC50_11000_1000.json": {
+   "bytes": 2709754,
+   "sha256": "d9101f029d7a8a856f8fff5233e429357278059325cb6a75715659e0fc07fcb8"
+  },
+  "chembl_act_CHEMBL2815_Ki_Kd_IC50_EC50_12000_1000.json": {
+   "bytes": 202864,
+   "sha256": "e482e9ca98211b2960ba26886d269ef38006ba8fb1aa60e6a8ffcb13f590a908"
+  },
+  "chembl_act_CHEMBL2815_Ki_Kd_IC50_EC50_2000_1000.json": {
+   "bytes": 2314174,
+   "sha256": "f62840b9afdcdd7cfe9abbb3b8843fd314ac36d500f532f29b6dba328a2c6348"
+  },
+  "chembl_act_CHEMBL2815_Ki_Kd_IC50_EC50_3000_1000.json": {
+   "bytes": 3271192,
+   "sha256": "b2ab83eb4b0617dbdbb315c9e3c94841cb7849b5e23d39ca3103b6f86d4e1f43"
+  },
+  "chembl_act_CHEMBL2815_Ki_Kd_IC50_EC50_4000_1000.json": {
+   "bytes": 1752177,
+   "sha256": "c464f44f07f0430c7094c591145b55595b970673c122049d2517f12684dc3ade"
+  },
+  "chembl_act_CHEMBL2815_Ki_Kd_IC50_EC50_5000_1000.json": {
+   "bytes": 1981449,
+   "sha256": "9e9443e9b89fd302ca9f9106a0ccb57a31491812c5254163aad92b3d1a5cc4ff"
+  },
+  "chembl_act_CHEMBL2815_Ki_Kd_IC50_EC50_6000_1000.json": {
+   "bytes": 3428786,
+   "sha256": "2b5f2b9f7dcc1aa4b78ae2111eb2a958128a3e2d2cb631206f9ea96bac28fdf1"
+  },
+  "chembl_act_CHEMBL2815_Ki_Kd_IC50_EC50_7000_1000.json": {
+   "bytes": 2564256,
+   "sha256": "b1a8c0f83fd7cb16a6de40f47f93c9bb047645c5b434e58678359f5d1d1cd1eb"
+  },
+  "chembl_act_CHEMBL2815_Ki_Kd_IC50_EC50_8000_1000.json": {
+   "bytes": 2682733,
+   "sha256": "816e7ef5cc6996f7e3e84c2ea073a2082433e1a52e31bb72e58ed15065abc3e8"
+  },
+  "chembl_act_CHEMBL2815_Ki_Kd_IC50_EC50_9000_1000.json": {
+   "bytes": 2308313,
+   "sha256": "81b10f7a9279d883db92bf37ecf670d9f28b8dd5283eec196217b6cfb7185750"
+  },
+  "chembl_act_CHEMBL287_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 1511925,
+   "sha256": "1214029f247a82122514c9c3c7d24f4084ffbb56b9a102e65e4924e8d58b1efa"
+  },
+  "chembl_act_CHEMBL287_Ki_Kd_IC50_EC50_1000_1000.json": {
+   "bytes": 1497829,
+   "sha256": "aca2314ed58fec1df8cccda1a1b671c6b79c4207e3f9270951b6800fc0750749"
+  },
+  "chembl_act_CHEMBL287_Ki_Kd_IC50_EC50_2000_1000.json": {
+   "bytes": 1474997,
+   "sha256": "5f18c948a6bd984bb1df65bad39148025bee7dc569cb8603b47bce6016034bad"
+  },
+  "chembl_act_CHEMBL287_Ki_Kd_IC50_EC50_3000_1000.json": {
+   "bytes": 1454519,
+   "sha256": "127766e1d9afaf9237d0f4e05c1c66abf3d57c338420e6a91800713602aecfa3"
+  },
+  "chembl_act_CHEMBL287_Ki_Kd_IC50_EC50_4000_1000.json": {
+   "bytes": 1535050,
+   "sha256": "8fa9ff9f8f2ce69f2b26d3d11cd8c3cd489161fab454d782226b15a76f4597b2"
+  },
+  "chembl_act_CHEMBL287_Ki_Kd_IC50_EC50_5000_1000.json": {
+   "bytes": 2092289,
+   "sha256": "bbb547c6bc23a6e563423b0bddfc1e0feb47bc70a9f44792d659e88490a01fee"
+  },
+  "chembl_act_CHEMBL287_Ki_Kd_IC50_EC50_6000_1000.json": {
+   "bytes": 1221408,
+   "sha256": "50eb5f81c55103e72306a0d09bf9bef41b9d7f878a9f4f25dbbbb39ed4e32e19"
+  },
+  "chembl_act_CHEMBL2888_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 821817,
+   "sha256": "bc1945709a7889fbc1f52af2c859a2ad22a76bb2ed05a943923c5026608d33ca"
+  },
+  "chembl_act_CHEMBL288_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 1504946,
+   "sha256": "fb9a02432a33ad1654c3281cb476de578b9595d7eb80bf92c951358aaab2fdb0"
+  },
+  "chembl_act_CHEMBL288_Ki_Kd_IC50_EC50_1000_1000.json": {
+   "bytes": 1747840,
+   "sha256": "4d8a8b793a9b28bde5f7edead809fcde659fa720cf925af501f42ddbc0abc4ba"
+  },
+  "chembl_act_CHEMBL288_Ki_Kd_IC50_EC50_2000_1000.json": {
+   "bytes": 2719372,
+   "sha256": "f9824b8ef0d56c882a7c3ae168a667640504c48160560af66c47551249580e14"
+  },
+  "chembl_act_CHEMBL288_Ki_Kd_IC50_EC50_3000_1000.json": {
+   "bytes": 2128761,
+   "sha256": "2c78233e0cb70bb0f0fe4ed644f6a4f555a2b4beb2f57f32e1f1bb6eda1967e7"
+  },
+  "chembl_act_CHEMBL3060_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 981500,
+   "sha256": "e0654d3da61c70cc94b5eb0acd5c81a88f9e3db42888110cec6df7274b112528"
+  },
+  "chembl_act_CHEMBL3068_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 76756,
+   "sha256": "1bb5083b596fba7a4e20caaa4db8566288b4f9a1ef218cca7db6da0e55ff4df3"
+  },
+  "chembl_act_CHEMBL3085_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 803761,
+   "sha256": "0e08b83c3de417a8a5230a5b21130ceaa6298ca30e4c515e52594780aaff51d8"
+  },
+  "chembl_act_CHEMBL3155_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 1482648,
+   "sha256": "cd6cee5d0b2c00a50c7ba7e1865c7d62d5fb42f449d46c9dec99b8b8efe3dd4b"
+  },
+  "chembl_act_CHEMBL3155_Ki_Kd_IC50_EC50_1000_1000.json": {
+   "bytes": 1489953,
+   "sha256": "830cf09a0dbfcf37bb96059e2b8d2fe3cbf9dd1db1395bb2a64e340d68362e16"
+  },
+  "chembl_act_CHEMBL3155_Ki_Kd_IC50_EC50_2000_1000.json": {
+   "bytes": 1529096,
+   "sha256": "5b66be857534ec92e7eece6e94a0517934ff8a8f9298a8e06d68683007708f3a"
+  },
+  "chembl_act_CHEMBL3155_Ki_Kd_IC50_EC50_3000_1000.json": {
+   "bytes": 1738997,
+   "sha256": "09ec464fa8867586169595394ed692d1453439a8ee75605d59c21358bd061fcf"
+  },
+  "chembl_act_CHEMBL3155_Ki_Kd_IC50_EC50_4000_1000.json": {
+   "bytes": 2144600,
+   "sha256": "304f429a3559e043cb1f3aa24247bc287394d8ad5ea11393dea57d9ecb6e35f7"
+  },
+  "chembl_act_CHEMBL3227_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 1464309,
+   "sha256": "cfa798efdd903f5470a7566a7f2159b41f935cbcde7f35257c52c61736c223d5"
+  },
+  "chembl_act_CHEMBL3227_Ki_Kd_IC50_EC50_1000_1000.json": {
+   "bytes": 1464637,
+   "sha256": "c9fd31c4e7593dfef7f4bbcd769dd7dba4d823417c18ad62623c5797a0a63e99"
+  },
+  "chembl_act_CHEMBL3227_Ki_Kd_IC50_EC50_2000_1000.json": {
+   "bytes": 1598124,
+   "sha256": "49a95df150cfaca96efce7965d063ae2cb643683e45a93d806d0b6cb109057a4"
+  },
+  "chembl_act_CHEMBL3227_Ki_Kd_IC50_EC50_3000_1000.json": {
+   "bytes": 2027071,
+   "sha256": "6653fcf7f85684f9ec131a24a4ebc75166e79b65548837f4f232a5dd2d101ee1"
+  },
+  "chembl_act_CHEMBL3227_Ki_Kd_IC50_EC50_4000_1000.json": {
+   "bytes": 2642727,
+   "sha256": "020aac9ec41063c4761a19103427568d5ddb15d670a5beb915881a92ece57253"
+  },
+  "chembl_act_CHEMBL3227_Ki_Kd_IC50_EC50_5000_1000.json": {
+   "bytes": 845813,
+   "sha256": "3f96e606f5f18f4af87ec0c3c41aaf2c3054563ea68e6992a1d01ce12824acff"
+  },
+  "chembl_act_CHEMBL3228_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 397364,
+   "sha256": "2e3b7cfe58041251c613f69031d17883855cc6eacb1dbdeed3b0892a44b00118"
+  },
+  "chembl_act_CHEMBL3371_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 1483096,
+   "sha256": "9422f4f7dcce6b47d7ebb65357d450b217e402f786b0d9c49d2a668be275812c"
+  },
+  "chembl_act_CHEMBL3371_Ki_Kd_IC50_EC50_1000_1000.json": {
+   "bytes": 1475246,
+   "sha256": "ddddcd56d739b9b05b06e9576d761e985281088c0cb02b020231a8201408a29b"
+  },
+  "chembl_act_CHEMBL3371_Ki_Kd_IC50_EC50_2000_1000.json": {
+   "bytes": 1495129,
+   "sha256": "39211d02802ef7521f52bc07b3844ff10ff9ae300e91d25947746a1823f9025a"
+  },
+  "chembl_act_CHEMBL3371_Ki_Kd_IC50_EC50_3000_1000.json": {
+   "bytes": 1490569,
+   "sha256": "339a22a085ed6af5cf774641e70e4ff54433872aa21f8edcb917a6740a946558"
+  },
+  "chembl_act_CHEMBL3371_Ki_Kd_IC50_EC50_4000_1000.json": {
+   "bytes": 1488896,
+   "sha256": "d4aa664dffa4ffaae1900052cba2c36991b32ef9ed854990b7610a3a9d4ba56a"
+  },
+  "chembl_act_CHEMBL3371_Ki_Kd_IC50_EC50_5000_1000.json": {
+   "bytes": 1572521,
+   "sha256": "62149e202d618f0827ffaa20ef91ea94072c8b169c29ddeafa4a63a5f83d9589"
+  },
+  "chembl_act_CHEMBL3371_Ki_Kd_IC50_EC50_6000_1000.json": {
+   "bytes": 1742003,
+   "sha256": "a116d9febfcea586348ee7b5d5d41511277435f0c311e6d9bf03eed3cbd28b30"
+  },
+  "chembl_act_CHEMBL3371_Ki_Kd_IC50_EC50_7000_1000.json": {
+   "bytes": 1911689,
+   "sha256": "8f97341742877ad62d13539064f162b86565901e92a015fe71acfe0c66afdf86"
+  },
+  "chembl_act_CHEMBL3371_Ki_Kd_IC50_EC50_8000_1000.json": {
+   "bytes": 253645,
+   "sha256": "3631cedb31a1b83de9a2d53d7bb94991fbe6235a625f1a6929d58415886b148a"
+  },
+  "chembl_act_CHEMBL3426_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 1475555,
+   "sha256": "5c143b832f1bdd472d3c5a008036e1e89ee23a6e48f531f88cdd1a2702ab4399"
+  },
+  "chembl_act_CHEMBL3683_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 309631,
+   "sha256": "5760510755c89852f51a7ea892ddc6345dc87d4761e33a93f8266b82813cc5e1"
+  },
+  "chembl_act_CHEMBL3715_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 362720,
+   "sha256": "8640443ac6c3637303d85b8e97390a17a997fc7576bfb1125665666ef6fd2c25"
+  },
+  "chembl_act_CHEMBL3759_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 1479239,
+   "sha256": "2ae5ac7c991d5562d096c6a050ba7a48f90a865716c38ad3382f226a871fface"
+  },
+  "chembl_act_CHEMBL3759_Ki_Kd_IC50_EC50_1000_1000.json": {
+   "bytes": 1489440,
+   "sha256": "ed44ae86ce3897c3981b8c6cce378a0dc216293df8c348fcbce03c83c4a79920"
+  },
+  "chembl_act_CHEMBL3759_Ki_Kd_IC50_EC50_2000_1000.json": {
+   "bytes": 1783569,
+   "sha256": "d05e56110eb617d509a74331ed567750d6f52113e6d82897f6d6f7afa3c7f717"
+  },
+  "chembl_act_CHEMBL3772_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 1475028,
+   "sha256": "e1ecbe92e759e31c9361691782f0c2f8e1b56cb2166487c650cadb2c5ce85683"
+  },
+  "chembl_act_CHEMBL3772_Ki_Kd_IC50_EC50_1000_1000.json": {
+   "bytes": 1466787,
+   "sha256": "c7e996cbfc7a00aad508c349a4da8ef2da66625e84589cc0dd67836df2852773"
+  },
+  "chembl_act_CHEMBL3777_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 615921,
+   "sha256": "83ca9b2b88a12e460c334a9a4e12b7f2813ae8fb2da356f0480d1676fc795fb2"
+  },
+  "chembl_act_CHEMBL3895_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 15325,
+   "sha256": "654a93a4b3c5f7f860311f6bcd2b9f076814c282cda0480f81f4dc37a24fc037"
+  },
+  "chembl_act_CHEMBL4016_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 887968,
+   "sha256": "88b806592d99e4c47e2bd8c097533115e81672c0f0f7d583788a99958be24a1d"
+  },
+  "chembl_act_CHEMBL4036_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 1421044,
+   "sha256": "b4ae2dc57c505e54e2a53f1dc678dc99dcaca9c1f3acdd93f99de2d5fd6e461d"
+  },
+  "chembl_act_CHEMBL4036_Ki_Kd_IC50_EC50_1000_1000.json": {
+   "bytes": 1682410,
+   "sha256": "34250c765a96c911d5a299cc027bfc06e3723d22dca59876c4c5bc026514b7fd"
+  },
+  "chembl_act_CHEMBL4036_Ki_Kd_IC50_EC50_2000_1000.json": {
+   "bytes": 48192,
+   "sha256": "b032661b8ac590a0b168535261fcfee7da0db41b6aba1e2e9b75197f91a0e697"
+  },
+  "chembl_act_CHEMBL4138_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 47560,
+   "sha256": "f97d13a9fc711b6579509f3d33e8183d53544e1c80648f2ba43349fa41878815"
+  },
+  "chembl_act_CHEMBL4187_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 377377,
+   "sha256": "425ee86d975ff3919a210fc5f2dad8d29b6a23bd8e5245160f05b332f108edb3"
+  },
+  "chembl_act_CHEMBL4266_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 7401,
+   "sha256": "a0b5194fa1de59cc85b8dde179c82fb471de209692803508d5f6dee13fd77f92"
+  },
+  "chembl_act_CHEMBL4296_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 1508834,
+   "sha256": "56796e52b1b4010170805cff0284856630c876fb027b7ddab1c40b7baf6bfdc8"
+  },
+  "chembl_act_CHEMBL4296_Ki_Kd_IC50_EC50_10000_1000.json": {
+   "bytes": 2322894,
+   "sha256": "9342dfd6ae16fd82c37fa7227c9f6162b9c13092f70f5cc9df3c9ddd2999a26b"
+  },
+  "chembl_act_CHEMBL4296_Ki_Kd_IC50_EC50_1000_1000.json": {
+   "bytes": 1496964,
+   "sha256": "fd47d6873a991f07851b407ac01a79490a8dc5b59cdc6850fccb3b79a259b790"
+  },
+  "chembl_act_CHEMBL4296_Ki_Kd_IC50_EC50_2000_1000.json": {
+   "bytes": 2017405,
+   "sha256": "5ee5242084de1b05b09b207b6e56e0ac3528b29b2673ca168c8d82e8c89b60e8"
+  },
+  "chembl_act_CHEMBL4296_Ki_Kd_IC50_EC50_3000_1000.json": {
+   "bytes": 2288471,
+   "sha256": "5d56f15d9e898fb0a4e575323cde7773b5ce66bac2a034a3f455cd75aa5ebc94"
+  },
+  "chembl_act_CHEMBL4296_Ki_Kd_IC50_EC50_4000_1000.json": {
+   "bytes": 2215602,
+   "sha256": "fcdbbfece775305b8c2dbb62ca02d5a5e93bae23472e879f6bb35acc5d413ad1"
+  },
+  "chembl_act_CHEMBL4296_Ki_Kd_IC50_EC50_5000_1000.json": {
+   "bytes": 2459539,
+   "sha256": "00ebc9315039a0ba5b0971e8b17c17a277ffc71aef80d1a222b69b2cc14d8ac4"
+  },
+  "chembl_act_CHEMBL4296_Ki_Kd_IC50_EC50_6000_1000.json": {
+   "bytes": 3424920,
+   "sha256": "60ea66e43d8208fa60d500facfce2fd20fb277a9c6d1d7ef58d0465796a3512a"
+  },
+  "chembl_act_CHEMBL4296_Ki_Kd_IC50_EC50_7000_1000.json": {
+   "bytes": 1758843,
+   "sha256": "2d3b202fb7baf4d0ad7785674605c93c68d7f19654e4377fb201e99e91487778"
+  },
+  "chembl_act_CHEMBL4296_Ki_Kd_IC50_EC50_8000_1000.json": {
+   "bytes": 2843252,
+   "sha256": "b5179dd73a72c3b3380d74464a925fb038b028014faef13a428644542855472a"
+  },
+  "chembl_act_CHEMBL4296_Ki_Kd_IC50_EC50_9000_1000.json": {
+   "bytes": 2471197,
+   "sha256": "a2eeb14b923c303aba1c2fb92ee1215e0f9f7b8f56aa6962cab349762daa720b"
+  },
+  "chembl_act_CHEMBL4409_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 1538788,
+   "sha256": "5247d55fd653a057f9b4e55d2c0514cf4cb1fcc2b4140ceb8c6fb97c0cd028f6"
+  },
+  "chembl_act_CHEMBL4409_Ki_Kd_IC50_EC50_1000_1000.json": {
+   "bytes": 2036971,
+   "sha256": "8f1abaeffce35b5ba23fcc06edeac3d87b250c854d1a5f10db2debcdc75b5d9b"
+  },
+  "chembl_act_CHEMBL4409_Ki_Kd_IC50_EC50_2000_1000.json": {
+   "bytes": 2331983,
+   "sha256": "5efb4eeed5533e88ed854ecdf0c61b9a3fc9a7d6c37374ea5ca67480125dd1ff"
+  },
+  "chembl_act_CHEMBL4409_Ki_Kd_IC50_EC50_3000_1000.json": {
+   "bytes": 2411068,
+   "sha256": "441060ff7e7b8a87e16d0bd8ace9bdd00ce11682d1c0973e4f24b0adc85fc49e"
+  },
+  "chembl_act_CHEMBL4409_Ki_Kd_IC50_EC50_4000_1000.json": {
+   "bytes": 2642879,
+   "sha256": "d47cec34973d62ccfac5c57002784f2f46a4e37d46890a5123d7e901e098449a"
+  },
+  "chembl_act_CHEMBL4409_Ki_Kd_IC50_EC50_5000_1000.json": {
+   "bytes": 2457868,
+   "sha256": "59d49aebbb03efcfaf07a726117368a5e73e11b73563e946b8944922de4a7f8c"
+  },
+  "chembl_act_CHEMBL4409_Ki_Kd_IC50_EC50_6000_1000.json": {
+   "bytes": 2634727,
+   "sha256": "a5fc9cd9d3eaa5a7a5a86ff1357f664fe1f1590b249293d8e180e75cb291af9e"
+  },
+  "chembl_act_CHEMBL4409_Ki_Kd_IC50_EC50_7000_1000.json": {
+   "bytes": 2782499,
+   "sha256": "c086caba97ad96164104b1839a51ac9f6b9af8df75cdbd0987b913d2fc6c421e"
+  },
+  "chembl_act_CHEMBL4409_Ki_Kd_IC50_EC50_8000_1000.json": {
+   "bytes": 617213,
+   "sha256": "f9e1a68d34451669a9addafc3b9753f425458dc8a25ec613401a1e3284f2d1a1"
+  },
+  "chembl_act_CHEMBL4478_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 1715657,
+   "sha256": "32a4d38fa6f4cfb79a26ca72e958306a1ddb7615e639d59a399aa7e4c766da01"
+  },
+  "chembl_act_CHEMBL4507_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 1567302,
+   "sha256": "3ed43aa7580831fbb8e5cadd859c1b554372f6ac67eab32bcd71bed46d97d1cf"
+  },
+  "chembl_act_CHEMBL4507_Ki_Kd_IC50_EC50_1000_1000.json": {
+   "bytes": 486355,
+   "sha256": "6198e753a4422034e55d33b1027d0fd54a75c1090e3cf4964a379f73498f8d61"
+  },
+  "chembl_act_CHEMBL4535_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 96301,
+   "sha256": "5c1e84c7605b214231ab039ed57eb3e39b2be851e19d10a4ee69bec59cc13ee3"
+  },
+  "chembl_act_CHEMBL4573_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 294030,
+   "sha256": "efbca7e7bd98071af4d5ca666c94ccf57004d5df838bd99f2042f8d878608228"
+  },
+  "chembl_act_CHEMBL4641_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 1435054,
+   "sha256": "5f50386ee1b5b7758d20cf3bacdc062f83f260a3dae3b69664f7309fc3acd9ea"
+  },
+  "chembl_act_CHEMBL4767_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 422427,
+   "sha256": "8a1f785fabaa8684b765e794f65966b74f643cae79220ac9c4ed5be55dbf30be"
+  },
+  "chembl_act_CHEMBL4777_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 1611519,
+   "sha256": "701e210c6b3b2023c15a78a8d3925b2e5d188eef3b7311e7a93f9073686561fd"
+  },
+  "chembl_act_CHEMBL4777_Ki_Kd_IC50_EC50_1000_1000.json": {
+   "bytes": 1480211,
+   "sha256": "4001e48404ad170104f771e51341e384719469433b5f37513163161b9ee9e213"
+  },
+  "chembl_act_CHEMBL4777_Ki_Kd_IC50_EC50_2000_1000.json": {
+   "bytes": 1470065,
+   "sha256": "acfb6b19ab677857e0ec0cd427344aaad8d2dbc2df21003756fb914db5579291"
+  },
+  "chembl_act_CHEMBL4777_Ki_Kd_IC50_EC50_3000_1000.json": {
+   "bytes": 887672,
+   "sha256": "a566d70f69c603c0a39b635c1e1b9bedf2abb8a836d6c788145b4c4967cb4ca4"
+  },
+  "chembl_act_CHEMBL4792_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 1582335,
+   "sha256": "301849e977932e28549ef584c2075956ce9878a9bad036d01621ee7608525cce"
+  },
+  "chembl_act_CHEMBL4792_Ki_Kd_IC50_EC50_10000_1000.json": {
+   "bytes": 3379103,
+   "sha256": "c1aa35165c0d189303e8c2d6181ca12a14b295e2ff7f095680c45563c1fb0153"
+  },
+  "chembl_act_CHEMBL4792_Ki_Kd_IC50_EC50_1000_1000.json": {
+   "bytes": 1756870,
+   "sha256": "59e3c01c49b8ca0ce4ffb98eb1bc46dbafe45681b39f97f677e7b220d2e5d85a"
+  },
+  "chembl_act_CHEMBL4792_Ki_Kd_IC50_EC50_11000_1000.json": {
+   "bytes": 3202107,
+   "sha256": "ed15a4ab5b7f677c4631a89528643fea7a41a8749a038268502d37450971ebca"
+  },
+  "chembl_act_CHEMBL4792_Ki_Kd_IC50_EC50_12000_1000.json": {
+   "bytes": 2988568,
+   "sha256": "186e228e60849487aaf9e64a5308b03fff3a036a24cd5df5767370bf6bcca961"
+  },
+  "chembl_act_CHEMBL4792_Ki_Kd_IC50_EC50_13000_1000.json": {
+   "bytes": 811774,
+   "sha256": "9a5f90782ebd095bbacc0a37fbaee3fe70ac0a797752639132459206fa6f6c78"
+  },
+  "chembl_act_CHEMBL4792_Ki_Kd_IC50_EC50_2000_1000.json": {
+   "bytes": 2029142,
+   "sha256": "7cb284302438528869f5c76df93da2d3e67a5f47e240edf8128b6b65c5a3c806"
+  },
+  "chembl_act_CHEMBL4792_Ki_Kd_IC50_EC50_3000_1000.json": {
+   "bytes": 2540770,
+   "sha256": "3e82e5b9949976314e7fa1e2b2a54ca1650dd447b2832454e127ada3ec98cdeb"
+  },
+  "chembl_act_CHEMBL4792_Ki_Kd_IC50_EC50_4000_1000.json": {
+   "bytes": 2638324,
+   "sha256": "75aaa6df47245f7fdcafd4b28cc2dbc9290145280f7f9f234c9a22cd9eddb22f"
+  },
+  "chembl_act_CHEMBL4792_Ki_Kd_IC50_EC50_5000_1000.json": {
+   "bytes": 2647048,
+   "sha256": "0c2da01fd5cede1ac7a7886aa45dbdfdb43a596ac25d10b0010facb3aa5d745c"
+  },
+  "chembl_act_CHEMBL4792_Ki_Kd_IC50_EC50_6000_1000.json": {
+   "bytes": 3382354,
+   "sha256": "e95d7f1144a7595268460428ad6b0a1d909654493eadbffb67675a298988fb52"
+  },
+  "chembl_act_CHEMBL4792_Ki_Kd_IC50_EC50_7000_1000.json": {
+   "bytes": 3129307,
+   "sha256": "f39751ab1827540a74a4269127f4dc92c2ab25242eea7578237567167b985b85"
+  },
+  "chembl_act_CHEMBL4792_Ki_Kd_IC50_EC50_8000_1000.json": {
+   "bytes": 3032760,
+   "sha256": "827f5c467980f042eecef5308bcbc4bcd56fecc960d7241c5fc494d62b64ac7b"
+  },
+  "chembl_act_CHEMBL4792_Ki_Kd_IC50_EC50_9000_1000.json": {
+   "bytes": 2663704,
+   "sha256": "7383ae22d3dc158c8ef0b0789cf3652d3bc4d06d2af053bf648c1dd93c2f1a85"
+  },
+  "chembl_act_CHEMBL4794_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 1502760,
+   "sha256": "4a643cf7c77d8091781d70848105348418b8365c2cc3bed1ad76355446427888"
+  },
+  "chembl_act_CHEMBL4794_Ki_Kd_IC50_EC50_1000_1000.json": {
+   "bytes": 1521927,
+   "sha256": "92377ab5a3864c194d98cc15bb92f3ffede52100730377ff8036d02ff3a04d68"
+  },
+  "chembl_act_CHEMBL4794_Ki_Kd_IC50_EC50_2000_1000.json": {
+   "bytes": 1581595,
+   "sha256": "88096214c82960550968439d3fe460d73470c4069e69c5a7e9f7f0cf32c795c0"
+  },
+  "chembl_act_CHEMBL4794_Ki_Kd_IC50_EC50_3000_1000.json": {
+   "bytes": 2212945,
+   "sha256": "6824b699c4bbd23aafe23c09b629cd5ddea953c2c63c03191706c68da664da2d"
+  },
+  "chembl_act_CHEMBL4794_Ki_Kd_IC50_EC50_4000_1000.json": {
+   "bytes": 3040511,
+   "sha256": "26a7182ff752de7ce9578000f003fcd3558e407cc701cc3a59bad37243f18cc8"
+  },
+  "chembl_act_CHEMBL4794_Ki_Kd_IC50_EC50_5000_1000.json": {
+   "bytes": 1894158,
+   "sha256": "252d1fe8876989b5baa55d16afe914962bc891086fd416c9578570a070d300a3"
+  },
+  "chembl_act_CHEMBL4794_Ki_Kd_IC50_EC50_6000_1000.json": {
+   "bytes": 1542845,
+   "sha256": "629dfba48b232a08df496221e4f4ce459cc9f3902b574baa408816de6382fc2e"
+  },
+  "chembl_act_CHEMBL4805_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 1467371,
+   "sha256": "80eaefc6f90a46de1ed98dbed07789157323486028bb4d9aebcd9b9bea50e83d"
+  },
+  "chembl_act_CHEMBL4805_Ki_Kd_IC50_EC50_10000_1000.json": {
+   "bytes": 3023426,
+   "sha256": "1c62bd444997ea125322c46cc57add8373524852378a467c17247bea7fb38923"
+  },
+  "chembl_act_CHEMBL4805_Ki_Kd_IC50_EC50_1000_1000.json": {
+   "bytes": 1535750,
+   "sha256": "8a0290a355cecda5ba362b54765cac2aca1ebd3935198f057a914f3942b6242c"
+  },
+  "chembl_act_CHEMBL4805_Ki_Kd_IC50_EC50_11000_1000.json": {
+   "bytes": 2872093,
+   "sha256": "800c7e46f97f0c8f09fbdc1d5fc02d2bcf154ee92cb5a2487003f2d0982da248"
+  },
+  "chembl_act_CHEMBL4805_Ki_Kd_IC50_EC50_12000_1000.json": {
+   "bytes": 2606476,
+   "sha256": "9305d0874145e8a6f12bb3b799caa23004268ac5822fb4af561911baf68571a0"
+  },
+  "chembl_act_CHEMBL4805_Ki_Kd_IC50_EC50_13000_1000.json": {
+   "bytes": 90351,
+   "sha256": "2e2dc83bbd49f4e6e9c9bfe2ad74228d8cc1d2ac06b26ad7c098107d680c763a"
+  },
+  "chembl_act_CHEMBL4805_Ki_Kd_IC50_EC50_2000_1000.json": {
+   "bytes": 2256967,
+   "sha256": "8a6c20606db06ee84c814569a05b574270f4015a90bcf56b0950987fe1e41437"
+  },
+  "chembl_act_CHEMBL4805_Ki_Kd_IC50_EC50_3000_1000.json": {
+   "bytes": 2652576,
+   "sha256": "c3cd773a703de02e4f117fd2bed1a82e4d816ab74f412b3f7cdc5ad07d495899"
+  },
+  "chembl_act_CHEMBL4805_Ki_Kd_IC50_EC50_4000_1000.json": {
+   "bytes": 1939134,
+   "sha256": "9a78ffc6b357bf740c99f6995af00fd55fd9f469b0421cc0381cec3c8807fe65"
+  },
+  "chembl_act_CHEMBL4805_Ki_Kd_IC50_EC50_5000_1000.json": {
+   "bytes": 2857871,
+   "sha256": "98158de4ab15d81b0fd87f78f698220eb430299ac87e3d79a7812f5915e42b21"
+  },
+  "chembl_act_CHEMBL4805_Ki_Kd_IC50_EC50_6000_1000.json": {
+   "bytes": 2753660,
+   "sha256": "f307b77d1d52d038364dc604406809ab4f824169008e2241b41d883d94bb066a"
+  },
+  "chembl_act_CHEMBL4805_Ki_Kd_IC50_EC50_7000_1000.json": {
+   "bytes": 2584752,
+   "sha256": "583b4edc2b6db758a485262d64f54b0b1e3082ff70c0e195a91e69f7190a4611"
+  },
+  "chembl_act_CHEMBL4805_Ki_Kd_IC50_EC50_8000_1000.json": {
+   "bytes": 2815590,
+   "sha256": "4a211f55c34372a20d4ccf6c2fa821f0b5c22ef3262103350e30d8f6af6c6a7a"
+  },
+  "chembl_act_CHEMBL4805_Ki_Kd_IC50_EC50_9000_1000.json": {
+   "bytes": 2675006,
+   "sha256": "f0307cdd5c470d2b59b17d11cc0071238990c2483d4242d88dae3b0ef0b2ea72"
+  },
+  "chembl_act_CHEMBL4894_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 219009,
+   "sha256": "38341a6592a907ca2349e8f0011ca3079184392e2d8655f309e59a82ca9cd843"
+  },
+  "chembl_act_CHEMBL4898_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 1430059,
+   "sha256": "008d1756938438ae99451ba18ee7fcbd078c36f8ce1a8e4422ec24108df517aa"
+  },
+  "chembl_act_CHEMBL4898_Ki_Kd_IC50_EC50_1000_1000.json": {
+   "bytes": 2102550,
+   "sha256": "ec0ea9d7e60cba4e5d9379da6d6315894224e180f12c9594423ef30456726828"
+  },
+  "chembl_act_CHEMBL4898_Ki_Kd_IC50_EC50_2000_1000.json": {
+   "bytes": 135160,
+   "sha256": "0ba9f2e4d9fe43ef84b84a1d7eb5e1c216f9869ab1cd950224c09eaddac3bbe9"
+  },
+  "chembl_act_CHEMBL4956_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 295376,
+   "sha256": "cedf80dc0d78419b0a1519ffe9a769cb64a548a9f8e97bcc9e31cebc4a276f68"
+  },
+  "chembl_act_CHEMBL4973_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 723360,
+   "sha256": "14f50ed9bd92bacbdc8b67b17612e8f3398a552d3ac661dba47567937385fcec"
+  },
+  "chembl_act_CHEMBL5034_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 111,
+   "sha256": "037003a7f3631e9dad89108fdea19fea07b7bdc2b8ba71c985fc55d69c999ba9"
+  },
+  "chembl_act_CHEMBL5112_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 1081366,
+   "sha256": "4e9c0b9d11059c827506c4a7d7d3731d4a73ffc94b541b03afdd8dd4136418a8"
+  },
+  "chembl_act_CHEMBL5113_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 1636274,
+   "sha256": "de8a916b327516b23917755f86cff13457d38bdf9722f88e524e8f3320fc1dd4"
+  },
+  "chembl_act_CHEMBL5113_Ki_Kd_IC50_EC50_10000_1000.json": {
+   "bytes": 3278686,
+   "sha256": "71307ead66abc0b5a2cfe6417e4109893eb8a2762f8bc01106769b4ced0217b7"
+  },
+  "chembl_act_CHEMBL5113_Ki_Kd_IC50_EC50_1000_1000.json": {
+   "bytes": 1742559,
+   "sha256": "40ec112e2ca84ec280b763f5a4accc450170178cc2d8503555f88db0410c355b"
+  },
+  "chembl_act_CHEMBL5113_Ki_Kd_IC50_EC50_11000_1000.json": {
+   "bytes": 202732,
+   "sha256": "7dc2fdd8b3f32c12c39638c4652d2b957eff1d45d52c95e0cab3a80aff693179"
+  },
+  "chembl_act_CHEMBL5113_Ki_Kd_IC50_EC50_2000_1000.json": {
+   "bytes": 2113867,
+   "sha256": "05694130ccaeb691a50a0ff5d484149fbd22bc81e8304eb0c1d1b92e78d49ea0"
+  },
+  "chembl_act_CHEMBL5113_Ki_Kd_IC50_EC50_3000_1000.json": {
+   "bytes": 2789787,
+   "sha256": "90cb489f47773c0fd2ea3f7121d45321c4816203b18180ba7fb5e7d99c4ff42d"
+  },
+  "chembl_act_CHEMBL5113_Ki_Kd_IC50_EC50_4000_1000.json": {
+   "bytes": 2169777,
+   "sha256": "01e16edaf93794f1202b5b9bda038bc0d51bb3d44b53b67491b6507f14f417cc"
+  },
+  "chembl_act_CHEMBL5113_Ki_Kd_IC50_EC50_5000_1000.json": {
+   "bytes": 3352435,
+   "sha256": "4d07f105ec890aee5bf431c3c128fcce5b62b451cf9fc62d34b6b7cd70b775b7"
+  },
+  "chembl_act_CHEMBL5113_Ki_Kd_IC50_EC50_6000_1000.json": {
+   "bytes": 3318626,
+   "sha256": "ef559bb8619c868aff03bc1900ad55e7c1c90e0f9316c8c232dfafcd4f3e9d58"
+  },
+  "chembl_act_CHEMBL5113_Ki_Kd_IC50_EC50_7000_1000.json": {
+   "bytes": 3115486,
+   "sha256": "cfe1f8ad250c85636373fbb655110b653ee0d40775a9ba9a5327d9096e0ad6e3"
+  },
+  "chembl_act_CHEMBL5113_Ki_Kd_IC50_EC50_8000_1000.json": {
+   "bytes": 2690581,
+   "sha256": "f5d00d7f1a466ed60a9fb9da0ddbd74480f2c0f1bcd6c8bb2d5925d5e045b251"
+  },
+  "chembl_act_CHEMBL5113_Ki_Kd_IC50_EC50_9000_1000.json": {
+   "bytes": 3108101,
+   "sha256": "9218751fa7118cca8e4afd9d7841253a584c2909e5e7adc2ce0f1f965755bfa5"
+  },
+  "chembl_act_CHEMBL5137_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 1502999,
+   "sha256": "c24a0a8c4c5f6a6e6c521e4ff064c3eb253a6c198f66bf938abc23f820ecd668"
+  },
+  "chembl_act_CHEMBL5137_Ki_Kd_IC50_EC50_1000_1000.json": {
+   "bytes": 2117309,
+   "sha256": "85cf94ae3820e2591ce1cf2eed9a2f29609f5cda9ed1bb17aa2b870fb34a46f9"
+  },
+  "chembl_act_CHEMBL5137_Ki_Kd_IC50_EC50_2000_1000.json": {
+   "bytes": 2327391,
+   "sha256": "e02b6b415c7486b98e2d46eb6fbdd47be122f7ef6dace1475eec7225631708a6"
+  },
+  "chembl_act_CHEMBL5137_Ki_Kd_IC50_EC50_3000_1000.json": {
+   "bytes": 1159622,
+   "sha256": "294553085b3a598fa15e05f754433efb8bdb6c99ad86c05e057d6474e33e1b32"
+  },
+  "chembl_act_CHEMBL5162_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 241178,
+   "sha256": "18abca549daffda9da7526e61624736c9b39c9fb8959fe68ddcb451ec95f6bd5"
+  },
+  "chembl_act_CHEMBL5167_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 6023,
+   "sha256": "aa752e82e68e06ff97d46102af64f8ed8ac68fb86483f2c175d29239f88e8848"
+  },
+  "chembl_act_CHEMBL5202_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 3196098,
+   "sha256": "464c7f5114cf0d18b28c5f31165b46f7211341861ce5987735a37b84d8360000"
+  },
+  "chembl_act_CHEMBL5202_Ki_Kd_IC50_EC50_1000_1000.json": {
+   "bytes": 3309877,
+   "sha256": "4c07220e7565552e3ff7eeb7920f51e0b544538805d2c5df2b73cdd39789948d"
+  },
+  "chembl_act_CHEMBL5202_Ki_Kd_IC50_EC50_2000_1000.json": {
+   "bytes": 290154,
+   "sha256": "b98d33e73f9e5ca61cfe7258e84f94831d2c15b002c23b2e0599c6207d5820ce"
+  },
+  "chembl_act_CHEMBL5208_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 183839,
+   "sha256": "06f51ddc2b712213ba15581dbd5da728a1ae82c47df07fae94d017a5ad12502c"
+  },
+  "chembl_act_CHEMBL5433_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 680344,
+   "sha256": "34780c54142a75701a5a868825d765e1a7ad02f4300cf4b95f7228fd1dbe5bfb"
+  },
+  "chembl_act_CHEMBL5451_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 1987887,
+   "sha256": "c404358d4cf68217a791d73c6b2f09144cad4b06f61386f14f3c121b3ce7e3e3"
+  },
+  "chembl_act_CHEMBL5558_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 496737,
+   "sha256": "db6ade1c0673cc46b99bd7bc49656e8171ecd984ea4452a3885b38f872ccacb4"
+  },
+  "chembl_act_CHEMBL5857_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 1570364,
+   "sha256": "61c49a9bb3217e099f9965d06a6fde2c5941807436197ff51a73284c70b13563"
+  },
+  "chembl_act_CHEMBL5857_Ki_Kd_IC50_EC50_1000_1000.json": {
+   "bytes": 725405,
+   "sha256": "7e08157cb8da8698ab64fb45d9df51f89daf39fe113f0215b0d5fd8a83e91b00"
+  },
+  "chembl_act_CHEMBL5868_Ki_Kd_IC50_EC50_0_1000.json": {
+   "bytes": 575908,
+   "sha256": "0d829eb93c74093b6bbd77a46780586b27d8fb61bcbe8392adb30f54e9f540a3"
+  }
+ },
+ "manifest_version": "chembl-activity-cache-1.0.0",
+ "n_files": 634,
+ "snapshot_pages_only_sha256": "8bffa3e8925d1e8a7db49a4bb5adad44bda194673c64afb8de3a4412975f5d1d",
+ "source": "ChEMBL (EMBL-EBI)",
+ "source_endpoint": "https://www.ebi.ac.uk/chembl/api/data/activity.json",
+ "source_release": null,
+ "source_release_note": "UNKNOWN: the fetch carried no release parameter and the payloads carry no release field, so the provider release that produced this cache cannot be named. Content identity is still verifiable against this manifest; regeneration of the same population is not."
+}

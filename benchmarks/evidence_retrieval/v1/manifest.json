@@ -1,0 +1,12 @@
+{
+  "adjudication_note": "Expected molecule IDs assigned from known ChEMBL source molecule identity in frozen cache; expected activity IDs derived by harness from raw cache; provisional cases flagged.",
+  "benchmark_id": "evidence_retrieval_v1",
+  "benchmark_version": "v1",
+  "candidate_id": "cns_chembl_candidate_20261219",
+  "case_count": 18,
+  "cases_file": "query_cases.json",
+  "cases_file_sha256": "ba11e094bb6961abebd1f4114ab446e282368afd4490ceaabef3da51c8a871ed",
+  "identity_policy_version": "layer-a-identity-v3",
+  "immutability": "v1 frozen; corrections require a new benchmark version",
+  "schema_version": "npn-evidence-retrieval-benchmark-1.0"
+}
