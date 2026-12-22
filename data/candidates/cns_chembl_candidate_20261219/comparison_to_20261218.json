@@ -1,0 +1,200 @@
+{
+  "activity_ids_same_ordered": true,
+  "activity_ids_unique": true,
+  "changed_activity_ids": [
+    "22482015",
+    "22482016",
+    "24377188",
+    "24377189",
+    "24377190",
+    "24377191",
+    "24377192",
+    "24377193",
+    "24377194",
+    "24377195",
+    "24377196",
+    "24377197",
+    "24377198",
+    "24377199",
+    "24514203",
+    "24514204",
+    "24514205",
+    "24514206",
+    "24514217",
+    "24514218",
+    "24514219",
+    "24514220",
+    "24514221",
+    "24514223",
+    "24514224",
+    "24514225",
+    "24514226",
+    "24514227",
+    "24514228",
+    "24514229",
+    "24514230",
+    "24514231",
+    "24514232",
+    "25706563",
+    "25706564",
+    "25731928",
+    "25731929",
+    "25731930",
+    "25731931",
+    "25731932",
+    "25731933",
+    "25731934",
+    "25731935",
+    "25731936",
+    "25731937",
+    "25731948",
+    "25731951",
+    "25731952",
+    "25731954",
+    "25731968",
+    "25731988",
+    "25731989",
+    "25731990",
+    "25731991",
+    "25731992",
+    "25731993",
+    "25731994",
+    "25731995",
+    "25731996",
+    "25731997",
+    "25731998",
+    "25731999",
+    "25732012",
+    "25732018",
+    "26130915",
+    "26130916",
+    "26130917",
+    "26130918",
+    "26130919",
+    "26130920",
+    "26130921",
+    "26130922",
+    "26130923",
+    "26130924",
+    "26130925",
+    "26130926",
+    "26130927",
+    "26130928",
+    "26130929",
+    "26130930",
+    "26130931",
+    "26130932"
+  ],
+  "changed_by_action_family_modality_new_mechanism": {
+    "ACTIVATOR|gpcr|binding|unknown": 18,
+    "ACTIVATOR|gpcr|functional|unknown": 31,
+    "ACTIVATOR|ion_channel|binding|unknown": 2,
+    "ACTIVATOR|nuclear_receptor|binding|unknown": 19,
+    "BLOCKER|nuclear_receptor|binding|unknown": 12
+  },
+  "changed_from": {
+    "agonist": 70,
+    "channel_blocker": 12
+  },
+  "changed_to": {
+    "unknown": 82
+  },
+  "columns_identical": true,
+  "common_changed_columns": [
+    "mechanism"
+  ],
+  "dataset_ids": {
+    "new": "cns_chembl_candidate_20261219",
+    "old": "cns_chembl_candidate_20261218"
+  },
+  "disposition_same": true,
+  "files": {
+    "data/candidates/cns_chembl_candidate_20261218/cns_chembl_candidate_20261218.activities.parquet": {
+      "bytes": 59258094,
+      "sha256": "778f687048d30ee038de412f90a4d664bd3284be3285540353e5f7806484ecb0"
+    },
+    "data/candidates/cns_chembl_candidate_20261218/cns_chembl_candidate_20261218.manifest.json": {
+      "bytes": 4205,
+      "sha256": "2516109a556fc3febb8b0b12401f097d8401e1a680f1859f81c356940df6a76a"
+    },
+    "data/candidates/cns_chembl_candidate_20261218/pointer.json": {
+      "bytes": 1202,
+      "sha256": "9edb5246af0f6ead3e77d3135ce5c95aded07cf055ebe37ee5e990e9b552144b"
+    },
+    "data/candidates/cns_chembl_candidate_20261218/version_declaration.json": {
+      "bytes": 1017,
+      "sha256": "0d6053c4bb0febca9e618caa61779cc245242ecf92fe2e7b46d547078ca5152e"
+    },
+    "data/candidates/cns_chembl_candidate_20261219/cns_chembl_candidate_20261219.activities.parquet": {
+      "bytes": 59258002,
+      "sha256": "c3425d6fd1f88cc499402a77f00f7a643ab781eff551282069a096dd3ffdf650"
+    },
+    "data/candidates/cns_chembl_candidate_20261219/cns_chembl_candidate_20261219.manifest.json": {
+      "bytes": 4455,
+      "sha256": "a060104c89b54288214123ab268ddf5177a8fa7fc0f5d843ece72e85c0ef7f4a"
+    },
+    "data/candidates/cns_chembl_candidate_20261219/pointer.json": {
+      "bytes": 1202,
+      "sha256": "d5d4df4f9c877f7a21446b1335d95103346cdff169fb0bd004d52d90f9489d2b"
+    },
+    "data/candidates/cns_chembl_candidate_20261219/version_declaration.json": {
+      "bytes": 1043,
+      "sha256": "0f9705cc6f2116030958c6b374c00501a6c357b40a5339932f270855d8d0f47d"
+    }
+  },
+  "functional_effect_changed": 0,
+  "invariants": {
+    "all_changed_to_unknown": true,
+    "changed_rows_82": true,
+    "no_activator_agonist": true,
+    "no_receptor_channel_blocker": true,
+    "only_mechanism_changed": true
+  },
+  "mechanism_changed_rows": 82,
+  "mechanism_new": {
+    "agonist": 8709,
+    "antagonist": 8706,
+    "binding_only": 178989,
+    "channel_blocker": 516,
+    "channel_opener": 1,
+    "enzyme_inhibitor": 10241,
+    "inverse_agonist": 360,
+    "nan": 80275,
+    "negative_allosteric_modulator": 431,
+    "partial_agonist": 1306,
+    "positive_allosteric_modulator": 1105,
+    "transporter_inhibitor": 459,
+    "transporter_substrate": 18,
+    "unknown": 257711
+  },
+  "mechanism_old": {
+    "agonist": 8779,
+    "antagonist": 8706,
+    "binding_only": 178989,
+    "channel_blocker": 528,
+    "channel_opener": 1,
+    "enzyme_inhibitor": 10241,
+    "inverse_agonist": 360,
+    "nan": 80275,
+    "negative_allosteric_modulator": 431,
+    "partial_agonist": 1306,
+    "positive_allosteric_modulator": 1105,
+    "transporter_inhibitor": 459,
+    "transporter_substrate": 18,
+    "unknown": 257629
+  },
+  "modality_changed": 0,
+  "null_counts_same": true,
+  "rows_added": 0,
+  "shape": {
+    "new": [
+      548827,
+      49
+    ],
+    "old": [
+      548827,
+      49
+    ]
+  },
+  "source_action_type_changed": 0
+}

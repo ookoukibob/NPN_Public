@@ -1,0 +1,98 @@
+{
+  "builder": {
+    "commit": "a5587bcddd9e9717705780f22d458d61c39b997a",
+    "note": "code identity established from the executing checkout",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.14",
+    "tree_dirty": false,
+    "verifiable": true
+  },
+  "column_count": 45,
+  "columns": [
+    "activity_comment",
+    "activity_id",
+    "assay_chembl_id",
+    "assay_description",
+    "assay_type",
+    "assay_variant_accession",
+    "assay_variant_mutation",
+    "bao_endpoint",
+    "bao_label",
+    "compound_key",
+    "data_validity_comment",
+    "disposition",
+    "document_chembl_id",
+    "drop_reason",
+    "endpoint",
+    "evidence_id",
+    "exponent_raw",
+    "license_notice",
+    "log_form",
+    "measurement_present",
+    "mechanism",
+    "parse_status",
+    "pchembl_value",
+    "potential_duplicate",
+    "qualifier",
+    "reconstruction_ratio",
+    "relation_outcome",
+    "relation_raw",
+    "replication_group",
+    "source",
+    "source_record_id",
+    "source_record_id_secondary",
+    "src_id",
+    "standard_text_value",
+    "target_id",
+    "target_organism",
+    "technique",
+    "text_value",
+    "transform_chain",
+    "unit",
+    "units_raw",
+    "value",
+    "value_published_nm",
+    "value_raw",
+    "value_reconstructed_nm"
+  ],
+  "content_sha256": "ec990d62415955b2a6a87de0ff220a4d71eefd03ddd72987d144c2ba359ef9b1",
+  "created_at": "2026-12-14T18:41:11+00:00",
+  "dataset_id": "cns_chembl_candidate_20261215",
+  "dataset_status": "CANDIDATE_NOT_QUALIFIED_FOR_TRAINING",
+  "dataset_version": "cns-candidate-1.0.0",
+  "extraction": {
+    "converter": "np_core.data.chembl.activity_to_evidence + evidence_to_frame",
+    "endpoint_filter": "none: every endpoint the conversion path accepts is retained",
+    "per_target_limit": null,
+    "schema_version": "cns-candidate-1.0.0",
+    "version": "chembl-activities-cache-v1"
+  },
+  "notes": [
+    "This is a CANDIDATE. It is not qualified for model training.",
+    "No label column is produced: the pharmacological meaning of an inactivity annotation is unresolved (see docs/governance/DATA_SEMANTICS_AND_QUALIFICATION.md section 7).",
+    "Rows whose measurement was quarantined are preserved with measurement_present=False rather than discarded, because their annotation is source evidence."
+  ],
+  "population": {
+    "columns": 45,
+    "disposition_counts": {
+      "CANDIDATE_ELIGIBLE_FOR_FURTHER_REVIEW": 323913,
+      "QUARANTINED_UNRESOLVED_SEMANTICS": 224914
+    },
+    "dtype_coercions": {
+      "pchembl_value": "object -> numeric"
+    },
+    "rows_total": 548827,
+    "rows_with_measurement": 468552,
+    "rows_without_measurement": 80275,
+    "schema_version": "cns-candidate-1.0.0"
+  },
+  "schema_version": "cns-candidate-1.0.0",
+  "source_snapshot": {
+    "content_sha256": "2f0e0cf3349c50d9d12ce531ff07d309fe4ecb719edca5e3c069f5af97f85762",
+    "files": 634,
+    "files_used": 634,
+    "kind": "frozen-chembl-cache",
+    "note": "the cache is the frozen source this build read. It is git-ignored, so a clean clone cannot reproduce this build without the same cache.",
+    "path": "data/cache/chembl_activities"
+  }
+}
