@@ -2,8 +2,10 @@
 
 NeuropharmacologyNext (NPN) is an experimental software project for exploring CNS pharmacology evidence. It brings together compound and molecular-identity data, target information, pharmacological observations, provenance, and computational analysis in a structured workflow.
 
-> **Status: Preview — under active development.**  
-> NPN is not a stable release. Features, data structures, APIs, and analysis workflows may change as the project develops.
+> **Status: Preview — stage-specific public snapshot.**
+> This repository is a curated public-facing snapshot of selected NPN materials at a particular stage of development. It is intended for project preview and reference only; it is not the primary development repository, a complete standalone release, or a continuously synchronized mirror. Active development, experiments, and quality control take place separately, so this snapshot may be incomplete or behind the current development state.
+>
+> NPN remains under active development. Features, data structures, APIs, and analysis workflows may change.
 
 ## Repository structure
 
