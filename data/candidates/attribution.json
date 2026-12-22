@@ -1,0 +1,44 @@
+{
+  "schema_version": "npn-data-attribution-1.0",
+  "scope": [
+    "data/candidates/cns_chembl_candidate_20261215/*",
+    "data/candidates/cns_chembl_candidate_20261218/*",
+    "data/candidates/cns_chembl_candidate_20261219/*"
+  ],
+  "source": "ChEMBL database, EMBL-EBI",
+  "source_url": "https://www.ebi.ac.uk/chembl/",
+  "source_snapshot_id": "chembl-snapshot-20261201T075425Z",
+  "license": "CC BY-SA 3.0 Unported",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "attribution": "Contains data derived from the ChEMBL database (EMBL-EBI), adapted for NeuropharmacologyNext candidate evidence workflows.",
+  "share_alike": true,
+  "modifications": "Rows were converted, normalized and annotated by the NPN pipeline; the three dataset versions are frozen candidate artifacts and are not qualified for model training.",
+  "status": "CANDIDATE_NOT_QUALIFIED_FOR_TRAINING",
+  "versions": {
+    "cns_chembl_candidate_20261215": {
+      "role": "historical candidate; 45 columns; schema cns-candidate-1.0.0",
+      "artifact_path": "data/candidates/cns_chembl_candidate_20261215/cns_chembl_candidate_20261215.activities.parquet",
+      "artifact_sha256": "ec990d62415955b2a6a87de0ff220a4d71eefd03ddd72987d144c2ba359ef9b1",
+      "artifact_bytes": 59188728,
+      "rows": 548827,
+      "columns": 45
+    },
+    "cns_chembl_candidate_20261218": {
+      "role": "historical remediated candidate; 49 columns; schema cns-candidate-1.1.0",
+      "artifact_path": "data/candidates/cns_chembl_candidate_20261218/cns_chembl_candidate_20261218.activities.parquet",
+      "artifact_sha256": "778f687048d30ee038de412f90a4d664bd3284be3285540353e5f7806484ecb0",
+      "artifact_bytes": 59258094,
+      "rows": 548827,
+      "columns": 49
+    },
+    "cns_chembl_candidate_20261219": {
+      "role": "current candidate; 49 columns; schema cns-candidate-1.1.0",
+      "artifact_path": "data/candidates/cns_chembl_candidate_20261219/cns_chembl_candidate_20261219.activities.parquet",
+      "artifact_sha256": "c3425d6fd1f88cc499402a77f00f7a643ab781eff551282069a096dd3ffdf650",
+      "artifact_bytes": 59258002,
+      "rows": 548827,
+      "columns": 49
+    }
+  },
+  "limitations": "These candidate Parquet populations are included, but the frozen raw ChEMBL cache, the identity-resolution index, model artifacts and external PDSP/BindingDB data are not included in this public copy. The candidate artifacts are not qualified for model training."
+}

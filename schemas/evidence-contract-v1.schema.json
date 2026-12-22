@@ -1,0 +1,3158 @@
+{
+  "$defs": {
+    "ComputationalInferenceRecord": {
+      "$defs": {
+        "Abstention": {
+          "additionalProperties": false,
+          "properties": {
+            "blocking": {
+              "title": "Blocking",
+              "type": "boolean"
+            },
+            "blocks": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Blocks",
+              "type": "array"
+            },
+            "category": {
+              "enum": [
+                "MEASUREMENT",
+                "IDENTITY",
+                "ASSAY_CONTEXT",
+                "PROVENANCE",
+                "COMPARABILITY",
+                "CONTRACT"
+              ],
+              "title": "Category",
+              "type": "string"
+            },
+            "code": {
+              "$ref": "#/$defs/AbstentionCode"
+            },
+            "field_paths": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Field Paths",
+              "type": "array"
+            },
+            "layer": {
+              "title": "Layer",
+              "type": "string"
+            },
+            "message": {
+              "title": "Message",
+              "type": "string"
+            },
+            "related_reason": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Related Reason"
+            }
+          },
+          "required": [
+            "code",
+            "category",
+            "layer",
+            "message",
+            "blocking"
+          ],
+          "title": "Abstention",
+          "type": "object"
+        },
+        "AbstentionCode": {
+          "enum": [
+            "PARSE_FAILURE",
+            "UNSUPPORTED_MEASUREMENT_SEMANTICS",
+            "UNKNOWN_UNIT",
+            "AMBIGUOUS_IDENTITY",
+            "CONFLICTING_EVIDENCE",
+            "INSUFFICIENT_ASSAY_METADATA",
+            "INVALID_TRANSFORMATION_ASSUMPTIONS",
+            "UNSUPPORTED_MOLECULAR_STATE",
+            "MISSING_CRITICAL_CONTEXT",
+            "MISSING_NUMERIC_VALUE",
+            "TEXT_ONLY_OBSERVATION",
+            "INVALID_MEASUREMENT_VALUE",
+            "SOURCE_PROJECTION_LOSS",
+            "PROVISIONAL_POLICY_REQUIRES_REVIEW",
+            "IDENTITY_NOT_EXACT",
+            "NO_COMPARATOR_PROVIDED"
+          ],
+          "title": "AbstentionCode",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "description": "Layer 4 \u2014 a separate type. It never carries experimental fields.",
+      "properties": {
+        "abstentions": {
+          "items": {
+            "$ref": "#/$defs/Abstention"
+          },
+          "title": "Abstentions",
+          "type": "array"
+        },
+        "calibration_status": {
+          "title": "Calibration Status",
+          "type": "string"
+        },
+        "contract_version": {
+          "default": "npn-evidence-contract-v1.0.0",
+          "title": "Contract Version",
+          "type": "string"
+        },
+        "input_record_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Input Record Ids",
+          "type": "array"
+        },
+        "model_id": {
+          "title": "Model Id",
+          "type": "string"
+        },
+        "model_version": {
+          "title": "Model Version",
+          "type": "string"
+        },
+        "provenance": {
+          "additionalProperties": true,
+          "title": "Provenance",
+          "type": "object"
+        },
+        "record_id": {
+          "title": "Record Id",
+          "type": "string"
+        },
+        "record_kind": {
+          "enum": [
+            "computational_prediction",
+            "mechanistic_hypothesis"
+          ],
+          "title": "Record Kind",
+          "type": "string"
+        },
+        "score": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Score"
+        },
+        "score_kind": {
+          "title": "Score Kind",
+          "type": "string"
+        },
+        "training_qualification": {
+          "const": "NOT_QUALIFIED",
+          "default": "NOT_QUALIFIED",
+          "title": "Training Qualification",
+          "type": "string"
+        }
+      },
+      "required": [
+        "record_id",
+        "record_kind",
+        "model_id",
+        "model_version",
+        "input_record_ids",
+        "score_kind",
+        "calibration_status",
+        "provenance"
+      ],
+      "title": "ComputationalInferenceRecord",
+      "type": "object"
+    },
+    "EvidenceRecord": {
+      "$defs": {
+        "Abstention": {
+          "additionalProperties": false,
+          "properties": {
+            "blocking": {
+              "title": "Blocking",
+              "type": "boolean"
+            },
+            "blocks": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Blocks",
+              "type": "array"
+            },
+            "category": {
+              "enum": [
+                "MEASUREMENT",
+                "IDENTITY",
+                "ASSAY_CONTEXT",
+                "PROVENANCE",
+                "COMPARABILITY",
+                "CONTRACT"
+              ],
+              "title": "Category",
+              "type": "string"
+            },
+            "code": {
+              "$ref": "#/$defs/AbstentionCode"
+            },
+            "field_paths": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Field Paths",
+              "type": "array"
+            },
+            "layer": {
+              "title": "Layer",
+              "type": "string"
+            },
+            "message": {
+              "title": "Message",
+              "type": "string"
+            },
+            "related_reason": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Related Reason"
+            }
+          },
+          "required": [
+            "code",
+            "category",
+            "layer",
+            "message",
+            "blocking"
+          ],
+          "title": "Abstention",
+          "type": "object"
+        },
+        "AbstentionCode": {
+          "enum": [
+            "PARSE_FAILURE",
+            "UNSUPPORTED_MEASUREMENT_SEMANTICS",
+            "UNKNOWN_UNIT",
+            "AMBIGUOUS_IDENTITY",
+            "CONFLICTING_EVIDENCE",
+            "INSUFFICIENT_ASSAY_METADATA",
+            "INVALID_TRANSFORMATION_ASSUMPTIONS",
+            "UNSUPPORTED_MOLECULAR_STATE",
+            "MISSING_CRITICAL_CONTEXT",
+            "MISSING_NUMERIC_VALUE",
+            "TEXT_ONLY_OBSERVATION",
+            "INVALID_MEASUREMENT_VALUE",
+            "SOURCE_PROJECTION_LOSS",
+            "PROVISIONAL_POLICY_REQUIRES_REVIEW",
+            "IDENTITY_NOT_EXACT",
+            "NO_COMPARATOR_PROVIDED"
+          ],
+          "title": "AbstentionCode",
+          "type": "string"
+        },
+        "AnnotationProvenance": {
+          "additionalProperties": false,
+          "properties": {
+            "field": {
+              "title": "Field",
+              "type": "string"
+            },
+            "input_fields": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Input Fields",
+              "type": "array"
+            },
+            "layer": {
+              "enum": [
+                "layer_0_raw_source",
+                "layer_1_parsed_observation",
+                "layer_2_normalized_measurement",
+                "layer_3_scientific_annotation",
+                "layer_1_to_candidate_projection",
+                "layer_2_to_candidate_projection"
+              ],
+              "title": "Layer",
+              "type": "string"
+            },
+            "note": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Note"
+            },
+            "origin": {
+              "enum": [
+                "SOURCE",
+                "DERIVED_RULE",
+                "JOINED",
+                "CONSTANT",
+                "UNRESOLVED"
+              ],
+              "title": "Origin",
+              "type": "string"
+            },
+            "output_fields": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Output Fields",
+              "type": "array"
+            },
+            "rule_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Rule Id"
+            },
+            "rule_version": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Rule Version"
+            }
+          },
+          "required": [
+            "field",
+            "layer",
+            "origin"
+          ],
+          "title": "AnnotationProvenance",
+          "type": "object"
+        },
+        "AssayContext": {
+          "additionalProperties": false,
+          "properties": {
+            "assay_chembl_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Assay Chembl Id"
+            },
+            "assay_description_raw": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Assay Description Raw"
+            },
+            "assay_modality": {
+              "$ref": "#/$defs/AssayModality"
+            },
+            "assay_system": {
+              "$ref": "#/$defs/AssaySystemContext"
+            },
+            "assay_type_raw": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Assay Type Raw"
+            },
+            "bao_endpoint": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Bao Endpoint"
+            },
+            "bao_label": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Bao Label"
+            },
+            "metadata_status": {
+              "enum": [
+                "COMPLETE",
+                "PARTIAL",
+                "RAW_TEXT_ONLY",
+                "MISSING"
+              ],
+              "title": "Metadata Status",
+              "type": "string"
+            },
+            "source_target_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Source Target Id"
+            },
+            "target_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Target Id"
+            },
+            "target_name": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Target Name"
+            },
+            "target_organism_declared": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Target Organism Declared"
+            },
+            "target_organism_role": {
+              "const": "TARGET_RECORD_ORGANISM_NOT_ASSAY_SYSTEM",
+              "default": "TARGET_RECORD_ORGANISM_NOT_ASSAY_SYSTEM",
+              "title": "Target Organism Role",
+              "type": "string"
+            },
+            "target_variant": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Target Variant"
+            },
+            "target_variant_accession": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Target Variant Accession"
+            },
+            "technique": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Technique"
+            }
+          },
+          "required": [
+            "assay_modality",
+            "assay_system",
+            "metadata_status"
+          ],
+          "title": "AssayContext",
+          "type": "object"
+        },
+        "AssayIdentityReference": {
+          "additionalProperties": false,
+          "properties": {
+            "assay_chembl_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Assay Chembl Id"
+            },
+            "assay_modality": {
+              "$ref": "#/$defs/AssayModality"
+            },
+            "assay_type_raw": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Assay Type Raw"
+            },
+            "bao_endpoint": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Bao Endpoint"
+            },
+            "bao_label": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Bao Label"
+            },
+            "document_chembl_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Document Chembl Id"
+            },
+            "technique": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Technique"
+            }
+          },
+          "required": [
+            "assay_modality"
+          ],
+          "title": "AssayIdentityReference",
+          "type": "object"
+        },
+        "AssayModality": {
+          "enum": [
+            "binding",
+            "functional",
+            "adme",
+            "toxicity",
+            "physicochemical",
+            "unknown"
+          ],
+          "title": "AssayModality",
+          "type": "string"
+        },
+        "AssaySystemContext": {
+          "additionalProperties": false,
+          "properties": {
+            "assay_format": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Assay Format"
+            },
+            "biological_system": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Biological System"
+            },
+            "cell_line": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Cell Line"
+            },
+            "expression_system": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Expression System"
+            },
+            "extraction_status": {
+              "enum": [
+                "STRUCTURED",
+                "PARTIAL",
+                "RAW_TEXT_ONLY",
+                "MISSING"
+              ],
+              "title": "Extraction Status",
+              "type": "string"
+            },
+            "incubation": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Incubation"
+            },
+            "isoform": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Isoform"
+            },
+            "missing_fields": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Missing Fields",
+              "type": "array"
+            },
+            "ph": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Ph"
+            },
+            "readout": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Readout"
+            },
+            "receptor_construct": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Receptor Construct"
+            },
+            "species": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Species"
+            },
+            "substrate_or_ligand": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Substrate Or Ligand"
+            },
+            "technique": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Technique"
+            },
+            "temperature_c": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Temperature C"
+            },
+            "tissue": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Tissue"
+            }
+          },
+          "required": [
+            "extraction_status",
+            "missing_fields"
+          ],
+          "title": "AssaySystemContext",
+          "type": "object"
+        },
+        "CandidateProjection": {
+          "additionalProperties": false,
+          "properties": {
+            "activity_comment": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Activity Comment"
+            },
+            "activity_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Activity Id"
+            },
+            "assay_modality": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Assay Modality"
+            },
+            "data_validity_comment": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Data Validity Comment"
+            },
+            "disposition": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Disposition"
+            },
+            "drop_reason": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Drop Reason"
+            },
+            "endpoint": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Endpoint"
+            },
+            "functional_effect": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Functional Effect"
+            },
+            "measurement_present": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Measurement Present"
+            },
+            "mechanism": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Mechanism"
+            },
+            "parse_status": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Parse Status"
+            },
+            "provided": {
+              "default": false,
+              "title": "Provided",
+              "type": "boolean"
+            },
+            "qualifier": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Qualifier"
+            },
+            "source_action_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Source Action Type"
+            },
+            "standard_text_value": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Standard Text Value"
+            },
+            "target_family": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Target Family"
+            },
+            "text_value": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Text Value"
+            },
+            "unit": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Unit"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Value"
+            }
+          },
+          "title": "CandidateProjection",
+          "type": "object"
+        },
+        "ChemicalIdentityReference": {
+          "additionalProperties": false,
+          "properties": {
+            "exact_molecule_ids": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Exact Molecule Ids",
+              "type": "array"
+            },
+            "identity_index_version": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Identity Index Version"
+            },
+            "note": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Note"
+            },
+            "provisional_policy_flags": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Provisional Policy Flags",
+              "type": "array"
+            },
+            "query_structure_raw": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Query Structure Raw"
+            },
+            "related_candidates": {
+              "items": {
+                "$ref": "#/$defs/IdentityCandidate"
+              },
+              "title": "Related Candidates",
+              "type": "array"
+            },
+            "requires_human_review": {
+              "default": false,
+              "title": "Requires Human Review",
+              "type": "boolean"
+            },
+            "resolution_policy_version": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Resolution Policy Version"
+            },
+            "resolution_state": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Resolution State"
+            },
+            "source_molecule_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Source Molecule Id"
+            },
+            "source_parent_molecule_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Source Parent Molecule Id"
+            },
+            "source_parent_variants": {
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "title": "Source Parent Variants",
+              "type": "array"
+            },
+            "source_structure_raw": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Source Structure Raw"
+            },
+            "source_structure_sha256": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Source Structure Sha256"
+            },
+            "source_structure_variants": {
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "title": "Source Structure Variants",
+              "type": "array"
+            },
+            "status": {
+              "$ref": "#/$defs/IdentityStatus"
+            }
+          },
+          "required": [
+            "status"
+          ],
+          "title": "ChemicalIdentityReference",
+          "type": "object"
+        },
+        "ComparabilityAssessment": {
+          "additionalProperties": false,
+          "properties": {
+            "dimensions": {
+              "items": {
+                "$ref": "#/$defs/ComparabilityDimension"
+              },
+              "title": "Dimensions",
+              "type": "array"
+            },
+            "reasons": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Reasons",
+              "type": "array"
+            },
+            "rule_version": {
+              "default": "npn-assay-comparability-1.0.0",
+              "title": "Rule Version",
+              "type": "string"
+            },
+            "state": {
+              "$ref": "#/$defs/ComparabilityState"
+            }
+          },
+          "required": [
+            "state",
+            "reasons"
+          ],
+          "title": "ComparabilityAssessment",
+          "type": "object"
+        },
+        "ComparabilityDimension": {
+          "additionalProperties": false,
+          "properties": {
+            "criticality": {
+              "enum": [
+                "CRITICAL",
+                "IMPORTANT"
+              ],
+              "title": "Criticality",
+              "type": "string"
+            },
+            "dimension": {
+              "title": "Dimension",
+              "type": "string"
+            },
+            "effect": {
+              "enum": [
+                "NONE",
+                "CONDITIONAL",
+                "NOT_COMPARABLE",
+                "INSUFFICIENT",
+                "REVIEW"
+              ],
+              "title": "Effect",
+              "type": "string"
+            },
+            "left_value": {
+              "anyOf": [
+                {},
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Left Value"
+            },
+            "reason": {
+              "title": "Reason",
+              "type": "string"
+            },
+            "relation": {
+              "enum": [
+                "MATCH",
+                "MISMATCH",
+                "UNKNOWN"
+              ],
+              "title": "Relation",
+              "type": "string"
+            },
+            "right_value": {
+              "anyOf": [
+                {},
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Right Value"
+            }
+          },
+          "required": [
+            "dimension",
+            "relation",
+            "criticality",
+            "effect",
+            "reason"
+          ],
+          "title": "ComparabilityDimension",
+          "type": "object"
+        },
+        "ComparabilityState": {
+          "enum": [
+            "COMPARABLE",
+            "CONDITIONALLY_COMPARABLE",
+            "NOT_COMPARABLE",
+            "INSUFFICIENT_INFORMATION",
+            "REQUIRES_REVIEW"
+          ],
+          "title": "ComparabilityState",
+          "type": "string"
+        },
+        "ConflictValue": {
+          "additionalProperties": false,
+          "properties": {
+            "field": {
+              "title": "Field",
+              "type": "string"
+            },
+            "note": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Note"
+            },
+            "source": {
+              "title": "Source",
+              "type": "string"
+            },
+            "value": {
+              "title": "Value"
+            }
+          },
+          "required": [
+            "source",
+            "field",
+            "value"
+          ],
+          "title": "ConflictValue",
+          "type": "object"
+        },
+        "EvidenceConflict": {
+          "additionalProperties": false,
+          "properties": {
+            "conflict_id": {
+              "title": "Conflict Id",
+              "type": "string"
+            },
+            "dimension": {
+              "title": "Dimension",
+              "type": "string"
+            },
+            "layer": {
+              "title": "Layer",
+              "type": "string"
+            },
+            "note": {
+              "title": "Note",
+              "type": "string"
+            },
+            "requires_review": {
+              "default": true,
+              "title": "Requires Review",
+              "type": "boolean"
+            },
+            "status": {
+              "const": "PRESERVED_UNRESOLVED",
+              "default": "PRESERVED_UNRESOLVED",
+              "title": "Status",
+              "type": "string"
+            },
+            "values": {
+              "items": {
+                "$ref": "#/$defs/ConflictValue"
+              },
+              "minItems": 2,
+              "title": "Values",
+              "type": "array"
+            }
+          },
+          "required": [
+            "conflict_id",
+            "dimension",
+            "layer",
+            "values",
+            "note"
+          ],
+          "title": "EvidenceConflict",
+          "type": "object"
+        },
+        "EvidenceIdentity": {
+          "additionalProperties": false,
+          "properties": {
+            "assay_chembl_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Assay Chembl Id"
+            },
+            "document_chembl_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Document Chembl Id"
+            },
+            "source_file": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Source File"
+            },
+            "source_payload_sha256": {
+              "title": "Source Payload Sha256",
+              "type": "string"
+            },
+            "source_record_id": {
+              "title": "Source Record Id",
+              "type": "string"
+            },
+            "source_record_id_secondary": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Source Record Id Secondary"
+            },
+            "source_system": {
+              "title": "Source System",
+              "type": "string"
+            }
+          },
+          "required": [
+            "source_system",
+            "source_record_id",
+            "source_payload_sha256"
+          ],
+          "title": "EvidenceIdentity",
+          "type": "object"
+        },
+        "FunctionalEffectValue": {
+          "enum": [
+            "agonist",
+            "partial_agonist",
+            "antagonist",
+            "inverse_agonist",
+            "positive_allosteric_modulator",
+            "negative_allosteric_modulator",
+            "allosteric_modulator_unspecified",
+            "activator",
+            "blocker",
+            "opener",
+            "inhibitor",
+            "substrate",
+            "releaser",
+            "unknown"
+          ],
+          "title": "FunctionalEffectValue",
+          "type": "string"
+        },
+        "IdentityCandidate": {
+          "additionalProperties": false,
+          "properties": {
+            "candidate_id": {
+              "title": "Candidate Id",
+              "type": "string"
+            },
+            "observations": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Observations",
+              "type": "array"
+            },
+            "reason": {
+              "default": "",
+              "title": "Reason",
+              "type": "string"
+            },
+            "state": {
+              "title": "State",
+              "type": "string"
+            }
+          },
+          "required": [
+            "candidate_id",
+            "state"
+          ],
+          "title": "IdentityCandidate",
+          "type": "object"
+        },
+        "IdentityReferences": {
+          "additionalProperties": false,
+          "properties": {
+            "assay": {
+              "$ref": "#/$defs/AssayIdentityReference"
+            },
+            "chemical": {
+              "$ref": "#/$defs/ChemicalIdentityReference"
+            },
+            "evidence": {
+              "$ref": "#/$defs/EvidenceIdentity"
+            },
+            "measurement": {
+              "$ref": "#/$defs/MeasurementIdentityReference"
+            },
+            "target": {
+              "$ref": "#/$defs/TargetIdentityReference"
+            }
+          },
+          "required": [
+            "evidence",
+            "chemical",
+            "target",
+            "assay",
+            "measurement"
+          ],
+          "title": "IdentityReferences",
+          "type": "object"
+        },
+        "IdentityStatus": {
+          "enum": [
+            "EXACT_STRUCTURE_IDENTITY",
+            "SOURCE_MOLECULE_ID_ONLY",
+            "RELATED",
+            "AMBIGUOUS",
+            "UNRESOLVED",
+            "SOURCE_CONFLICT",
+            "NOT_PROVIDED"
+          ],
+          "title": "IdentityStatus",
+          "type": "string"
+        },
+        "Interval": {
+          "additionalProperties": false,
+          "properties": {
+            "interpretation": {
+              "enum": [
+                "CONCENTRATION",
+                "PERCENT"
+              ],
+              "title": "Interpretation",
+              "type": "string"
+            },
+            "lower": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Lower"
+            },
+            "unit": {
+              "title": "Unit",
+              "type": "string"
+            },
+            "upper": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Upper"
+            }
+          },
+          "required": [
+            "unit",
+            "interpretation"
+          ],
+          "title": "Interval",
+          "type": "object"
+        },
+        "LogParse": {
+          "additionalProperties": false,
+          "properties": {
+            "declared_unit": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Declared Unit"
+            },
+            "exponent": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Exponent"
+            },
+            "exponent_raw": {
+              "default": "",
+              "title": "Exponent Raw",
+              "type": "string"
+            },
+            "label": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Label"
+            },
+            "log_form": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Log Form"
+            }
+          },
+          "title": "LogParse",
+          "type": "object"
+        },
+        "MeasurementEndpoint": {
+          "enum": [
+            "ki",
+            "kd",
+            "ki_apparent",
+            "kd_apparent",
+            "pa2",
+            "ic50",
+            "ec50",
+            "ac50",
+            "potency",
+            "percent_inhibition",
+            "percent_activation",
+            "emax",
+            "hill_slope",
+            "kon",
+            "koff",
+            "kinact",
+            "t_half",
+            "uptake_inhibition",
+            "other",
+            "unknown"
+          ],
+          "title": "MeasurementEndpoint",
+          "type": "string"
+        },
+        "MeasurementIdentityReference": {
+          "additionalProperties": false,
+          "properties": {
+            "measurement_id": {
+              "title": "Measurement Id",
+              "type": "string"
+            },
+            "normalization_version": {
+              "default": "npn-measurement-normalization-1.0.0",
+              "title": "Normalization Version",
+              "type": "string"
+            },
+            "source_record_id": {
+              "title": "Source Record Id",
+              "type": "string"
+            }
+          },
+          "required": [
+            "measurement_id",
+            "source_record_id"
+          ],
+          "title": "MeasurementIdentityReference",
+          "type": "object"
+        },
+        "MeasurementScale": {
+          "enum": [
+            "linear_concentration",
+            "linearized_concentration_from_log",
+            "negative_log10_schild",
+            "percent_effect",
+            "rate_constant",
+            "dimensionless",
+            "unknown"
+          ],
+          "title": "MeasurementScale",
+          "type": "string"
+        },
+        "MeasurementSemanticClass": {
+          "enum": [
+            "binding_affinity",
+            "apparent_binding_affinity",
+            "functional_antagonist_schild_potency",
+            "potency_or_effect_measure",
+            "percent_effect",
+            "kinetic_parameter",
+            "curve_parameter",
+            "unknown"
+          ],
+          "title": "MeasurementSemanticClass",
+          "type": "string"
+        },
+        "MechanismScope": {
+          "enum": [
+            "functional_effect_supported",
+            "functional_effect_unknown",
+            "binding_observation",
+            "source_action_annotation_only",
+            "unclassified"
+          ],
+          "title": "MechanismScope",
+          "type": "string"
+        },
+        "MechanismValue": {
+          "enum": [
+            "binding_only",
+            "agonist",
+            "partial_agonist",
+            "antagonist",
+            "inverse_agonist",
+            "positive_allosteric_modulator",
+            "negative_allosteric_modulator",
+            "allosteric_modulator_unspecified",
+            "transporter_substrate",
+            "transporter_inhibitor",
+            "transporter_releaser",
+            "channel_blocker",
+            "channel_opener",
+            "enzyme_inhibitor",
+            "enzyme_substrate",
+            "unknown"
+          ],
+          "title": "MechanismValue",
+          "type": "string"
+        },
+        "NormalizationStatus": {
+          "enum": [
+            "NORMALIZED",
+            "QUARANTINED"
+          ],
+          "title": "NormalizationStatus",
+          "type": "string"
+        },
+        "NormalizationStep": {
+          "additionalProperties": false,
+          "properties": {
+            "description": {
+              "title": "Description",
+              "type": "string"
+            },
+            "inputs": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Inputs",
+              "type": "array"
+            },
+            "outputs": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Outputs",
+              "type": "array"
+            },
+            "rule_id": {
+              "title": "Rule Id",
+              "type": "string"
+            },
+            "rule_version": {
+              "default": "npn-measurement-normalization-1.0.0",
+              "title": "Rule Version",
+              "type": "string"
+            },
+            "step": {
+              "title": "Step",
+              "type": "string"
+            }
+          },
+          "required": [
+            "step",
+            "rule_id",
+            "inputs",
+            "outputs",
+            "description"
+          ],
+          "title": "NormalizationStep",
+          "type": "object"
+        },
+        "NormalizedMeasurement": {
+          "additionalProperties": false,
+          "properties": {
+            "derived_concentration_nm": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Derived Concentration Nm"
+            },
+            "endpoint": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/MeasurementEndpoint"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "interval": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Interval"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "is_censored": {
+              "title": "Is Censored",
+              "type": "boolean"
+            },
+            "normalization_status": {
+              "$ref": "#/$defs/NormalizationStatus"
+            },
+            "normalization_steps": {
+              "items": {
+                "$ref": "#/$defs/NormalizationStep"
+              },
+              "title": "Normalization Steps",
+              "type": "array"
+            },
+            "normalization_version": {
+              "default": "npn-measurement-normalization-1.0.0",
+              "title": "Normalization Version",
+              "type": "string"
+            },
+            "normalized_unit": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Normalized Unit"
+            },
+            "normalized_value": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Normalized Value"
+            },
+            "pa2": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/PA2Observation"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "point_estimate_valid": {
+              "title": "Point Estimate Valid",
+              "type": "boolean"
+            },
+            "qualifier": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/QualifierValue"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "quarantine_reason": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Quarantine Reason"
+            },
+            "scale": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/MeasurementScale"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "semantic_class": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/MeasurementSemanticClass"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            }
+          },
+          "required": [
+            "is_censored",
+            "point_estimate_valid",
+            "normalization_status",
+            "normalization_steps"
+          ],
+          "title": "NormalizedMeasurement",
+          "type": "object"
+        },
+        "NumericParse": {
+          "additionalProperties": false,
+          "properties": {
+            "decimal_value": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Decimal Value"
+            },
+            "raw": {
+              "title": "Raw",
+              "type": "string"
+            },
+            "status": {
+              "enum": [
+                "ok",
+                "absent",
+                "not_numeric",
+                "non_finite"
+              ],
+              "title": "Status",
+              "type": "string"
+            }
+          },
+          "required": [
+            "raw",
+            "status"
+          ],
+          "title": "NumericParse",
+          "type": "object"
+        },
+        "PA2Observation": {
+          "additionalProperties": false,
+          "properties": {
+            "derived_concentration_nm": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "string"
+                }
+              ],
+              "title": "Derived Concentration Nm"
+            },
+            "pa2_value": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "string"
+                }
+              ],
+              "title": "Pa2 Value"
+            },
+            "relation": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/QualifierValue"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "relation_direction_requires_review": {
+              "title": "Relation Direction Requires Review",
+              "type": "boolean"
+            },
+            "scale": {
+              "const": "negative_log10_schild",
+              "default": "negative_log10_schild",
+              "title": "Scale",
+              "type": "string"
+            }
+          },
+          "required": [
+            "pa2_value",
+            "derived_concentration_nm",
+            "relation_direction_requires_review"
+          ],
+          "title": "PA2Observation",
+          "type": "object"
+        },
+        "ParsedObservation": {
+          "additionalProperties": false,
+          "properties": {
+            "activity_id": {
+              "title": "Activity Id",
+              "type": "string"
+            },
+            "endpoint_parsed": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/MeasurementEndpoint"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "endpoint_raw": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Endpoint Raw"
+            },
+            "log_parse": {
+              "$ref": "#/$defs/LogParse"
+            },
+            "numeric_parse": {
+              "$ref": "#/$defs/NumericParse"
+            },
+            "parse_notes": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Parse Notes",
+              "type": "array"
+            },
+            "parse_quarantined": {
+              "title": "Parse Quarantined",
+              "type": "boolean"
+            },
+            "parse_reason": {
+              "title": "Parse Reason",
+              "type": "string"
+            },
+            "parse_status": {
+              "title": "Parse Status",
+              "type": "string"
+            },
+            "raw_action_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Raw Action Type"
+            },
+            "raw_activity_comment": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Raw Activity Comment"
+            },
+            "raw_assay_chembl_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Raw Assay Chembl Id"
+            },
+            "raw_assay_description": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Raw Assay Description"
+            },
+            "raw_assay_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Raw Assay Type"
+            },
+            "raw_assay_variant_accession": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Raw Assay Variant Accession"
+            },
+            "raw_assay_variant_mutation": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Raw Assay Variant Mutation"
+            },
+            "raw_bao_endpoint": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Raw Bao Endpoint"
+            },
+            "raw_bao_label": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Raw Bao Label"
+            },
+            "raw_canonical_smiles": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Raw Canonical Smiles"
+            },
+            "raw_data_validity_comment": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Raw Data Validity Comment"
+            },
+            "raw_document_chembl_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Raw Document Chembl Id"
+            },
+            "raw_molecule_chembl_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Raw Molecule Chembl Id"
+            },
+            "raw_parent_molecule_chembl_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Raw Parent Molecule Chembl Id"
+            },
+            "raw_pchembl_value": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Raw Pchembl Value"
+            },
+            "raw_pchembl_value_status": {
+              "enum": [
+                "ok",
+                "absent",
+                "not_parseable"
+              ],
+              "title": "Raw Pchembl Value Status",
+              "type": "string"
+            },
+            "raw_potential_duplicate": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Raw Potential Duplicate"
+            },
+            "raw_potential_duplicate_status": {
+              "enum": [
+                "ok",
+                "absent",
+                "not_parseable"
+              ],
+              "title": "Raw Potential Duplicate Status",
+              "type": "string"
+            },
+            "raw_record_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Raw Record Id"
+            },
+            "raw_relation": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Raw Relation"
+            },
+            "raw_src_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Raw Src Id"
+            },
+            "raw_standard_relation": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Raw Standard Relation"
+            },
+            "raw_standard_text_value": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Raw Standard Text Value"
+            },
+            "raw_standard_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Raw Standard Type"
+            },
+            "raw_standard_units": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Raw Standard Units"
+            },
+            "raw_standard_upper_value": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Raw Standard Upper Value"
+            },
+            "raw_standard_value": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Raw Standard Value"
+            },
+            "raw_target_chembl_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Raw Target Chembl Id"
+            },
+            "raw_target_organism": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Raw Target Organism"
+            },
+            "raw_target_pref_name": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Raw Target Pref Name"
+            },
+            "raw_text_value": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Raw Text Value"
+            },
+            "raw_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Raw Type"
+            },
+            "raw_units": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Raw Units"
+            },
+            "raw_upper_value": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Raw Upper Value"
+            },
+            "raw_value": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Raw Value"
+            },
+            "relation_parse": {
+              "$ref": "#/$defs/RelationParse"
+            }
+          },
+          "required": [
+            "activity_id",
+            "raw_standard_type",
+            "raw_type",
+            "raw_standard_value",
+            "raw_standard_units",
+            "raw_standard_relation",
+            "raw_relation",
+            "raw_value",
+            "raw_units",
+            "raw_standard_upper_value",
+            "raw_upper_value",
+            "raw_standard_text_value",
+            "raw_text_value",
+            "raw_activity_comment",
+            "raw_data_validity_comment",
+            "raw_assay_type",
+            "raw_assay_description",
+            "raw_assay_chembl_id",
+            "raw_action_type",
+            "raw_target_chembl_id",
+            "raw_target_organism",
+            "raw_target_pref_name",
+            "raw_assay_variant_mutation",
+            "raw_assay_variant_accession",
+            "raw_bao_label",
+            "raw_bao_endpoint",
+            "raw_potential_duplicate",
+            "raw_potential_duplicate_status",
+            "raw_pchembl_value",
+            "raw_pchembl_value_status",
+            "raw_molecule_chembl_id",
+            "raw_parent_molecule_chembl_id",
+            "raw_canonical_smiles",
+            "raw_document_chembl_id",
+            "raw_record_id",
+            "raw_src_id",
+            "numeric_parse",
+            "relation_parse",
+            "log_parse",
+            "endpoint_raw",
+            "endpoint_parsed",
+            "parse_status",
+            "parse_reason",
+            "parse_quarantined"
+          ],
+          "title": "ParsedObservation",
+          "type": "object"
+        },
+        "QualifierValue": {
+          "enum": [
+            "=",
+            "<",
+            ">",
+            "<=",
+            ">=",
+            "~",
+            "unspecified"
+          ],
+          "title": "QualifierValue",
+          "type": "string"
+        },
+        "RawObservation": {
+          "additionalProperties": false,
+          "properties": {
+            "payload": {
+              "additionalProperties": true,
+              "title": "Payload",
+              "type": "object"
+            },
+            "payload_sha256": {
+              "title": "Payload Sha256",
+              "type": "string"
+            },
+            "source_field_names": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Source Field Names",
+              "type": "array"
+            },
+            "source_record_id": {
+              "title": "Source Record Id",
+              "type": "string"
+            }
+          },
+          "required": [
+            "payload",
+            "source_record_id",
+            "payload_sha256",
+            "source_field_names"
+          ],
+          "title": "RawObservation",
+          "type": "object"
+        },
+        "RelationParse": {
+          "additionalProperties": false,
+          "properties": {
+            "outcome": {
+              "title": "Outcome",
+              "type": "string"
+            },
+            "qualifier": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/QualifierValue"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "raw": {
+              "title": "Raw",
+              "type": "string"
+            },
+            "source_field": {
+              "title": "Source Field",
+              "type": "string"
+            }
+          },
+          "required": [
+            "raw",
+            "outcome",
+            "source_field"
+          ],
+          "title": "RelationParse",
+          "type": "object"
+        },
+        "ScientificAnnotation": {
+          "additionalProperties": false,
+          "properties": {
+            "annotation_status": {
+              "enum": [
+                "ASSESSED",
+                "NOT_ASSESSED_QUARANTINED"
+              ],
+              "title": "Annotation Status",
+              "type": "string"
+            },
+            "assay_modality": {
+              "$ref": "#/$defs/AssayModality"
+            },
+            "functional_effect": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/FunctionalEffectValue"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "functional_effect_record_eligible": {
+              "title": "Functional Effect Record Eligible",
+              "type": "boolean"
+            },
+            "mechanism": {
+              "$ref": "#/$defs/MechanismValue"
+            },
+            "mechanism_scope": {
+              "$ref": "#/$defs/MechanismScope"
+            },
+            "review_flags": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Review Flags",
+              "type": "array"
+            },
+            "source_action_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Source Action Type"
+            },
+            "target_family": {
+              "$ref": "#/$defs/TargetFamily"
+            }
+          },
+          "required": [
+            "mechanism",
+            "target_family",
+            "assay_modality",
+            "mechanism_scope",
+            "functional_effect_record_eligible",
+            "annotation_status"
+          ],
+          "title": "ScientificAnnotation",
+          "type": "object"
+        },
+        "SourceProvenance": {
+          "additionalProperties": false,
+          "properties": {
+            "cache_content_sha256": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Cache Content Sha256"
+            },
+            "cache_manifest_sha256": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Cache Manifest Sha256"
+            },
+            "candidate_dataset_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Candidate Dataset Id"
+            },
+            "candidate_manifest_sha256": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Candidate Manifest Sha256"
+            },
+            "candidate_semantic_version": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Candidate Semantic Version"
+            },
+            "candidate_sha256": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Candidate Sha256"
+            },
+            "candidate_transformation_version": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Candidate Transformation Version"
+            },
+            "contract_version": {
+              "default": "npn-evidence-contract-v1.0.0",
+              "title": "Contract Version",
+              "type": "string"
+            },
+            "identity_index_version": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Identity Index Version"
+            },
+            "identity_policy_version": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Identity Policy Version"
+            },
+            "license_notice": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "License Notice"
+            },
+            "raw_payload_sha256": {
+              "title": "Raw Payload Sha256",
+              "type": "string"
+            },
+            "retrieved_at": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Retrieved At"
+            },
+            "snapshot_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Snapshot Id"
+            },
+            "source_file": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Source File"
+            },
+            "source_system": {
+              "default": "chembl",
+              "title": "Source System",
+              "type": "string"
+            }
+          },
+          "required": [
+            "raw_payload_sha256"
+          ],
+          "title": "SourceProvenance",
+          "type": "object"
+        },
+        "TargetFamily": {
+          "enum": [
+            "gpcr",
+            "ion_channel",
+            "transporter",
+            "enzyme",
+            "kinase",
+            "nuclear_receptor",
+            "other",
+            "unknown"
+          ],
+          "title": "TargetFamily",
+          "type": "string"
+        },
+        "TargetIdentityReference": {
+          "additionalProperties": false,
+          "properties": {
+            "source_target_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Source Target Id"
+            },
+            "target_family": {
+              "$ref": "#/$defs/TargetFamily"
+            },
+            "target_id_internal": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Target Id Internal"
+            },
+            "target_name": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Target Name"
+            },
+            "target_organism_declared": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Target Organism Declared"
+            },
+            "target_organism_role": {
+              "const": "TARGET_RECORD_ORGANISM_NOT_ASSAY_SYSTEM",
+              "default": "TARGET_RECORD_ORGANISM_NOT_ASSAY_SYSTEM",
+              "title": "Target Organism Role",
+              "type": "string"
+            }
+          },
+          "required": [
+            "target_family"
+          ],
+          "title": "TargetIdentityReference",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "abstentions": {
+          "items": {
+            "$ref": "#/$defs/Abstention"
+          },
+          "title": "Abstentions",
+          "type": "array"
+        },
+        "annotation_provenance": {
+          "items": {
+            "$ref": "#/$defs/AnnotationProvenance"
+          },
+          "title": "Annotation Provenance",
+          "type": "array"
+        },
+        "assay_context": {
+          "$ref": "#/$defs/AssayContext"
+        },
+        "candidate_projection": {
+          "$ref": "#/$defs/CandidateProjection"
+        },
+        "comparability": {
+          "$ref": "#/$defs/ComparabilityAssessment"
+        },
+        "computational_inference": {
+          "default": null,
+          "title": "Computational Inference",
+          "type": "null"
+        },
+        "conflicts": {
+          "items": {
+            "$ref": "#/$defs/EvidenceConflict"
+          },
+          "title": "Conflicts",
+          "type": "array"
+        },
+        "contract_version": {
+          "default": "npn-evidence-contract-v1.0.0",
+          "title": "Contract Version",
+          "type": "string"
+        },
+        "identity_references": {
+          "$ref": "#/$defs/IdentityReferences"
+        },
+        "normalized_measurement": {
+          "$ref": "#/$defs/NormalizedMeasurement"
+        },
+        "parsed_observation": {
+          "$ref": "#/$defs/ParsedObservation"
+        },
+        "raw_observation": {
+          "$ref": "#/$defs/RawObservation"
+        },
+        "record_id": {
+          "title": "Record Id",
+          "type": "string"
+        },
+        "record_kind": {
+          "const": "experimental_observation",
+          "default": "experimental_observation",
+          "title": "Record Kind",
+          "type": "string"
+        },
+        "review_flags": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Review Flags",
+          "type": "array"
+        },
+        "scientific_annotation": {
+          "$ref": "#/$defs/ScientificAnnotation"
+        },
+        "source_provenance": {
+          "$ref": "#/$defs/SourceProvenance"
+        },
+        "training_qualification": {
+          "const": "NOT_QUALIFIED",
+          "default": "NOT_QUALIFIED",
+          "title": "Training Qualification",
+          "type": "string"
+        },
+        "validation_status": {
+          "enum": [
+            "VALID",
+            "VALID_WITH_ABSTENTION",
+            "VALID_WITH_UNRESOLVED_CONFLICTS",
+            "VALID_WITH_ABSTENTION_AND_CONFLICTS"
+          ],
+          "title": "Validation Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "record_id",
+        "validation_status",
+        "source_provenance",
+        "raw_observation",
+        "parsed_observation",
+        "normalized_measurement",
+        "assay_context",
+        "scientific_annotation",
+        "identity_references",
+        "comparability",
+        "annotation_provenance"
+      ],
+      "title": "EvidenceRecord",
+      "type": "object"
+    }
+  },
+  "$id": "https://npn.local/schemas/evidence-contract-v1.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "contract_version": "npn-evidence-contract-v1.0.0",
+  "description": "Machine-readable contract for one experimental evidence record. Layers 0-3 are nested objects; Layer 4 computational inference is a separate record type and is always null on an experimental record. training_qualification is always NOT_QUALIFIED.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/EvidenceRecord"
+    },
+    {
+      "$ref": "#/$defs/ComputationalInferenceRecord"
+    }
+  ],
+  "title": "NPN Evidence Contract v1"
+}

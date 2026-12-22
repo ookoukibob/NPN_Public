@@ -1,0 +1,14 @@
+{
+  "dataset_id": "cns_chembl_candidate_20261219",
+  "evidence": {
+    "schema_version": "49 columns: 45 historical candidate columns plus source_action_type, target_family, assay_modality, functional_effect (Phase 3.9.1 G-02/G-03)",
+    "semantic_contract_version": "target-family-aware mechanism; explicit assay modality and functional effect separated from mechanism; binding_only only for binding assay + binding constant; source action type preserved verbatim",
+    "transformation_version": "implementation that produced these values (Phase 3.9.1 G-02/G-03)"
+  },
+  "manifest_sha256": "a060104c89b54288214123ab268ddf5177a8fa7fc0f5d843ece72e85c0ef7f4a",
+  "note": "Versioned candidate built by scripts/build_candidate_dataset.py at the recorded builder commit; historical candidate artifacts remain byte-unchanged.",
+  "schema_version": "cns-candidate-1.1.0",
+  "semantic_contract_version": "cns-semantics-1.3.0",
+  "source_snapshot_id": "chembl-snapshot-20261201T075425Z",
+  "transformation_version": "cns-transform-1.3.0"
+}

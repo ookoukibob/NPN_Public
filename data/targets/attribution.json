@@ -1,0 +1,43 @@
+{
+  "schema_version": "npn-data-attribution-1.0",
+  "entries": [
+    {
+      "scope": [
+        "data/targets/cns_targets.json",
+        "data/targets/cns_targets.provenance.json"
+      ],
+      "source": "UniProt Knowledgebase (UniProt Consortium)",
+      "source_url": "https://www.uniprot.org/",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Contains data from UniProt, available under CC BY 4.0.",
+      "fields": [
+        "UniProt accession",
+        "entry name",
+        "protein name",
+        "amino-acid sequence",
+        "sequence length",
+        "reviewed-entry status",
+        "UniProt-sourced cross-references"
+      ],
+      "modifications": "Selected human reviewed entries are incorporated into the NPN target registry; NPN-authored editorial curation is distinguished in the provenance records."
+    },
+    {
+      "scope": [
+        "data/targets/cns_targets.json",
+        "data/targets/cns_targets.provenance.json"
+      ],
+      "source": "ChEMBL database, EMBL-EBI",
+      "source_url": "https://www.ebi.ac.uk/chembl/",
+      "license": "CC BY-SA 3.0 Unported",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "attribution": "Contains ChEMBL target identifiers and target metadata from the ChEMBL database (EMBL-EBI).",
+      "fields": [
+        "ChEMBL target identifiers",
+        "ChEMBL target names and classifications where recorded"
+      ],
+      "share_alike": true
+    }
+  ],
+  "note": "This file records third-party data attribution for the target registry. See DATA_LICENSES.md for human-readable redistribution guidance; NPN-authored editorial curation is not represented as source-database annotation."
+}

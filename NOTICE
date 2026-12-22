@@ -1,0 +1,12 @@
+NPN_Public
+
+Copyright 2026 ookoukibob
+
+Unless a file or asset is expressly identified otherwise, original NeuropharmacologyNext software in this repository is licensed under the Apache License, Version 2.0 (SPDX-License-Identifier: Apache-2.0).
+
+This Apache-2.0 grant does not relicense:
+- the vendored source snapshot under `upstream/`, which remains under PolyForm Noncommercial License 1.0.0; see `THIRD_PARTY_NOTICES.md` and `licenses/PolyForm-Noncommercial-1.0.0.txt`;
+- data files and data-derived assets whose terms are identified in `DATA_LICENSES.md` and their file-level attribution records;
+- separately licensed third-party dependencies or assets.
+
+The repository-level LICENSE is not a blanket relicensing of those excluded materials.

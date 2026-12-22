@@ -1,0 +1,126 @@
+{
+  "builder": {
+    "commit": "27498afacb4c4e61913a9cfa7386383aa799e99a",
+    "note": "code identity established from the executing checkout",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.14",
+    "tree_dirty": false,
+    "verifiable": true
+  },
+  "column_count": 49,
+  "columns": [
+    "activity_comment",
+    "activity_id",
+    "assay_chembl_id",
+    "assay_description",
+    "assay_modality",
+    "assay_type",
+    "assay_variant_accession",
+    "assay_variant_mutation",
+    "bao_endpoint",
+    "bao_label",
+    "compound_key",
+    "data_validity_comment",
+    "disposition",
+    "document_chembl_id",
+    "drop_reason",
+    "endpoint",
+    "evidence_id",
+    "exponent_raw",
+    "functional_effect",
+    "license_notice",
+    "log_form",
+    "measurement_present",
+    "mechanism",
+    "parse_status",
+    "pchembl_value",
+    "potential_duplicate",
+    "qualifier",
+    "reconstruction_ratio",
+    "relation_outcome",
+    "relation_raw",
+    "replication_group",
+    "source",
+    "source_action_type",
+    "source_record_id",
+    "source_record_id_secondary",
+    "src_id",
+    "standard_text_value",
+    "target_family",
+    "target_id",
+    "target_organism",
+    "technique",
+    "text_value",
+    "transform_chain",
+    "unit",
+    "units_raw",
+    "value",
+    "value_published_nm",
+    "value_raw",
+    "value_reconstructed_nm"
+  ],
+  "content_sha256": "778f687048d30ee038de412f90a4d664bd3284be3285540353e5f7806484ecb0",
+  "created_at": "2026-12-17T19:03:36+00:00",
+  "dataset_id": "cns_chembl_candidate_20261218",
+  "dataset_status": "CANDIDATE_NOT_QUALIFIED_FOR_TRAINING",
+  "dataset_version": "cns-candidate-1.1.0",
+  "extraction": {
+    "converter": "np_core.data.chembl.activity_to_evidence + evidence_to_frame",
+    "endpoint_filter": "none: every endpoint the conversion path accepts is retained",
+    "per_target_limit": null,
+    "schema_version": "cns-candidate-1.1.0",
+    "semantic_fields": [
+      "source_action_type",
+      "target_family",
+      "assay_modality",
+      "functional_effect"
+    ],
+    "semantic_vocabulary": "npn-g2-g3-1.0",
+    "target_registry": {
+      "mapped_chembl_targets": 139,
+      "path": "data/targets/cns_targets.json",
+      "targets": 147,
+      "version": "cns-targets-v1"
+    },
+    "transformation_version": "cns-transform-1.2.0",
+    "version": "chembl-activities-cache-v2"
+  },
+  "notes": [
+    "This is a CANDIDATE. It is not qualified for model training.",
+    "No label column is produced: the pharmacological meaning of an inactivity annotation is unresolved (see docs/governance/DATA_SEMANTICS_AND_QUALIFICATION.md section 7).",
+    "Rows whose measurement was quarantined are preserved with measurement_present=False rather than discarded, because their annotation is source evidence."
+  ],
+  "population": {
+    "columns": 49,
+    "disposition_counts": {
+      "CANDIDATE_ELIGIBLE_FOR_FURTHER_REVIEW": 323913,
+      "QUARANTINED_UNRESOLVED_SEMANTICS": 224914
+    },
+    "dtype_coercions": {
+      "pchembl_value": "object -> numeric"
+    },
+    "rows_total": 548827,
+    "rows_with_measurement": 468552,
+    "rows_without_measurement": 80275,
+    "schema_version": "cns-candidate-1.1.0",
+    "semantic_coverage": {
+      "assay_modality": 548827,
+      "functional_effect": 82805,
+      "source_action_type": 43050,
+      "target_family": 548827
+    }
+  },
+  "schema_version": "cns-candidate-1.1.0",
+  "semantic_contract_version": "cns-semantics-1.2.0",
+  "source_snapshot": {
+    "cache_manifest": "data/source_snapshots/chembl_snapshot_20261201T075425Z.cache_manifest.json",
+    "content_sha256": "2f0e0cf3349c50d9d12ce531ff07d309fe4ecb719edca5e3c069f5af97f85762",
+    "files": 634,
+    "files_used": 634,
+    "kind": "frozen-chembl-cache",
+    "note": "the cache is the frozen source this build read. It is git-ignored, so a clean clone cannot reproduce this build without the same cache; its content identity is anchored by the tracked cache manifest.",
+    "path": "data/cache/chembl_activities",
+    "verified_on_read": true
+  },
+  "transformation_version": "cns-transform-1.2.0"
+}

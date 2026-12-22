@@ -1,0 +1,1368 @@
+{
+ "evaluation_tag": "v6",
+ "n_pairs": 20000,
+ "n_positives": 10000,
+ "config": {
+  "max_targets": 40,
+  "per_target": 250,
+  "negatives": "property_matched",
+  "seed": 20260101
+ },
+ "splits": {
+  "scaffold": {
+   "sizes": {
+    "train": 14102,
+    "valid": 1841,
+    "test": 4057
+   },
+   "manifest_hash": "3de8347b5be2c0ac",
+   "legacy_audit_fatal": 0,
+   "legacy_audit_checks": [
+    {
+     "check": "publication_shared",
+     "severity": "warning",
+     "message": "478 publication(s) contribute rows to both train and test; the test rows are not independent evidence for those publications",
+     "count": 478,
+     "examples": [
+      "CHEMBL1123230",
+      "CHEMBL1123456",
+      "CHEMBL1124535",
+      "CHEMBL1124650",
+      "CHEMBL1124669",
+      "CHEMBL1124682",
+      "CHEMBL1124889",
+      "CHEMBL1125093",
+      "CHEMBL1125408",
+      "CHEMBL1125532"
+     ]
+    }
+   ],
+   "structure": {
+    "split_kind": "scaffold",
+    "n_train": 14102,
+    "n_test": 4057,
+    "worst_identity_leaked": null,
+    "leaks": {},
+    "notes": [],
+    "exact_duplicate_test_rows": 0,
+    "exact_duplicate_fraction": 0.0,
+    "stereoisomer_test_rows": 0,
+    "stereoisomer_fraction": 0.0
+   },
+   "publications_shared": [
+    {
+     "replication_group": "CHEMBL1201862",
+     "n_train_rows": 875,
+     "n_test_rows": 244
+    },
+    {
+     "replication_group": "CHEMBL5726798",
+     "n_train_rows": 163,
+     "n_test_rows": 54
+    },
+    {
+     "replication_group": "CHEMBL5725470",
+     "n_train_rows": 83,
+     "n_test_rows": 40
+    },
+    {
+     "replication_group": "CHEMBL1137732|CHEMBL1144677",
+     "n_train_rows": 8,
+     "n_test_rows": 26
+    },
+    {
+     "replication_group": "CHEMBL1133729",
+     "n_train_rows": 2,
+     "n_test_rows": 20
+    },
+    {
+     "replication_group": "CHEMBL1136812",
+     "n_train_rows": 2,
+     "n_test_rows": 20
+    },
+    {
+     "replication_group": "CHEMBL1143438",
+     "n_train_rows": 2,
+     "n_test_rows": 17
+    },
+    {
+     "replication_group": "CHEMBL5727901",
+     "n_train_rows": 33,
+     "n_test_rows": 15
+    },
+    {
+     "replication_group": "CHEMBL1909601",
+     "n_train_rows": 6,
+     "n_test_rows": 14
+    },
+    {
+     "replication_group": "CHEMBL1132981",
+     "n_train_rows": 9,
+     "n_test_rows": 13
+    },
+    {
+     "replication_group": "CHEMBL1131441",
+     "n_train_rows": 5,
+     "n_test_rows": 13
+    },
+    {
+     "replication_group": "CHEMBL1131023",
+     "n_train_rows": 1,
+     "n_test_rows": 12
+    },
+    {
+     "replication_group": "CHEMBL1144473",
+     "n_train_rows": 2,
+     "n_test_rows": 12
+    },
+    {
+     "replication_group": "CHEMBL5727627",
+     "n_train_rows": 108,
+     "n_test_rows": 11
+    },
+    {
+     "replication_group": "CHEMBL1152232",
+     "n_train_rows": 18,
+     "n_test_rows": 11
+    },
+    {
+     "replication_group": "CHEMBL1149209",
+     "n_train_rows": 4,
+     "n_test_rows": 11
+    },
+    {
+     "replication_group": "CHEMBL1128739",
+     "n_train_rows": 4,
+     "n_test_rows": 11
+    },
+    {
+     "replication_group": "CHEMBL1144968",
+     "n_train_rows": 4,
+     "n_test_rows": 11
+    },
+    {
+     "replication_group": "CHEMBL1146808",
+     "n_train_rows": 12,
+     "n_test_rows": 10
+    },
+    {
+     "replication_group": "CHEMBL1135318",
+     "n_train_rows": 8,
+     "n_test_rows": 10
+    }
+   ],
+   "n_publications_shared": 477,
+   "targets_in_both": [
+    {
+     "target_id": "TGT_HTR7_HUMAN",
+     "family": "gpcr",
+     "n_train_rows": 313,
+     "n_test_rows": 138
+    },
+    {
+     "target_id": "TGT_CHRM3_HUMAN",
+     "family": "gpcr",
+     "n_train_rows": 340,
+     "n_test_rows": 130
+    },
+    {
+     "target_id": "TGT_BCHE_HUMAN",
+     "family": "enzyme",
+     "n_train_rows": 335,
+     "n_test_rows": 126
+    },
+    {
+     "target_id": "TGT_HRH1_HUMAN",
+     "family": "gpcr",
+     "n_train_rows": 329,
+     "n_test_rows": 123
+    },
+    {
+     "target_id": "TGT_GRIN2B_HUMAN",
+     "family": "ion_channel",
+     "n_train_rows": 342,
+     "n_test_rows": 119
+    },
+    {
+     "target_id": "TGT_ADRA1D_HUMAN",
+     "family": "gpcr",
+     "n_train_rows": 348,
+     "n_test_rows": 118
+    },
+    {
+     "target_id": "TGT_HTR1D_HUMAN",
+     "family": "gpcr",
+     "n_train_rows": 346,
+     "n_test_rows": 118
+    },
+    {
+     "target_id": "TGT_HTR2A_HUMAN",
+     "family": "gpcr",
+     "n_train_rows": 343,
+     "n_test_rows": 117
+    },
+    {
+     "target_id": "TGT_ADRA1A_HUMAN",
+     "family": "gpcr",
+     "n_train_rows": 347,
+     "n_test_rows": 116
+    },
+    {
+     "target_id": "TGT_PDE4A_HUMAN",
+     "family": "enzyme",
+     "n_train_rows": 351,
+     "n_test_rows": 116
+    },
+    {
+     "target_id": "TGT_SCN8A_HUMAN",
+     "family": "ion_channel",
+     "n_train_rows": 359,
+     "n_test_rows": 112
+    },
+    {
+     "target_id": "TGT_HRH3_HUMAN",
+     "family": "gpcr",
+     "n_train_rows": 340,
+     "n_test_rows": 111
+    },
+    {
+     "target_id": "TGT_NTRK2_HUMAN",
+     "family": "kinase",
+     "n_train_rows": 352,
+     "n_test_rows": 106
+    },
+    {
+     "target_id": "TGT_OPRK1_HUMAN",
+     "family": "gpcr",
+     "n_train_rows": 340,
+     "n_test_rows": 106
+    },
+    {
+     "target_id": "TGT_SLC5A7_HUMAN",
+     "family": "transporter",
+     "n_train_rows": 341,
+     "n_test_rows": 103
+    },
+    {
+     "target_id": "TGT_PDE4B_HUMAN",
+     "family": "enzyme",
+     "n_train_rows": 346,
+     "n_test_rows": 102
+    },
+    {
+     "target_id": "TGT_CHRM2_HUMAN",
+     "family": "gpcr",
+     "n_train_rows": 360,
+     "n_test_rows": 101
+    },
+    {
+     "target_id": "TGT_P2RX7_HUMAN",
+     "family": "ion_channel",
+     "n_train_rows": 347,
+     "n_test_rows": 101
+    },
+    {
+     "target_id": "TGT_ACHE_HUMAN",
+     "family": "enzyme",
+     "n_train_rows": 360,
+     "n_test_rows": 100
+    },
+    {
+     "target_id": "TGT_MTNR1A_HUMAN",
+     "family": "gpcr",
+     "n_train_rows": 334,
+     "n_test_rows": 100
+    }
+   ],
+   "n_targets_in_both": 40,
+   "homology": {
+    "available": true,
+    "n_unseen_test_targets": 0,
+    "n_unseen_sharing_a_subfamily_with_train": 0,
+    "families_in_both": [
+     "enzyme",
+     "gpcr",
+     "ion_channel",
+     "kinase",
+     "transporter"
+    ],
+    "subfamilies_in_both": [
+     "adenosine",
+     "adrenergic",
+     "cannabinoid",
+     "cav",
+     "cholinesterase",
+     "dopamine",
+     "histamine",
+     "ionotropic_glutamate",
+     "ligand_gated_cys_loop",
+     "melatonin",
+     "muscarinic",
+     "nav",
+     "opioid",
+     "orexin",
+     "other_channel",
+     "other_transporter",
+     "phosphodiesterase",
+     "serotonin",
+     "solute_carrier_6",
+     "trace_amine",
+     "trk"
+    ],
+    "note": "an unseen target that shares a subfamily with a training target is an interpolation within a protein family, not cross-family generalisation"
+   }
+  },
+  "drug_cold": {
+   "sizes": {
+    "train": 13954,
+    "valid": 2012,
+    "test": 4034
+   },
+   "manifest_hash": "12121185045d2007",
+   "legacy_audit_fatal": 0,
+   "legacy_audit_checks": [
+    {
+     "check": "publication_shared",
+     "severity": "warning",
+     "message": "671 publication(s) contribute rows to both train and test; the test rows are not independent evidence for those publications",
+     "count": 671,
+     "examples": [
+      "CHEMBL1123431",
+      "CHEMBL1123456",
+      "CHEMBL1123982",
+      "CHEMBL1124535",
+      "CHEMBL1124650",
+      "CHEMBL1124669",
+      "CHEMBL1124934",
+      "CHEMBL1125093",
+      "CHEMBL1125335",
+      "CHEMBL1125426"
+     ]
+    }
+   ],
+   "structure": {
+    "split_kind": "drug_cold",
+    "n_train": 13954,
+    "n_test": 4034,
+    "worst_identity_leaked": "skeleton_key",
+    "leaks": {
+     "skeleton_key": [
+      {
+       "identity": "BDPXTGHWVMUJCT",
+       "n_train_rows": 1,
+       "n_test_rows": 9,
+       "n_test_rows_affected": 9,
+       "examples": [
+        "BDPXTGHWVMUJCT"
+       ]
+      },
+      {
+       "identity": "CCOQWVUQXNRKKP",
+       "n_train_rows": 2,
+       "n_test_rows": 6,
+       "n_test_rows_affected": 6,
+       "examples": [
+        "CCOQWVUQXNRKKP"
+       ]
+      },
+      {
+       "identity": "WNVDDMMDUVNDAO",
+       "n_train_rows": 1,
+       "n_test_rows": 4,
+       "n_test_rows_affected": 4,
+       "examples": [
+        "WNVDDMMDUVNDAO"
+       ]
+      },
+      {
+       "identity": "DCDBUDNURLZBED",
+       "n_train_rows": 2,
+       "n_test_rows": 4,
+       "n_test_rows_affected": 4,
+       "examples": [
+        "DCDBUDNURLZBED"
+       ]
+      },
+      {
+       "identity": "BOQXUEKBVIXPKQ",
+       "n_train_rows": 3,
+       "n_test_rows": 3,
+       "n_test_rows_affected": 3,
+       "examples": [
+        "BOQXUEKBVIXPKQ"
+       ]
+      },
+      {
+       "identity": "CWAZQSMXHLXXQI",
+       "n_train_rows": 6,
+       "n_test_rows": 3,
+       "n_test_rows_affected": 3,
+       "examples": [
+        "CWAZQSMXHLXXQI"
+       ]
+      },
+      {
+       "identity": "HJORMJIFDVBMOB",
+       "n_train_rows": 3,
+       "n_test_rows": 3,
+       "n_test_rows_affected": 3,
+       "examples": [
+        "HJORMJIFDVBMOB"
+       ]
+      },
+      {
+       "identity": "CTHPLXSKXVTVMI",
+       "n_train_rows": 2,
+       "n_test_rows": 3,
+       "n_test_rows_affected": 3,
+       "examples": [
+        "CTHPLXSKXVTVMI"
+       ]
+      },
+      {
+       "identity": "FXAMBWMILDAFOW",
+       "n_train_rows": 4,
+       "n_test_rows": 3,
+       "n_test_rows_affected": 3,
+       "examples": [
+        "FXAMBWMILDAFOW"
+       ]
+      },
+      {
+       "identity": "ZDZWIQDJFWTDAM",
+       "n_train_rows": 1,
+       "n_test_rows": 3,
+       "n_test_rows_affected": 3,
+       "examples": [
+        "ZDZWIQDJFWTDAM"
+       ]
+      }
+     ],
+     "tautomer": [
+      {
+       "identity": "CCn1c(O)c2n(c1=O)[C@H](c1ccc(Cl)cc1Cl)c1[nH]c3ccccc3c1C2",
+       "n_train_rows": 1,
+       "n_test_rows": 2,
+       "n_test_rows_affected": 2,
+       "examples": [
+        "CCn1c(O)c2n(c1=O)[C@H](c1ccc(Cl)cc1Cl)c1[nH]c3ccccc3c1C2"
+       ]
+      },
+      {
+       "identity": "CC[C@H](C)C(NC(=O)C(CC(C)C)NC(=O)C(NC(=O)C(N)CCSC)[C@@H](C)O)C(=O)NC(C)C(=O)NC(C)C(=O)NC(C)C(=O)NC(Cc1c[nH]cn1)C(=O)NC(CC(N)=O)C(=O)NCC(=O)NC(CO)C(=O)NC(C)C(=O)NC(CCC(N)=O)C(=O)NC(CC(C)C)C(=O)NC(CC(C)C)C(=O)NC(CCCN=C(N)N)C(=O)NC(CCC(N)=O)C(=O)NC(CC(C)C)C(=O)NC(CCCN=C(N)N)C(=O)NCC(=O)NC(CCC(N)=O)C(=O)NC(CC(C)C)C(=O)NCC(=O)N1CCCC1C(=O)N1CCCC1C(=O)NCC(=O)NC(CO)C(=O)N[C@@H](CCCN=C(N)N)C(N)=O",
+       "n_train_rows": 2,
+       "n_test_rows": 2,
+       "n_test_rows_affected": 2,
+       "examples": [
+        "CC[C@H](C)C(NC(=O)C(CC(C)C)NC(=O)C(NC(=O)C(N)CCSC)[C@@H](C)O)C(=O)NC(C)C(=O)NC(C)C(=O)NC(C)C(=O)NC(Cc1c[nH]cn1)C(=O)NC(CC(N)=O)C(=O)NCC(=O)NC(CO)C(=O)NC(C)C(=O)NC(CCC(N)=O)C(=O)NC(CC(C)C)C(=O)NC(CC(C)C)C(=O)NC(CCCN=C(N)N)C(=O)NC(CCC(N)=O)C(=O)NC(CC(C)C)C(=O)NC(CCCN=C(N)N)C(=O)NCC(=O)NC(CCC(N)=O)C(=O)NC(CC(C)C)C(=O)NCC(=O)N1CCCC1C(=O)N1CCCC1C(=O)NCC(=O)NC(CO)C(=O)N[C@@H](CCCN=C(N)N)C(N)=O"
+       ]
+      },
+      {
+       "identity": "COc1cc2c(cc1OC)CN(C(=O)C(Cc1ccccc1)NC(=O)c1cc(Cl)cc(Cl)c1)CC2",
+       "n_train_rows": 2,
+       "n_test_rows": 2,
+       "n_test_rows_affected": 2,
+       "examples": [
+        "COc1cc2c(cc1OC)CN(C(=O)C(Cc1ccccc1)NC(=O)c1cc(Cl)cc(Cl)c1)CC2"
+       ]
+      },
+      {
+       "identity": "COC(=O)C1CCC[C@@H](CN2CCCC2)N1C(=O)Cc1ccc(Cl)c(Cl)c1",
+       "n_train_rows": 1,
+       "n_test_rows": 1,
+       "n_test_rows_affected": 1,
+       "examples": [
+        "COC(=O)C1CCC[C@@H](CN2CCCC2)N1C(=O)Cc1ccc(Cl)c(Cl)c1"
+       ]
+      },
+      {
+       "identity": "Cc1nccn1CC1CCc2c(c3ccccc3n2C)C1=O",
+       "n_train_rows": 1,
+       "n_test_rows": 1,
+       "n_test_rows_affected": 1,
+       "examples": [
+        "Cc1nccn1CC1CCc2c(c3ccccc3n2C)C1=O"
+       ]
+      },
+      {
+       "identity": "CCC(=NOC)c1ccccc1NCC1=NCCN1",
+       "n_train_rows": 2,
+       "n_test_rows": 1,
+       "n_test_rows_affected": 1,
+       "examples": [
+        "CCC(=NOC)c1ccccc1NCC1=NCCN1"
+       ]
+      },
+      {
+       "identity": "Fc1ccc(CC2CCN(CC=Cc3ccc4[nH]ncc4c3)CC2)cc1",
+       "n_train_rows": 2,
+       "n_test_rows": 1,
+       "n_test_rows_affected": 1,
+       "examples": [
+        "Fc1ccc(CC2CCN(CC=Cc3ccc4[nH]ncc4c3)CC2)cc1"
+       ]
+      },
+      {
+       "identity": "CCCCCC(=O)c1ccc(OCCCN2CCN(C(=O)C(N)C(C)C)CC2)cc1",
+       "n_train_rows": 1,
+       "n_test_rows": 1,
+       "n_test_rows_affected": 1,
+       "examples": [
+        "CCCCCC(=O)c1ccc(OCCCN2CCN(C(=O)C(N)C(C)C)CC2)cc1"
+       ]
+      },
+      {
+       "identity": "CCCCCC(=O)c1ccc(OCCCN2CCN(C(=O)C(N)CC(C)C)CC2)cc1",
+       "n_train_rows": 1,
+       "n_test_rows": 1,
+       "n_test_rows_affected": 1,
+       "examples": [
+        "CCCCCC(=O)c1ccc(OCCCN2CCN(C(=O)C(N)CC(C)C)CC2)cc1"
+       ]
+      },
+      {
+       "identity": "COc1cc2c(c(Cl)c1Cl)C(=O)C(CCN(C)C(C)C(=O)O)(c1ccccc1)C2=O",
+       "n_train_rows": 1,
+       "n_test_rows": 1,
+       "n_test_rows_affected": 1,
+       "examples": [
+        "COc1cc2c(c(Cl)c1Cl)C(=O)C(CCN(C)C(C)C(=O)O)(c1ccccc1)C2=O"
+       ]
+      }
+     ]
+    },
+    "notes": [
+     "stereoisomers (shared InChIKey skeleton, different full key) appear on both sides: enantiomer-specific claims cannot be supported by this split",
+     "tautomeric forms of one compound appear on both sides"
+    ],
+    "exact_duplicate_test_rows": 0,
+    "exact_duplicate_fraction": 0.0,
+    "stereoisomer_test_rows": 41,
+    "stereoisomer_fraction": 0.0102
+   },
+   "publications_shared": [
+    {
+     "replication_group": "CHEMBL1201862",
+     "n_train_rows": 863,
+     "n_test_rows": 233
+    },
+    {
+     "replication_group": "CHEMBL5726798",
+     "n_train_rows": 159,
+     "n_test_rows": 43
+    },
+    {
+     "replication_group": "CHEMBL5727627",
+     "n_train_rows": 89,
+     "n_test_rows": 27
+    },
+    {
+     "replication_group": "CHEMBL5725470",
+     "n_train_rows": 79,
+     "n_test_rows": 27
+    },
+    {
+     "replication_group": "CHEMBL5727901",
+     "n_train_rows": 33,
+     "n_test_rows": 19
+    },
+    {
+     "replication_group": "CHEMBL1136016",
+     "n_train_rows": 42,
+     "n_test_rows": 17
+    },
+    {
+     "replication_group": "CHEMBL5728833",
+     "n_train_rows": 88,
+     "n_test_rows": 17
+    },
+    {
+     "replication_group": "CHEMBL1134077",
+     "n_train_rows": 22,
+     "n_test_rows": 15
+    },
+    {
+     "replication_group": "CHEMBL1255195",
+     "n_train_rows": 5,
+     "n_test_rows": 15
+    },
+    {
+     "replication_group": "CHEMBL1148292",
+     "n_train_rows": 60,
+     "n_test_rows": 13
+    },
+    {
+     "replication_group": "CHEMBL1140924",
+     "n_train_rows": 25,
+     "n_test_rows": 12
+    },
+    {
+     "replication_group": "CHEMBL1134050",
+     "n_train_rows": 10,
+     "n_test_rows": 12
+    },
+    {
+     "replication_group": "CHEMBL1132477",
+     "n_train_rows": 8,
+     "n_test_rows": 10
+    },
+    {
+     "replication_group": "CHEMBL5727553",
+     "n_train_rows": 34,
+     "n_test_rows": 10
+    },
+    {
+     "replication_group": "CHEMBL1148480",
+     "n_train_rows": 37,
+     "n_test_rows": 10
+    },
+    {
+     "replication_group": "CHEMBL1137156|CHEMBL1140924",
+     "n_train_rows": 4,
+     "n_test_rows": 10
+    },
+    {
+     "replication_group": "CHEMBL1145783",
+     "n_train_rows": 15,
+     "n_test_rows": 10
+    },
+    {
+     "replication_group": "CHEMBL1914403",
+     "n_train_rows": 18,
+     "n_test_rows": 10
+    },
+    {
+     "replication_group": "CHEMBL1148382",
+     "n_train_rows": 10,
+     "n_test_rows": 9
+    },
+    {
+     "replication_group": "CHEMBL1148617",
+     "n_train_rows": 36,
+     "n_test_rows": 9
+    }
+   ],
+   "n_publications_shared": 670,
+   "targets_in_both": [
+    {
+     "target_id": "TGT_ACHE_HUMAN",
+     "family": "enzyme",
+     "n_train_rows": 338,
+     "n_test_rows": 116
+    },
+    {
+     "target_id": "TGT_ADORA1_HUMAN",
+     "family": "gpcr",
+     "n_train_rows": 328,
+     "n_test_rows": 115
+    },
+    {
+     "target_id": "TGT_HCRTR1_HUMAN",
+     "family": "gpcr",
+     "n_train_rows": 348,
+     "n_test_rows": 114
+    },
+    {
+     "target_id": "TGT_HRH1_HUMAN",
+     "family": "gpcr",
+     "n_train_rows": 344,
+     "n_test_rows": 111
+    },
+    {
+     "target_id": "TGT_PDE4B_HUMAN",
+     "family": "enzyme",
+     "n_train_rows": 339,
+     "n_test_rows": 110
+    },
+    {
+     "target_id": "TGT_HTR2B_HUMAN",
+     "family": "gpcr",
+     "n_train_rows": 339,
+     "n_test_rows": 109
+    },
+    {
+     "target_id": "TGT_TAAR1_HUMAN",
+     "family": "gpcr",
+     "n_train_rows": 342,
+     "n_test_rows": 109
+    },
+    {
+     "target_id": "TGT_HTR1D_HUMAN",
+     "family": "gpcr",
+     "n_train_rows": 351,
+     "n_test_rows": 108
+    },
+    {
+     "target_id": "TGT_HTR2A_HUMAN",
+     "family": "gpcr",
+     "n_train_rows": 337,
+     "n_test_rows": 107
+    },
+    {
+     "target_id": "TGT_GRIN2B_HUMAN",
+     "family": "ion_channel",
+     "n_train_rows": 348,
+     "n_test_rows": 106
+    },
+    {
+     "target_id": "TGT_NTRK1_HUMAN",
+     "family": "kinase",
+     "n_train_rows": 332,
+     "n_test_rows": 106
+    },
+    {
+     "target_id": "TGT_BCHE_HUMAN",
+     "family": "enzyme",
+     "n_train_rows": 350,
+     "n_test_rows": 105
+    },
+    {
+     "target_id": "TGT_HCRTR2_HUMAN",
+     "family": "gpcr",
+     "n_train_rows": 348,
+     "n_test_rows": 105
+    },
+    {
+     "target_id": "TGT_OPRK1_HUMAN",
+     "family": "gpcr",
+     "n_train_rows": 354,
+     "n_test_rows": 105
+    },
+    {
+     "target_id": "TGT_ADRB3_HUMAN",
+     "family": "gpcr",
+     "n_train_rows": 355,
+     "n_test_rows": 104
+    },
+    {
+     "target_id": "TGT_SLC6A2_HUMAN",
+     "family": "transporter",
+     "n_train_rows": 352,
+     "n_test_rows": 104
+    },
+    {
+     "target_id": "TGT_CACNA2D1_HUMAN",
+     "family": "ion_channel",
+     "n_train_rows": 340,
+     "n_test_rows": 102
+    },
+    {
+     "target_id": "TGT_GPR55_HUMAN",
+     "family": "gpcr",
+     "n_train_rows": 352,
+     "n_test_rows": 102
+    },
+    {
+     "target_id": "TGT_ADRA1D_HUMAN",
+     "family": "gpcr",
+     "n_train_rows": 354,
+     "n_test_rows": 101
+    },
+    {
+     "target_id": "TGT_CHRM3_HUMAN",
+     "family": "gpcr",
+     "n_train_rows": 344,
+     "n_test_rows": 101
+    }
+   ],
+   "n_targets_in_both": 40,
+   "homology": {
+    "available": true,
+    "n_unseen_test_targets": 0,
+    "n_unseen_sharing_a_subfamily_with_train": 0,
+    "families_in_both": [
+     "enzyme",
+     "gpcr",
+     "ion_channel",
+     "kinase",
+     "transporter"
+    ],
+    "subfamilies_in_both": [
+     "adenosine",
+     "adrenergic",
+     "cannabinoid",
+     "cav",
+     "cholinesterase",
+     "dopamine",
+     "histamine",
+     "ionotropic_glutamate",
+     "ligand_gated_cys_loop",
+     "melatonin",
+     "muscarinic",
+     "nav",
+     "opioid",
+     "orexin",
+     "other_channel",
+     "other_transporter",
+     "phosphodiesterase",
+     "serotonin",
+     "solute_carrier_6",
+     "trace_amine",
+     "trk"
+    ],
+    "note": "an unseen target that shares a subfamily with a training target is an interpolation within a protein family, not cross-family generalisation"
+   }
+  },
+  "target_cold": {
+   "sizes": {
+    "train": 14000,
+    "valid": 2000,
+    "test": 4000
+   },
+   "manifest_hash": "0f8bc371fb1a0c3d",
+   "legacy_audit_fatal": 0,
+   "legacy_audit_checks": [
+    {
+     "check": "publication_shared",
+     "severity": "warning",
+     "message": "60 publication(s) contribute rows to both train and test; the test rows are not independent evidence for those publications",
+     "count": 60,
+     "examples": [
+      "CHEMBL1131149",
+      "CHEMBL1131324",
+      "CHEMBL1131441",
+      "CHEMBL1131479",
+      "CHEMBL1131838",
+      "CHEMBL1131962",
+      "CHEMBL1132981",
+      "CHEMBL1132981|CHEMBL1135905",
+      "CHEMBL1133118",
+      "CHEMBL1133118|CHEMBL1134562|CHEMBL1136016"
+     ]
+    }
+   ],
+   "structure": {
+    "split_kind": "target_cold",
+    "n_train": 14000,
+    "n_test": 4000,
+    "worst_identity_leaked": "exact_inchikey",
+    "leaks": {
+     "exact_inchikey": [
+      {
+       "identity": "ISVRFRJMIDSUOC-INIZCTEOSA-N",
+       "n_train_rows": 2,
+       "n_test_rows": 5,
+       "n_test_rows_affected": 5,
+       "examples": [
+        "ISVRFRJMIDSUOC-INIZCTEOSA-N"
+       ]
+      },
+      {
+       "identity": "DUKNIHFTDAXJON-RCZCSUKSSA-N",
+       "n_train_rows": 1,
+       "n_test_rows": 4,
+       "n_test_rows_affected": 4,
+       "examples": [
+        "DUKNIHFTDAXJON-RCZCSUKSSA-N"
+       ]
+      },
+      {
+       "identity": "BTSCZNWXJQSJIE-UHFFFAOYSA-N",
+       "n_train_rows": 2,
+       "n_test_rows": 4,
+       "n_test_rows_affected": 4,
+       "examples": [
+        "BTSCZNWXJQSJIE-UHFFFAOYSA-N"
+       ]
+      },
+      {
+       "identity": "DVALOPXWVWHIHY-GOSISDBHSA-N",
+       "n_train_rows": 1,
+       "n_test_rows": 4,
+       "n_test_rows_affected": 4,
+       "examples": [
+        "DVALOPXWVWHIHY-GOSISDBHSA-N"
+       ]
+      },
+      {
+       "identity": "DVALOPXWVWHIHY-SFHVURJKSA-N",
+       "n_train_rows": 1,
+       "n_test_rows": 4,
+       "n_test_rows_affected": 4,
+       "examples": [
+        "DVALOPXWVWHIHY-SFHVURJKSA-N"
+       ]
+      },
+      {
+       "identity": "DUKNIHFTDAXJON-MUIJYRPGSA-N",
+       "n_train_rows": 1,
+       "n_test_rows": 4,
+       "n_test_rows_affected": 4,
+       "examples": [
+        "DUKNIHFTDAXJON-MUIJYRPGSA-N"
+       ]
+      },
+      {
+       "identity": "DUKNIHFTDAXJON-ORPLUIKVSA-N",
+       "n_train_rows": 1,
+       "n_test_rows": 4,
+       "n_test_rows_affected": 4,
+       "examples": [
+        "DUKNIHFTDAXJON-ORPLUIKVSA-N"
+       ]
+      },
+      {
+       "identity": "ILTMQKYWOPLCSC-UHFFFAOYSA-N",
+       "n_train_rows": 1,
+       "n_test_rows": 3,
+       "n_test_rows_affected": 3,
+       "examples": [
+        "ILTMQKYWOPLCSC-UHFFFAOYSA-N"
+       ]
+      },
+      {
+       "identity": "FKHBXKAEVUTBRK-UHFFFAOYSA-N",
+       "n_train_rows": 4,
+       "n_test_rows": 3,
+       "n_test_rows_affected": 3,
+       "examples": [
+        "FKHBXKAEVUTBRK-UHFFFAOYSA-N"
+       ]
+      },
+      {
+       "identity": "ATQMRMGXINTJHV-UHFFFAOYSA-N",
+       "n_train_rows": 1,
+       "n_test_rows": 3,
+       "n_test_rows_affected": 3,
+       "examples": [
+        "ATQMRMGXINTJHV-UHFFFAOYSA-N"
+       ]
+      }
+     ],
+     "skeleton_key": [
+      {
+       "identity": "DUKNIHFTDAXJON",
+       "n_train_rows": 3,
+       "n_test_rows": 12,
+       "n_test_rows_affected": 12,
+       "examples": [
+        "DUKNIHFTDAXJON"
+       ]
+      },
+      {
+       "identity": "DVALOPXWVWHIHY",
+       "n_train_rows": 2,
+       "n_test_rows": 8,
+       "n_test_rows_affected": 8,
+       "examples": [
+        "DVALOPXWVWHIHY"
+       ]
+      },
+      {
+       "identity": "BTSCZNWXJQSJIE",
+       "n_train_rows": 2,
+       "n_test_rows": 6,
+       "n_test_rows_affected": 6,
+       "examples": [
+        "BTSCZNWXJQSJIE"
+       ]
+      },
+      {
+       "identity": "CWAZQSMXHLXXQI",
+       "n_train_rows": 3,
+       "n_test_rows": 6,
+       "n_test_rows_affected": 6,
+       "examples": [
+        "CWAZQSMXHLXXQI"
+       ]
+      },
+      {
+       "identity": "ISVRFRJMIDSUOC",
+       "n_train_rows": 4,
+       "n_test_rows": 5,
+       "n_test_rows_affected": 5,
+       "examples": [
+        "ISVRFRJMIDSUOC"
+       ]
+      },
+      {
+       "identity": "DKGZKTPJOSAWFA",
+       "n_train_rows": 1,
+       "n_test_rows": 3,
+       "n_test_rows_affected": 3,
+       "examples": [
+        "DKGZKTPJOSAWFA"
+       ]
+      },
+      {
+       "identity": "GEDGEGJCGBTAON",
+       "n_train_rows": 1,
+       "n_test_rows": 3,
+       "n_test_rows_affected": 3,
+       "examples": [
+        "GEDGEGJCGBTAON"
+       ]
+      },
+      {
+       "identity": "ILTMQKYWOPLCSC",
+       "n_train_rows": 1,
+       "n_test_rows": 3,
+       "n_test_rows_affected": 3,
+       "examples": [
+        "ILTMQKYWOPLCSC"
+       ]
+      },
+      {
+       "identity": "AGVNHDNTFYHZNL",
+       "n_train_rows": 1,
+       "n_test_rows": 3,
+       "n_test_rows_affected": 3,
+       "examples": [
+        "AGVNHDNTFYHZNL"
+       ]
+      },
+      {
+       "identity": "SVXFDINGBNILGI",
+       "n_train_rows": 1,
+       "n_test_rows": 3,
+       "n_test_rows_affected": 3,
+       "examples": [
+        "SVXFDINGBNILGI"
+       ]
+      }
+     ],
+     "desalted_smiles": [
+      {
+       "identity": "COc1ccc([C@@H](C)Cn2cc[nH]/c2=N\\C#N)cc1OC1Cc2ccccc2C1",
+       "n_train_rows": 2,
+       "n_test_rows": 5,
+       "n_test_rows_affected": 5,
+       "examples": [
+        "COc1ccc([C@@H](C)Cn2cc[nH]/c2=N\\C#N)cc1OC1Cc2ccccc2C1"
+       ]
+      },
+      {
+       "identity": "C[C@@H]1C[C@@H](C)N1C(=O)[C@@H]1C=C2c3cccc4[nH]cc(c34)CC2N(C)C1",
+       "n_train_rows": 1,
+       "n_test_rows": 4,
+       "n_test_rows_affected": 4,
+       "examples": [
+        "C[C@@H]1C[C@@H](C)N1C(=O)[C@@H]1C=C2c3cccc4[nH]cc(c34)CC2N(C)C1"
+       ]
+      },
+      {
+       "identity": "C[C@@H]1C[C@H](C)N1C(=O)[C@@H]1C=C2c3cccc4[nH]cc(c34)CC2N(C)C1",
+       "n_train_rows": 1,
+       "n_test_rows": 4,
+       "n_test_rows_affected": 4,
+       "examples": [
+        "C[C@@H]1C[C@H](C)N1C(=O)[C@@H]1C=C2c3cccc4[nH]cc(c34)CC2N(C)C1"
+       ]
+      },
+      {
+       "identity": "CN(C)CC1CC2c3ccccc3Cc3ccccc3N2O1",
+       "n_train_rows": 2,
+       "n_test_rows": 4,
+       "n_test_rows_affected": 4,
+       "examples": [
+        "CN(C)CC1CC2c3ccccc3Cc3ccccc3N2O1"
+       ]
+      },
+      {
+       "identity": "COc1ccc(NS(=O)(=O)c2sc3ccc(Cl)cc3c2C)cc1N1CCN2CCC[C@@H]2C1",
+       "n_train_rows": 1,
+       "n_test_rows": 4,
+       "n_test_rows_affected": 4,
+       "examples": [
+        "COc1ccc(NS(=O)(=O)c2sc3ccc(Cl)cc3c2C)cc1N1CCN2CCC[C@@H]2C1"
+       ]
+      },
+      {
+       "identity": "C[C@H]1C[C@H](C)N1C(=O)[C@@H]1C=C2c3cccc4[nH]cc(c34)CC2N(C)C1",
+       "n_train_rows": 1,
+       "n_test_rows": 4,
+       "n_test_rows_affected": 4,
+       "examples": [
+        "C[C@H]1C[C@H](C)N1C(=O)[C@@H]1C=C2c3cccc4[nH]cc(c34)CC2N(C)C1"
+       ]
+      },
+      {
+       "identity": "COc1ccc(NS(=O)(=O)c2sc3ccc(Cl)cc3c2C)cc1N1CCN2CCC[C@H]2C1",
+       "n_train_rows": 1,
+       "n_test_rows": 4,
+       "n_test_rows_affected": 4,
+       "examples": [
+        "COc1ccc(NS(=O)(=O)c2sc3ccc(Cl)cc3c2C)cc1N1CCN2CCC[C@H]2C1"
+       ]
+      },
+      {
+       "identity": "CCc1ccc(N2CCN(Cc3c[nH]c4ncccc34)CC2)cc1",
+       "n_train_rows": 4,
+       "n_test_rows": 3,
+       "n_test_rows_affected": 3,
+       "examples": [
+        "CCc1ccc(N2CCN(Cc3c[nH]c4ncccc34)CC2)cc1"
+       ]
+      },
+      {
+       "identity": "C[C@@H]1OC(=O)N(C(=O)NCCCN2CCC(c3ccc(F)cc3)CC2)[C@H]1c1ccc(F)c(F)c1",
+       "n_train_rows": 2,
+       "n_test_rows": 3,
+       "n_test_rows_affected": 3,
+       "examples": [
+        "C[C@@H]1OC(=O)N(C(=O)NCCCN2CCC(c3ccc(F)cc3)CC2)[C@H]1c1ccc(F)c(F)c1"
+       ]
+      },
+      {
+       "identity": "Cc1sc2ccc(Cl)cc2c1S(=O)(=O)Nc1ccc2nccc(N3CCNCC3)c2c1",
+       "n_train_rows": 1,
+       "n_test_rows": 3,
+       "n_test_rows_affected": 3,
+       "examples": [
+        "Cc1sc2ccc(Cl)cc2c1S(=O)(=O)Nc1ccc2nccc(N3CCNCC3)c2c1"
+       ]
+      }
+     ],
+     "tautomer": [
+      {
+       "identity": "COc1ccc([C@@H](C)Cn2ccnc2NC#N)cc1OC1Cc2ccccc2C1",
+       "n_train_rows": 2,
+       "n_test_rows": 5,
+       "n_test_rows_affected": 5,
+       "examples": [
+        "COc1ccc([C@@H](C)Cn2ccnc2NC#N)cc1OC1Cc2ccccc2C1"
+       ]
+      },
+      {
+       "identity": "C[C@H]1C[C@H](C)N1C(=O)C1C=C2c3cccc4[nH]cc(c34)CC2N(C)C1",
+       "n_train_rows": 1,
+       "n_test_rows": 4,
+       "n_test_rows_affected": 4,
+       "examples": [
+        "C[C@H]1C[C@H](C)N1C(=O)C1C=C2c3cccc4[nH]cc(c34)CC2N(C)C1"
+       ]
+      },
+      {
+       "identity": "C[C@@H]1C[C@@H](C)N1C(=O)C1C=C2c3cccc4[nH]cc(c34)CC2N(C)C1",
+       "n_train_rows": 1,
+       "n_test_rows": 4,
+       "n_test_rows_affected": 4,
+       "examples": [
+        "C[C@@H]1C[C@@H](C)N1C(=O)C1C=C2c3cccc4[nH]cc(c34)CC2N(C)C1"
+       ]
+      },
+      {
+       "identity": "CN(C)CC1CC2c3ccccc3Cc3ccccc3N2O1",
+       "n_train_rows": 2,
+       "n_test_rows": 4,
+       "n_test_rows_affected": 4,
+       "examples": [
+        "CN(C)CC1CC2c3ccccc3Cc3ccccc3N2O1"
+       ]
+      },
+      {
+       "identity": "COc1ccc(NS(=O)(=O)c2sc3ccc(Cl)cc3c2C)cc1N1CCN2CCC[C@@H]2C1",
+       "n_train_rows": 1,
+       "n_test_rows": 4,
+       "n_test_rows_affected": 4,
+       "examples": [
+        "COc1ccc(NS(=O)(=O)c2sc3ccc(Cl)cc3c2C)cc1N1CCN2CCC[C@@H]2C1"
+       ]
+      },
+      {
+       "identity": "COc1ccc(NS(=O)(=O)c2sc3ccc(Cl)cc3c2C)cc1N1CCN2CCC[C@H]2C1",
+       "n_train_rows": 1,
+       "n_test_rows": 4,
+       "n_test_rows_affected": 4,
+       "examples": [
+        "COc1ccc(NS(=O)(=O)c2sc3ccc(Cl)cc3c2C)cc1N1CCN2CCC[C@H]2C1"
+       ]
+      },
+      {
+       "identity": "C[C@@H]1C[C@H](C)N1C(=O)C1C=C2c3cccc4[nH]cc(c34)CC2N(C)C1",
+       "n_train_rows": 1,
+       "n_test_rows": 4,
+       "n_test_rows_affected": 4,
+       "examples": [
+        "C[C@@H]1C[C@H](C)N1C(=O)C1C=C2c3cccc4[nH]cc(c34)CC2N(C)C1"
+       ]
+      },
+      {
+       "identity": "CCc1ccc(N2CCN(Cc3c[nH]c4ncccc34)CC2)cc1",
+       "n_train_rows": 4,
+       "n_test_rows": 3,
+       "n_test_rows_affected": 3,
+       "examples": [
+        "CCc1ccc(N2CCN(Cc3c[nH]c4ncccc34)CC2)cc1"
+       ]
+      },
+      {
+       "identity": "C[C@@H]1OC(=O)N(C(=O)NCCCN2CCC(c3ccc(F)cc3)CC2)[C@H]1c1ccc(F)c(F)c1",
+       "n_train_rows": 2,
+       "n_test_rows": 3,
+       "n_test_rows_affected": 3,
+       "examples": [
+        "C[C@@H]1OC(=O)N(C(=O)NCCCN2CCC(c3ccc(F)cc3)CC2)[C@H]1c1ccc(F)c(F)c1"
+       ]
+      },
+      {
+       "identity": "Cc1sc2ccc(Cl)cc2c1S(=O)(=O)Nc1ccc2nccc(N3CCNCC3)c2c1",
+       "n_train_rows": 1,
+       "n_test_rows": 3,
+       "n_test_rows_affected": 3,
+       "examples": [
+        "Cc1sc2ccc(Cl)cc2c1S(=O)(=O)Nc1ccc2nccc(N3CCNCC3)c2c1"
+       ]
+      }
+     ]
+    },
+    "notes": [
+     "38 test row(s) share an exact InChIKey with a training row: the same molecule is on both sides. These are not a generalisation test.",
+     "salt/fragment variants of one parent appear on both sides",
+     "tautomeric forms of one compound appear on both sides"
+    ],
+    "exact_duplicate_test_rows": 38,
+    "exact_duplicate_fraction": 0.0095,
+    "stereoisomer_test_rows": 52,
+    "stereoisomer_fraction": 0.013
+   },
+   "publications_shared": [
+    {
+     "replication_group": "CHEMBL1148292",
+     "n_train_rows": 23,
+     "n_test_rows": 57
+    },
+    {
+     "replication_group": "CHEMBL1136016",
+     "n_train_rows": 18,
+     "n_test_rows": 42
+    },
+    {
+     "replication_group": "CHEMBL1146808",
+     "n_train_rows": 3,
+     "n_test_rows": 19
+    },
+    {
+     "replication_group": "CHEMBL1136743",
+     "n_train_rows": 8,
+     "n_test_rows": 17
+    },
+    {
+     "replication_group": "CHEMBL1132981",
+     "n_train_rows": 9,
+     "n_test_rows": 17
+    },
+    {
+     "replication_group": "CHEMBL1135517",
+     "n_train_rows": 8,
+     "n_test_rows": 15
+    },
+    {
+     "replication_group": "CHEMBL1133118",
+     "n_train_rows": 8,
+     "n_test_rows": 15
+    },
+    {
+     "replication_group": "CHEMBL1134077",
+     "n_train_rows": 18,
+     "n_test_rows": 14
+    },
+    {
+     "replication_group": "CHEMBL1131324",
+     "n_train_rows": 1,
+     "n_test_rows": 12
+    },
+    {
+     "replication_group": "CHEMBL1133573",
+     "n_train_rows": 2,
+     "n_test_rows": 12
+    },
+    {
+     "replication_group": "CHEMBL1135791",
+     "n_train_rows": 3,
+     "n_test_rows": 12
+    },
+    {
+     "replication_group": "CHEMBL1135389",
+     "n_train_rows": 10,
+     "n_test_rows": 11
+    },
+    {
+     "replication_group": "CHEMBL1131441",
+     "n_train_rows": 7,
+     "n_test_rows": 11
+    },
+    {
+     "replication_group": "CHEMBL1134931",
+     "n_train_rows": 6,
+     "n_test_rows": 10
+    },
+    {
+     "replication_group": "CHEMBL1140322",
+     "n_train_rows": 7,
+     "n_test_rows": 8
+    },
+    {
+     "replication_group": "CHEMBL1135381",
+     "n_train_rows": 2,
+     "n_test_rows": 7
+    },
+    {
+     "replication_group": "CHEMBL1140281",
+     "n_train_rows": 8,
+     "n_test_rows": 6
+    },
+    {
+     "replication_group": "CHEMBL1145112",
+     "n_train_rows": 4,
+     "n_test_rows": 6
+    },
+    {
+     "replication_group": "CHEMBL1134050",
+     "n_train_rows": 14,
+     "n_test_rows": 6
+    },
+    {
+     "replication_group": "CHEMBL1135426",
+     "n_train_rows": 2,
+     "n_test_rows": 6
+    }
+   ],
+   "n_publications_shared": 59,
+   "targets_in_both": [],
+   "n_targets_in_both": 0,
+   "homology": {
+    "available": true,
+    "n_unseen_test_targets": 8,
+    "n_unseen_sharing_a_subfamily_with_train": 6,
+    "families_in_both": [
+     "enzyme",
+     "gpcr"
+    ],
+    "subfamilies_in_both": [
+     "adenosine",
+     "histamine",
+     "serotonin"
+    ],
+    "note": "an unseen target that shares a subfamily with a training target is an interpolation within a protein family, not cross-family generalisation"
+   }
+  }
+ },
+ "verdicts": [
+  {
+   "split": "scaffold",
+   "severity": "warning",
+   "finding": "477 publication group(s) contribute to both sides; those rows are not independent evidence"
+  },
+  {
+   "split": "drug_cold",
+   "severity": "warning",
+   "finding": "670 publication group(s) contribute to both sides; those rows are not independent evidence"
+  },
+  {
+   "split": "target_cold",
+   "severity": "fatal",
+   "finding": "0.9% of test rows share an exact InChIKey with training"
+  },
+  {
+   "split": "target_cold",
+   "severity": "warning",
+   "finding": "59 publication group(s) contribute to both sides; those rows are not independent evidence"
+  },
+  {
+   "split": "target_cold",
+   "severity": "warning",
+   "finding": "6 of 8 unseen test targets share a subfamily with a training target \u2014 this is within-family interpolation, not cross-family generalisation"
+  }
+ ]
+}

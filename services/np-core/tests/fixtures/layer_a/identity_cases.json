@@ -1,0 +1,725 @@
+{
+ "dataset": "layer_a_identity_validation_v1",
+ "policy_version": "layer-a-identity-v1",
+ "note": "Real cases use the tracked fixture subset copied from the frozen cache; synthetic cases are explicitly labeled and use synthetic indexes only.",
+ "cases": [
+  {
+   "case_id": "real_exact_clozapine",
+   "provenance": "real_frozen_cache",
+   "input": "CN1CCN(C2=Nc3cc(Cl)ccc3Nc3ccccc32)CC1",
+   "expected_exact_candidates": [
+    "CHEMBL42"
+   ],
+   "expected_candidate_states": {
+    "CHEMBL42": "EXACT_IDENTITY"
+   },
+   "expected_observations": {
+    "CHEMBL42": [
+     "FULL_INCHIKEY_MATCH",
+     "GRAPH_ISOMORPHIC",
+     "STEREOCHEMISTRY_MATCH"
+    ]
+   },
+   "expected_top_state": "EXACT_IDENTITY",
+   "expected_abstained": false,
+   "explanation": "Clozapine query has identical standardized full structure, InChIKey and chiral graph as CHEMBL42; no stereo elements.",
+   "evidence": "fixtures: cache CHEMBL42 canonical_smiles; identity index; exact match test"
+  },
+  {
+   "case_id": "real_exact_cbd_stereo",
+   "provenance": "real_frozen_cache",
+   "input": "C=C(C)[C@@H]1CCC(C)=C[C@H]1c1c(O)cc(CCCCC)cc1O",
+   "expected_exact_candidates": [
+    "CHEMBL190461"
+   ],
+   "expected_candidate_states": {
+    "CHEMBL190461": "EXACT_IDENTITY"
+   },
+   "expected_observations": {
+    "CHEMBL190461": [
+     "FULL_INCHIKEY_MATCH",
+     "GRAPH_ISOMORPHIC",
+     "STEREOCHEMISTRY_MATCH"
+    ]
+   },
+   "expected_top_state": "EXACT_IDENTITY",
+   "expected_abstained": false,
+   "explanation": "Cannabidiol with both stereocentres specified matches CHEMBL190461 exactly; other CBD stereoisomers are absent from fixture.",
+   "evidence": "cache CHEMBL190461 canonical_smiles"
+  },
+  {
+   "case_id": "real_exact_R_stereo",
+   "provenance": "real_frozen_cache",
+   "input": "C[C@@H](Nc1ccc(-c2cccnc2)cn1)c1ccc(F)cc1",
+   "expected_exact_candidates": [
+    "CHEMBL5409272"
+   ],
+   "expected_candidate_states": {
+    "CHEMBL5409272": "EXACT_IDENTITY",
+    "CHEMBL5414902": "STEREOISOMER_DIFFERENCE",
+    "CHEMBL5430516": "STEREO_UNSPECIFIED_MATCH"
+   },
+   "expected_observations": {
+    "CHEMBL5409272": [
+     "FULL_INCHIKEY_MATCH",
+     "STEREOCHEMISTRY_MATCH"
+    ],
+    "CHEMBL5414902": [
+     "CONNECTIVITY_ONLY_MATCH",
+     "GRAPH_ISOMORPHIC"
+    ],
+    "CHEMBL5430516": [
+     "CONNECTIVITY_ONLY_MATCH",
+     "STEREOCHEMISTRY_UNSPECIFIED"
+    ]
+   },
+   "expected_top_state": "EXACT_IDENTITY",
+   "expected_abstained": false,
+   "explanation": "Specified R query matches CHEMBL5409272; S is a stereoisomer; unspecified is an abstaining related candidate.",
+   "evidence": "cache CHEMBL5409272/CHEMBL5414902/CHEMBL5430516"
+  },
+  {
+   "case_id": "real_exact_S_stereo",
+   "provenance": "real_frozen_cache",
+   "input": "C[C@H](Nc1ccc(-c2cccnc2)cn1)c1ccc(F)cc1",
+   "expected_exact_candidates": [
+    "CHEMBL5414902"
+   ],
+   "expected_candidate_states": {
+    "CHEMBL5414902": "EXACT_IDENTITY",
+    "CHEMBL5409272": "STEREOISOMER_DIFFERENCE",
+    "CHEMBL5430516": "STEREO_UNSPECIFIED_MATCH"
+   },
+   "expected_observations": {
+    "CHEMBL5414902": [
+     "FULL_INCHIKEY_MATCH",
+     "STEREOCHEMISTRY_MATCH"
+    ],
+    "CHEMBL5409272": [
+     "CONNECTIVITY_ONLY_MATCH"
+    ]
+   },
+   "expected_top_state": "EXACT_IDENTITY",
+   "expected_abstained": false,
+   "explanation": "Specified S query matches CHEMBL5414902; R differs in stereo.",
+   "evidence": "cache CHEMBL5414902"
+  },
+  {
+   "case_id": "real_unspecified_stereo_abstain",
+   "provenance": "real_frozen_cache",
+   "input": "CC(Nc1ccc(-c2cccnc2)cn1)c1ccc(F)cc1",
+   "expected_exact_candidates": [],
+   "expected_candidate_states": {
+    "CHEMBL5409272": "STEREO_UNSPECIFIED_MATCH",
+    "CHEMBL5414902": "STEREO_UNSPECIFIED_MATCH",
+    "CHEMBL5430516": "STEREO_UNSPECIFIED_MATCH"
+   },
+   "expected_observations": {
+    "CHEMBL5430516": [
+     "STEREOCHEMISTRY_UNSPECIFIED",
+     "GRAPH_ISOMORPHIC"
+    ]
+   },
+   "expected_top_state": "AMBIGUOUS_IDENTITY",
+   "expected_abstained": true,
+   "explanation": "Unspecified stereocentre cannot be promoted to an exact identity; three candidates abstain with reason.",
+   "evidence": "cache CHEMBL5430516 has undefined_stereo=1"
+  },
+  {
+   "case_id": "real_salt_pralidoxime_chloride",
+   "provenance": "real_frozen_cache",
+   "input": "C[n+]1ccccc1/C=N/O.[Cl-]",
+   "expected_exact_candidates": [
+    "CHEMBL748"
+   ],
+   "expected_candidate_states": {
+    "CHEMBL748": "EXACT_IDENTITY",
+    "CHEMBL1420": "STEREO_UNSPECIFIED_MATCH",
+    "CHEMBL14577": "STEREO_UNSPECIFIED_MATCH",
+    "CHEMBL3335073": "PARENT_OR_SALT_RELATION"
+   },
+   "expected_observations": {
+    "CHEMBL748": [
+     "FULL_INCHIKEY_MATCH",
+     "GRAPH_ISOMORPHIC"
+    ],
+    "CHEMBL3335073": [
+     "FRAGMENT_DIFFERENCE",
+     "SOURCE_PARENT_RELATION"
+    ]
+   },
+   "expected_top_state": "EXACT_IDENTITY",
+   "expected_abstained": false,
+   "explanation": "Salt query with E-oxime stereo matches CHEMBL748 exactly; other salts/parent are separate related candidates.",
+   "evidence": "cache CHEMBL748 smiles"
+  },
+  {
+   "case_id": "real_salt_parent_immepip",
+   "provenance": "real_frozen_cache",
+   "input": "c1nc(CC2CCNCC2)c[nH]1",
+   "expected_exact_candidates": [
+    "CHEMBL18661"
+   ],
+   "expected_candidate_states": {
+    "CHEMBL18661": "EXACT_IDENTITY",
+    "CHEMBL5077041": "PARENT_OR_SALT_RELATION"
+   },
+   "expected_observations": {
+    "CHEMBL5077041": [
+     "FRAGMENT_DIFFERENCE",
+     "SOURCE_PARENT_RELATION"
+    ]
+   },
+   "expected_top_state": "EXACT_IDENTITY",
+   "expected_abstained": false,
+   "explanation": "Parent immepip matches CHEMBL18661; its dibromide salt is a related parent/salt candidate, not merged.",
+   "evidence": "cache CHEMBL18661; CHEMBL5077041 parent=CHEMBL18661"
+  },
+  {
+   "case_id": "real_salt_dibromide_child",
+   "provenance": "real_frozen_cache",
+   "input": "Br.Br.c1ncc(CC2CCNCC2)[nH]1",
+   "expected_exact_candidates": [
+    "CHEMBL5077041"
+   ],
+   "expected_candidate_states": {
+    "CHEMBL5077041": "EXACT_IDENTITY",
+    "CHEMBL18661": "PARENT_OR_SALT_RELATION"
+   },
+   "expected_observations": {},
+   "expected_top_state": "EXACT_IDENTITY",
+   "expected_abstained": false,
+   "explanation": "Dibromide salt matches CHEMBL5077041; parent is related.",
+   "evidence": "cache CHEMBL5077041"
+  },
+  {
+   "case_id": "real_acid_parent",
+   "provenance": "real_frozen_cache",
+   "input": "O=C(O)c1ccc(CN2CCC(CNC(=O)c3n[nH]c4ccc(Br)cc34)CC2)o1",
+   "expected_exact_candidates": [
+    "CHEMBL3736600"
+   ],
+   "expected_candidate_states": {
+    "CHEMBL3736600": "EXACT_IDENTITY",
+    "CHEMBL3735730": "PROTONATION_DIFFERENCE"
+   },
+   "expected_observations": {
+    "CHEMBL3735730": [
+     "FORMAL_CHARGE_DIFFERENCE",
+     "PROTONATION_DIFFERENCE"
+    ]
+   },
+   "expected_top_state": "EXACT_IDENTITY",
+   "expected_abstained": false,
+   "explanation": "Neutral acid matches CHEMBL3736600; sodium carboxylate is protonation/charge-related.",
+   "evidence": "cache CHEMBL3736600, CHEMBL3735730"
+  },
+  {
+   "case_id": "real_anion_salt",
+   "provenance": "real_frozen_cache",
+   "input": "O=C([O-])c1ccc(CN2CCC(CNC(=O)c3n[nH]c4ccc(Br)cc34)CC2)o1.[Na+]",
+   "expected_exact_candidates": [
+    "CHEMBL3735730"
+   ],
+   "expected_candidate_states": {
+    "CHEMBL3735730": "EXACT_IDENTITY",
+    "CHEMBL3736600": "PROTONATION_DIFFERENCE"
+   },
+   "expected_observations": {
+    "CHEMBL3736600": [
+     "FORMAL_CHARGE_DIFFERENCE",
+     "PROTONATION_DIFFERENCE"
+    ]
+   },
+   "expected_top_state": "EXACT_IDENTITY",
+   "expected_abstained": false,
+   "explanation": "Sodium carboxylate matches CHEMBL3735730; neutral acid is protonation-related.",
+   "evidence": "cache CHEMBL3735730"
+  },
+  {
+   "case_id": "real_azobenzene_exact",
+   "provenance": "real_frozen_cache",
+   "input": "CN(C)c1ccc(/N=N/c2ccccn2)c(O)c1",
+   "expected_exact_candidates": [
+    "CHEMBL4857685"
+   ],
+   "expected_candidate_states": {
+    "CHEMBL4857685": "EXACT_IDENTITY",
+    "CHEMBL4849321": "PARENT_OR_SALT_RELATION",
+    "CHEMBL4858983": "PARENT_OR_SALT_RELATION",
+    "CHEMBL4879307": "PARENT_OR_SALT_RELATION"
+   },
+   "expected_observations": {
+    "CHEMBL4849321": [
+     "FRAGMENT_DIFFERENCE",
+     "SOURCE_PARENT_RELATION"
+    ]
+   },
+   "expected_top_state": "EXACT_IDENTITY",
+   "expected_abstained": false,
+   "explanation": "Parent azobenzene matches CHEMBL4857685; three salts are related candidates; all remain separate.",
+   "evidence": "cache CHEMBL4857685 family"
+  },
+  {
+   "case_id": "real_azobenzene_Z_stereo",
+   "provenance": "real_frozen_cache",
+   "input": "CN(C)c1ccc(/N=N\\c2ccccn2)c(O)c1",
+   "expected_exact_candidates": [],
+   "expected_candidate_states": {
+    "CHEMBL4857685": "STEREOISOMER_DIFFERENCE",
+    "CHEMBL4849321": "STEREOISOMER_DIFFERENCE",
+    "CHEMBL4858983": "STEREOISOMER_DIFFERENCE",
+    "CHEMBL4879307": "STEREOISOMER_DIFFERENCE"
+   },
+   "expected_observations": {
+    "CHEMBL4857685": [
+     "GRAPH_ISOMORPHIC",
+     "CONNECTIVITY_ONLY_MATCH"
+    ]
+   },
+   "expected_top_state": "AMBIGUOUS_IDENTITY",
+   "expected_abstained": true,
+   "explanation": "Z-configured query differs in double-bond stereochemistry from source E-family; no exact match, four related candidates; abstains.",
+   "evidence": "cache family /N=N/ all"
+  },
+  {
+   "case_id": "real_fendiline_unspecified",
+   "provenance": "real_frozen_cache",
+   "input": "CC(NCCC(c1ccccc1)c1ccccc1)c1ccccc1",
+   "expected_exact_candidates": [],
+   "expected_candidate_states": {
+    "CHEMBL254832": "STEREO_UNSPECIFIED_MATCH",
+    "CHEMBL1405922": "STEREO_UNSPECIFIED_MATCH"
+   },
+   "expected_observations": {
+    "CHEMBL254832": [
+     "FULL_INCHIKEY_MATCH",
+     "STEREOCHEMISTRY_UNSPECIFIED"
+    ]
+   },
+   "expected_top_state": "AMBIGUOUS_IDENTITY",
+   "expected_abstained": true,
+   "explanation": "Fendiline has an unspecified stereocentre; parent and HCl salt both abstain on unspecified stereo, not promoted/exact.",
+   "evidence": "cache CHEMBL254832; CHEMBL1405922 undefined=1"
+  },
+  {
+   "case_id": "real_fendiline_salt_unspecified",
+   "provenance": "real_frozen_cache",
+   "input": "CC(NCCC(c1ccccc1)c1ccccc1)c1ccccc1.Cl",
+   "expected_exact_candidates": [],
+   "expected_candidate_states": {
+    "CHEMBL254832": "STEREO_UNSPECIFIED_MATCH",
+    "CHEMBL1405922": "STEREO_UNSPECIFIED_MATCH"
+   },
+   "expected_observations": {
+    "CHEMBL1405922": [
+     "FULL_INCHIKEY_MATCH",
+     "STEREOCHEMISTRY_UNSPECIFIED"
+    ]
+   },
+   "expected_top_state": "AMBIGUOUS_IDENTITY",
+   "expected_abstained": true,
+   "explanation": "Fendiline HCl query: unspecified stereocentre prevents exact; salt and parent are related candidates.",
+   "evidence": "cache CHEMBL1405922"
+  },
+  {
+   "case_id": "real_no_match_ethanol",
+   "provenance": "real_frozen_cache",
+   "input": "CCO",
+   "expected_exact_candidates": [],
+   "expected_candidate_states": {},
+   "expected_observations": {},
+   "expected_top_state": "NO_MATCH",
+   "expected_abstained": false,
+   "explanation": "Ethanol is absent from the fixture index; NO_MATCH is not absence-of-activity evidence.",
+   "evidence": "fixture index membership"
+  },
+  {
+   "case_id": "real_no_match_phosphate",
+   "provenance": "real_frozen_cache",
+   "input": "O=P(O)(O)O",
+   "expected_exact_candidates": [],
+   "expected_candidate_states": {},
+   "expected_observations": {},
+   "expected_top_state": "NO_MATCH",
+   "expected_abstained": false,
+   "explanation": "Phosphate is absent; negative case.",
+   "evidence": "fixture index membership"
+  },
+  {
+   "case_id": "real_pralidoxime_unspecified_oxime",
+   "provenance": "real_frozen_cache",
+   "input": "C[n+]1ccccc1C=NO",
+   "expected_exact_candidates": [],
+   "expected_candidate_states": {
+    "CHEMBL1420": "STEREO_UNSPECIFIED_MATCH",
+    "CHEMBL14577": "STEREO_UNSPECIFIED_MATCH",
+    "CHEMBL3335073": "STEREO_UNSPECIFIED_MATCH",
+    "CHEMBL748": "STEREO_UNSPECIFIED_MATCH"
+   },
+   "expected_observations": {
+    "CHEMBL1420": [
+     "FULL_INCHIKEY_MATCH",
+     "STEREOCHEMISTRY_UNSPECIFIED"
+    ]
+   },
+   "expected_top_state": "AMBIGUOUS_IDENTITY",
+   "expected_abstained": true,
+   "explanation": "Pralidoxime base has an unspecified double-bond stereo; CHEMBL1420 is reported with reason, not exact.",
+   "evidence": "cache CHEMBL1420"
+  },
+  {
+   "case_id": "syn_acid_vs_anion",
+   "provenance": "synthetic",
+   "input": "CC(=O)O",
+   "expected_exact_candidates": [
+    "SYN_ACID"
+   ],
+   "expected_candidate_states": {
+    "SYN_ACID": "EXACT_IDENTITY",
+    "SYN_ANION": "PROTONATION_DIFFERENCE"
+   },
+   "expected_observations": {
+    "SYN_ANION": [
+     "FORMAL_CHARGE_DIFFERENCE",
+     "PROTONATION_DIFFERENCE"
+    ]
+   },
+   "expected_top_state": "EXACT_IDENTITY",
+   "expected_abstained": false,
+   "explanation": "Acetic acid query; acetate differs by formal charge/protonation and is not merged.",
+   "evidence": [
+    "synthetic labeled fixture; not a source record"
+   ],
+   "index_molecules": [
+    {
+     "molecule_id": "SYN_ACID",
+     "smiles": "CC(=O)O"
+    },
+    {
+     "molecule_id": "SYN_ANION",
+     "smiles": "CC(=O)[O-]"
+    }
+   ]
+  },
+  {
+   "case_id": "syn_ammonium_vs_amine",
+   "provenance": "synthetic",
+   "input": "CC[NH3+]",
+   "expected_exact_candidates": [
+    "SYN_AMM"
+   ],
+   "expected_candidate_states": {
+    "SYN_AMM": "EXACT_IDENTITY",
+    "SYN_AMINE": "PROTONATION_DIFFERENCE"
+   },
+   "expected_observations": {
+    "SYN_AMINE": [
+     "FORMAL_CHARGE_DIFFERENCE",
+     "PROTONATION_DIFFERENCE"
+    ]
+   },
+   "expected_top_state": "EXACT_IDENTITY",
+   "expected_abstained": false,
+   "explanation": "Ethylammonium; neutral ethylamine is a protonation-difference candidate.",
+   "evidence": [
+    "synthetic labeled fixture; not a source record"
+   ],
+   "index_molecules": [
+    {
+     "molecule_id": "SYN_AMM",
+     "smiles": "CC[NH3+]"
+    },
+    {
+     "molecule_id": "SYN_AMINE",
+     "smiles": "CCN"
+    }
+   ]
+  },
+  {
+   "case_id": "syn_E_vs_Z_and_unspecified",
+   "provenance": "synthetic",
+   "input": "C/C=C/C",
+   "expected_exact_candidates": [
+    "SYN_E"
+   ],
+   "expected_candidate_states": {
+    "SYN_E": "EXACT_IDENTITY",
+    "SYN_Z": "STEREOISOMER_DIFFERENCE",
+    "SYN_UNS": "STEREO_UNSPECIFIED_MATCH"
+   },
+   "expected_observations": {
+    "SYN_Z": [
+     "GRAPH_ISOMORPHIC",
+     "CONNECTIVITY_ONLY_MATCH"
+    ],
+    "SYN_UNS": [
+     "STEREOCHEMISTRY_UNSPECIFIED"
+    ]
+   },
+   "expected_top_state": "EXACT_IDENTITY",
+   "expected_abstained": false,
+   "explanation": "Specified E alkene exact; Z stereoisomer and unspecified are separate related candidates.",
+   "evidence": [
+    "synthetic labeled fixture; not a source record"
+   ],
+   "index_molecules": [
+    {
+     "molecule_id": "SYN_E",
+     "smiles": "C/C=C/C"
+    },
+    {
+     "molecule_id": "SYN_Z",
+     "smiles": "C/C=C\\C"
+    },
+    {
+     "molecule_id": "SYN_UNS",
+     "smiles": "CC=CC"
+    }
+   ]
+  },
+  {
+   "case_id": "syn_unspecified_alkene_abstain",
+   "provenance": "synthetic",
+   "input": "CC=CC",
+   "expected_exact_candidates": [],
+   "expected_candidate_states": {
+    "SYN_E": "STEREO_UNSPECIFIED_MATCH",
+    "SYN_Z": "STEREO_UNSPECIFIED_MATCH",
+    "SYN_UNS": "STEREO_UNSPECIFIED_MATCH"
+   },
+   "expected_observations": {
+    "SYN_E": [
+     "STEREOCHEMISTRY_UNSPECIFIED"
+    ]
+   },
+   "expected_top_state": "AMBIGUOUS_IDENTITY",
+   "expected_abstained": true,
+   "explanation": "Unspecified alkene cannot be promoted to a specific E/Z; abstains across candidates.",
+   "evidence": [
+    "synthetic labeled fixture; not a source record"
+   ],
+   "index_molecules": [
+    {
+     "molecule_id": "SYN_E",
+     "smiles": "C/C=C/C"
+    },
+    {
+     "molecule_id": "SYN_Z",
+     "smiles": "C/C=C\\C"
+    },
+    {
+     "molecule_id": "SYN_UNS",
+     "smiles": "CC=CC"
+    }
+   ]
+  },
+  {
+   "case_id": "syn_tautomer_pyridone_vs_hydroxypyridine",
+   "provenance": "synthetic",
+   "input": "O=c1cccc[nH]1",
+   "expected_exact_candidates": [
+    "SYN_PYR"
+   ],
+   "expected_candidate_states": {
+    "SYN_PYR": "EXACT_IDENTITY",
+    "SYN_HYD": "TAUTOMER_DIFFERENCE"
+   },
+   "expected_observations": {
+    "SYN_HYD": [
+     "TAUTOMER_CANDIDATE",
+     "CONNECTIVITY_ONLY_MATCH"
+    ]
+   },
+   "expected_top_state": "EXACT_IDENTITY",
+   "expected_abstained": false,
+   "explanation": "Pyridone query exact; hydroxypyridine is a tautomer candidate only, not merged.",
+   "evidence": [
+    "synthetic labeled fixture; not a source record"
+   ],
+   "index_molecules": [
+    {
+     "molecule_id": "SYN_PYR",
+     "smiles": "O=c1cccc[nH]1"
+    },
+    {
+     "molecule_id": "SYN_HYD",
+     "smiles": "Oc1ccccn1"
+    }
+   ]
+  },
+  {
+   "case_id": "syn_tautomer_query_hydroxypyridine",
+   "provenance": "synthetic",
+   "input": "Oc1ccccn1",
+   "expected_exact_candidates": [
+    "SYN_HYD"
+   ],
+   "expected_candidate_states": {
+    "SYN_PYR": "TAUTOMER_DIFFERENCE",
+    "SYN_HYD": "EXACT_IDENTITY"
+   },
+   "expected_observations": {
+    "SYN_PYR": [
+     "TAUTOMER_CANDIDATE"
+    ]
+   },
+   "expected_top_state": "EXACT_IDENTITY",
+   "expected_abstained": false,
+   "explanation": "Hydroxypyridine query; pyridone candidate is tautomer-related only; query has exact identity with SYN_HYD.",
+   "evidence": [
+    "synthetic labeled fixture; not a source record"
+   ],
+   "index_molecules": [
+    {
+     "molecule_id": "SYN_PYR",
+     "smiles": "O=c1cccc[nH]1"
+    },
+    {
+     "molecule_id": "SYN_HYD",
+     "smiles": "Oc1ccccn1"
+    }
+   ]
+  },
+  {
+   "case_id": "syn_quaternary_charge_preserved",
+   "provenance": "synthetic",
+   "input": "C[N+](C)(C)C",
+   "expected_exact_candidates": [
+    "SYN_Q"
+   ],
+   "expected_candidate_states": {
+    "SYN_Q": "EXACT_IDENTITY"
+   },
+   "expected_observations": {},
+   "expected_top_state": "EXACT_IDENTITY",
+   "expected_abstained": false,
+   "explanation": "Quaternary ammonium exact; charge preserved; no neutralization.",
+   "evidence": [
+    "synthetic labeled fixture; not a source record"
+   ],
+   "index_molecules": [
+    {
+     "molecule_id": "SYN_Q",
+     "smiles": "C[N+](C)(C)C"
+    }
+   ]
+  },
+  {
+   "case_id": "syn_invalid_input",
+   "provenance": "synthetic",
+   "input": "not_a_smiles",
+   "expected_exact_candidates": [],
+   "expected_candidate_states": {},
+   "expected_observations": {},
+   "expected_top_state": "PARSE_FAILED",
+   "expected_abstained": true,
+   "explanation": "Invalid input must fail explicitly, never look up a guessed structure.",
+   "evidence": [
+    "synthetic labeled fixture; not a source record"
+   ],
+   "index_molecules": [
+    {
+     "molecule_id": "SYN_ACID",
+     "smiles": "CC(=O)O"
+    }
+   ]
+  },
+  {
+   "case_id": "syn_inchikey_only",
+   "provenance": "synthetic",
+   "input": "QNAYBMKLOCPYGJ-REOHCLBHSA-N",
+   "expected_exact_candidates": [],
+   "expected_candidate_states": {},
+   "expected_observations": {},
+   "expected_top_state": "PARSE_FAILED",
+   "expected_abstained": true,
+   "explanation": "InChIKey-only input is not resolved by guessing (no structure lookup external).",
+   "evidence": [
+    "synthetic labeled fixture; not a source record"
+   ],
+   "index_molecules": [
+    {
+     "molecule_id": "SYN_S",
+     "smiles": "C[C@H](N)C(=O)O"
+    }
+   ]
+  },
+  {
+   "case_id": "syn_salt_parent_named",
+   "provenance": "synthetic",
+   "input": "CC(=O)[O-].[Na+]",
+   "expected_exact_candidates": [
+    "SYN_ANION_SALT"
+   ],
+   "expected_candidate_states": {
+    "SYN_ANION_SALT": "EXACT_IDENTITY",
+    "SYN_ANION": "PARENT_OR_SALT_RELATION"
+   },
+   "expected_observations": {
+    "SYN_ANION": [
+     "FRAGMENT_DIFFERENCE"
+    ]
+   },
+   "expected_top_state": "EXACT_IDENTITY",
+   "expected_abstained": false,
+   "explanation": "Sodium acetate salt exact; acetate parent is related (salt relation), not merged.",
+   "evidence": [
+    "synthetic labeled fixture; not a source record"
+   ],
+   "index_molecules": [
+    {
+     "molecule_id": "SYN_ANION_SALT",
+     "smiles": "CC(=O)[O-].[Na+]"
+    },
+    {
+     "molecule_id": "SYN_ANION",
+     "smiles": "CC(=O)[O-]"
+    }
+   ]
+  },
+  {
+   "case_id": "real_same_parent_inchikey_noniso_1",
+   "provenance": "real_frozen_cache",
+   "input": "N/C(=N/CCc1ccc(I)cc1)SCCCc1cnc[nH]1",
+   "expected_exact_candidates": [
+    "CHEMBL498770"
+   ],
+   "expected_candidate_states": {
+    "CHEMBL1237146": "STEREO_UNSPECIFIED_MATCH",
+    "CHEMBL498770": "EXACT_IDENTITY"
+   },
+   "expected_observations": {
+    "CHEMBL1237146": [
+     "PARENT_INCHIKEY_MATCH",
+     "FRAGMENT_DIFFERENCE"
+    ]
+   },
+   "expected_top_state": "EXACT_IDENTITY",
+   "expected_abstained": false,
+   "explanation": "CHEMBL498770 matches exactly. CHEMBL1237146 shares parent InChIKey UBHYDQAARZKHEZ-UHFFFAOYSA-N but its parent imine stereo is unspecified and fragment inventory differs; the shared InChIKey must not establish a parent/salt relation.",
+   "evidence": "cache CHEMBL1237146/498770"
+  },
+  {
+   "case_id": "real_same_parent_inchikey_noniso_2",
+   "provenance": "real_frozen_cache",
+   "input": "CN(C)c1ccc2nc3ccc(N(C)C)cc3[s+]c2c1",
+   "expected_exact_candidates": [],
+   "expected_candidate_states": {
+    "CHEMBL191083": "CONSTITUTION_ONLY_MATCH",
+    "CHEMBL405110": "PARENT_OR_SALT_RELATION"
+   },
+   "expected_observations": {
+    "CHEMBL191083": [
+     "FULL_INCHIKEY_MATCH",
+     "PARENT_INCHIKEY_MATCH",
+     "CONNECTIVITY_ONLY_MATCH"
+    ]
+   },
+   "expected_top_state": "AMBIGUOUS_IDENTITY",
+   "expected_abstained": true,
+   "explanation": "Cation query shares full InChIKey RBTBFTRPCNLSDE-UHFFFAOYSA-N with CHEMBL191083 but standardized structures are graph-non-isomorphic (no exact); CHEMBL191083 is CONSTITUTION_ONLY_MATCH, not a parent/salt relation. CHEMBL405110 is a chloride salt of the same cation (fragment difference, parent graph match), separately labelled PARENT_OR_SALT_RELATION. No exact identity.",
+   "evidence": "cache CHEMBL191083/405110"
+  }
+ ]
+}
