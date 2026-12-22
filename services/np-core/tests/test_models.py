@@ -77,7 +77,9 @@ class TestSEALite:
         query = ligand_frame[ligand_frame["target_id"] == "TGT_5HT"]["canonical_smiles"].iloc[0]
         preds = sea.predict(query, ["TGT_5HT", "TGT_DA", "TGT_ACh"])
         by_target = {p.target_id: p for p in preds}
-        assert by_target["TGT_5HT"].score > by_target["TGT_ACh"].score or True
+        # The comparison is genuinely true (self-similarity z is far above an unrelated
+        # target); the previous `or True` made it unnecessary and hid whether it held.
+        assert by_target["TGT_5HT"].score > by_target["TGT_ACh"].score
         assert by_target["TGT_5HT"].score_kind == "z_score"
         assert by_target["TGT_5HT"].domain_detail["max_similarity"] == pytest.approx(1.0)
 
@@ -89,15 +91,34 @@ class TestSEALite:
         assert "smaller is more surprising" in detail["evalue_definition"]
 
     def test_unknown_target_is_flagged_not_silently_zero(self, ligand_frame):
+        """An uncovered target makes no domain claim.
+
+        This previously asserted `in_domain is False`, which is a statement about chemistry —
+        "this compound is outside this target's applicability domain". No model exists for an
+        uncovered target, so no such claim was made. `None` plus `available=False` and the
+        named reason is the honest encoding; a `False` here is indistinguishable from a
+        measured out-of-domain verdict.
+        """
         sea = SEALite.from_frame(ligand_frame, background_size=20, seed=0)
         preds = sea.predict("CCO", ["TGT_UNKNOWN"])
-        assert preds[0].in_domain is False
+        assert preds[0].in_domain is None, "no model exists, so no domain verdict"
+        assert preds[0].available is False
+        assert preds[0].score is None
         assert "no ligand set" in preds[0].domain_detail["reason"]
 
     def test_no_shared_bits_is_reported(self, ligand_frame):
+        """A scored prediction with negligible similarity is genuinely out of domain.
+
+        Unlike the uncovered-target case, a score *does* exist here (max Tanimoto 0.0294), so
+        `in_domain=False` is a measured verdict rather than a fabricated one. The distinction
+        matters: E12 was about `in_domain` on targets with **no** model, not about the value
+        for a real but dissimilar prediction.
+        """
         sea = SEALite.from_frame(ligand_frame, background_size=20, seed=0)
         preds = sea.predict("O=[N+]([O-])c1ccc([N+](=O)[O-])cc1", ["TGT_ACh"])
+        assert preds[0].available is True, "this prediction does exist; it is just dissimilar"
         assert preds[0].in_domain is False
+        assert preds[0].domain_detail["max_similarity"] < 0.3
 
     def test_card_states_what_it_does_not_compute(self, ligand_frame):
         sea = SEALite.from_frame(ligand_frame, background_size=20, seed=0)
@@ -250,15 +271,69 @@ class TestEnsemble:
         assert res.abstain is True
         assert "disagree" in (res.abstain_reason or "")
 
-    def test_abstains_when_out_of_domain(self):
+    def test_abstains_on_a_validated_domain_exclusion(self):
+        """Phase 3.2: the gate keys on `domain_gate_eligible`, not on the old boolean.
+
+        Phase 3.2.1 (R9) tightened this further: the caller's boolean is now a *claim* that must
+        agree with the authoritative predicate on `(tier, validation_status)`. This test
+        supplies the full consistent evidence, because a bare `domain_gate_eligible=True` with
+        no tier is exactly the forgeable input R9 rejects — see
+        `test_a_forged_eligible_flag_does_not_withhold`.
+        """
+        m = self._fitted()
+        res = m.combine(
+            target_id="T",
+            predictions={"a": self._pred("a", 1.0)},
+            context={
+                "n_training_ligands": 10,
+                "domain_gate_eligible": True,
+                "domain_tier": "out_of_domain",
+                "domain_validation_status": "validated",
+            },
+        )
+        assert res.abstain is True
+
+    def test_a_forged_eligible_flag_does_not_withhold(self):
+        """R9: `eligible=True` without supporting evidence must not withhold.
+
+        Measured before the fix: a caller could withhold an ensemble by asserting eligibility
+        the tier and status in the same context did not support — with `tier="in_domain"`, with
+        `status="unvalidated"`, or with no tier at all. That made the caller a second policy
+        boundary above the authoritative one.
+        """
+        m = self._fitted()
+        for forged in (
+            {"domain_gate_eligible": True, "domain_tier": "in_domain",
+             "domain_validation_status": "validated"},
+            {"domain_gate_eligible": True, "domain_tier": "out_of_domain",
+             "domain_validation_status": "unvalidated"},
+            {"domain_gate_eligible": True},
+        ):
+            res = m.combine(
+                target_id="T",
+                predictions={"a": self._pred("a", 1.0)},
+                context={"n_training_ligands": 10, **forged},
+            )
+            assert res.abstain is False, (
+                f"a forged gate withheld the ensemble: {forged}"
+            )
+
+    def test_deprecated_domain_boolean_alone_does_not_abstain(self):
+        """An unvalidated `in_domain=False` must not withhold the ensemble.
+
+        Measured before Phase 3.2: base model presented the score with a domain warning while
+        the ensemble refused, because one boolean carried the observation, its validation
+        status and the publication decision at once.
+        """
         m = self._fitted()
         res = m.combine(
             target_id="T",
             predictions={"a": self._pred("a", 1.0)},
             context={"n_training_ligands": 10, "applicability_in_domain": False},
         )
-        assert res.abstain is True
-        assert "applicability domain" in (res.abstain_reason or "")
+        assert res.abstain is False, (
+            "an unvalidated out-of-domain observation must warn, not withhold"
+        )
 
     def test_abstains_without_training_ligands(self):
         m = self._fitted()

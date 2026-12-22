@@ -26,6 +26,8 @@ written to Parquet with their scheme metadata, so any later run reproduces them.
 
 from __future__ import annotations
 
+import hashlib
+
 from dataclasses import dataclass, field
 from typing import Any, Literal
 
@@ -35,6 +37,24 @@ import pandas as pd
 Scheme = Literal["uniform", "property_matched", "hard"]
 
 PROPERTY_COLUMNS = ("mol_weight", "clogp", "tpsa")
+
+
+#: File suffix for negatives, kept here so the two modules cannot drift.
+def _target_seed(base_seed: int, target_id: str) -> int:
+    """Derive a per-target seed.
+
+    The previous implementation used the same `seed` for every target, so
+    `rng.choice`/`sample` returned the **same row positions** in each target's candidate
+    pool. With a corpus ordered the same way, every target received literally the same
+    decoy compounds: measured on a minimal repro, T1 and T2 both drew
+    `['C11','C18','C20','C28','C29']`.
+
+    That is not a sampling detail. A benchmark in which target A's decoys are target B's
+    decoys lets a model learn one decoy set instead of 40 decision problems, and it makes
+    the per-target metrics correlated in a way nothing in the report disclosed.
+    """
+    digest = hashlib.blake2b(target_id.encode("utf-8"), digest_size=8).digest()
+    return (base_seed ^ int.from_bytes(digest, "big")) % (2**32)
 
 
 @dataclass
@@ -79,6 +99,7 @@ def build_negatives(
     seed: int = 0,
     hard_similarity_band: tuple[float, float] = (0.4, 0.9),
     max_hard_candidates: int = 20000,
+    globally_labeled: set[str] | None = None,
 ) -> NegativeSet:
     """Construct negatives for one target under an explicit, documented scheme.
 
@@ -93,14 +114,48 @@ def build_negatives(
     corpus
         Every compound available to draw from (columns: compound_key,
         canonical_smiles, plus optional property columns).
+    globally_labeled
+        Every compound that is a **confirmed active at any target** in the dataset.
+
+        Excluding only `positives` (this target's actives) let a compound that is a
+        confirmed active at target B be drawn as a negative for target A, where it was
+        merely *unmeasured*. Measured on the v5 benchmark: **30.4 % of negative rows used
+        such a compound**, and 2 436 distinct compounds carried both labels.
+
+        That is wrong twice over. Scientifically, it labels an unmeasured pair as inactive,
+        violating "unknown interactions are not confirmed negatives". Methodologically, it
+        puts the same molecule on both sides of the benchmark with opposite labels, so a
+        memorising model is rewarded and the reported metric is inflated.
+
+        When supplied, those compounds are removed from the candidate pool.
     """
-    rng = np.random.default_rng(seed)
+    tseed = _target_seed(seed, target_id)
+    rng = np.random.default_rng(tseed)
     pos_keys = set(positives["compound_key"].astype(str))
     candidates = corpus[~corpus["compound_key"].astype(str).isin(pos_keys)].copy()
+    excluded_globally = 0
+    if globally_labeled is not None:
+        before = len(candidates)
+        candidates = candidates[
+            ~candidates["compound_key"].astype(str).isin(globally_labeled)
+        ].copy()
+        excluded_globally = before - len(candidates)
     candidates = candidates.drop_duplicates("compound_key")
     if candidates.empty:
-        return NegativeSet(target_id, scheme, positives.iloc[0:0].assign(label=[], source=[]),
-                           ratio, notes=["no candidate compounds outside the positives"])
+        return NegativeSet(
+            target_id, scheme,
+            positives.iloc[0:0].assign(label=[], source=[]),
+            ratio,
+            notes=[
+                "no candidate compounds remain outside the positives"
+                + (
+                    f" and outside the {excluded_globally} globally labelled compound(s)"
+                    if excluded_globally
+                    else ""
+                )
+            ],
+            params={"excluded_globally_labeled": excluded_globally},
+        )
 
     # Enrich the positives with any property columns they lack, using the corpus as the
     # lookup. Without this the envelope is always empty and the scheme silently degrades.
@@ -119,12 +174,15 @@ def build_negatives(
     params: dict[str, Any] = {
         "ratio": ratio,
         "seed": seed,
+        "target_seed": _target_seed(seed, target_id),
         "positives_enriched_from_corpus": enriched_from_corpus,
+        "excluded_globally_labeled": excluded_globally,
+        "pool_size": int(len(candidates)),
     }
 
     if scheme == "uniform":
         take = min(n_neg, len(candidates))
-        chosen = candidates.sample(n=take, random_state=seed)
+        chosen = candidates.sample(n=take, random_state=tseed)
         notes.append(
             f"uniform scheme: {take} compound(s) sampled from {len(candidates)} corpus compounds "
             "with no recorded activity at this target. This is the easiest and least informative scheme."
@@ -155,10 +213,10 @@ def build_negatives(
             notes.append("no usable property columns; property matching was not applied")
             params["envelope"] = None
         take = min(n_neg, len(pool))
-        chosen = pool.sample(n=take, random_state=seed)
+        chosen = pool.sample(n=take, random_state=tseed)
     elif scheme == "hard":
         chosen, notes_hard, params_hard = _hard_negatives(
-            pos, candidates, n_neg, seed, hard_similarity_band, max_hard_candidates
+            pos, candidates, n_neg, tseed, hard_similarity_band, max_hard_candidates
         )
         notes.extend(notes_hard)
         params.update(params_hard)
@@ -177,7 +235,7 @@ def _hard_negatives(
     positives: pd.DataFrame,
     candidates: pd.DataFrame,
     n_neg: int,
-    seed: int,
+    tseed: int,
     band: tuple[float, float],
     max_candidates: int,
 ) -> tuple[pd.DataFrame, list[str], dict[str, Any]]:
@@ -200,7 +258,7 @@ def _hard_negatives(
         if m is not None:
             pos_fps.append(morgan_fingerprint_bits(m))
     if not pos_fps:
-        return (candidates.sample(n=min(n_neg, len(candidates)), random_state=seed),
+        return (candidates.sample(n=min(n_neg, len(candidates)), random_state=tseed),
                 ["hard scheme fell back to uniform: no parseable positive structures"], {"fallback": True})
     pos_mat = np.vstack(pos_fps)
 
@@ -216,7 +274,7 @@ def _hard_negatives(
         if band[0] <= best <= band[1]:
             scored.append((best, str(row["compound_key"])))
     if not scored:
-        return (candidates.sample(n=min(n_neg, len(candidates)), random_state=seed),
+        return (candidates.sample(n=min(n_neg, len(candidates)), random_state=tseed),
                 [f"no candidate fell in the similarity band {band}; fell back to uniform "
                  "and recorded the fallback"],
                 {"fallback": True})
@@ -240,8 +298,19 @@ def build_all_negatives(
     schemes: tuple[Scheme, ...] = ("uniform", "property_matched", "hard"),
     ratio: float = 1.0,
     seed: int = 0,
+    exclude_all_positives: bool = True,
 ) -> list[NegativeSet]:
-    """One NegativeSet per (target, scheme) — kept separate so metrics are per-scheme."""
+    """One NegativeSet per (target, scheme) — kept separate so metrics are per-scheme.
+
+    `exclude_all_positives`
+        When True (the default), a compound that is a confirmed active at **any** target in
+        `positives_df` is never used as a negative anywhere. Set it False only to reproduce
+        the earlier benchmark, and expect the resulting numbers to be inflated: measured
+        overlap was 30.4 % of negative rows.
+    """
+    globally_labeled = (
+        set(positives_df["compound_key"].astype(str)) if exclude_all_positives else None
+    )
     out: list[NegativeSet] = []
     for target_id, group in positives_df.groupby("target_id"):
         for scheme in schemes:
@@ -253,6 +322,7 @@ def build_all_negatives(
                     scheme=scheme,
                     ratio=ratio,
                     seed=seed,
+                    globally_labeled=globally_labeled,
                 )
             )
     return out

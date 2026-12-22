@@ -27,8 +27,10 @@ from typing import Any, Iterable
 from ..chem.descriptors import cns_drug_likeness
 from ..chem.standardize import StandardizedStructure
 from ..evidence.model import ExperimentalEvidence, Mechanism
+from ..evidence.semantics import is_functional_effect_record
 from ..evidence.scoring import EvidenceAssessment, assess_evidence, find_conflicts
 from ..mechanism.graph import MechanismGraph, build_backbone, link_compound_evidence, link_compound_predictions
+from ..models import policy
 from ..models.applicability import (
     ApplicabilityAssessment,
     DomainCheck,
@@ -50,6 +52,13 @@ class TargetProfile:
     subfamily: str
     systems: list[str]
     #: Model predictions, one per contributing model. Never merged into one number.
+    #:
+    #: Raw `Prediction` objects, because the profile still needs to *reason* about them (the
+    #: claim statement, the applicability derivation, the mechanism edges). They are never
+    #: serialised directly: `to_dict()` goes through `np_core.models.policy.serialize`, so the
+    #: abstention policy is applied at the boundary and a withheld score cannot reach a
+    #: response. `serialized_predictions()` is the accessor for anything that needs the
+    #: response form rather than the object.
     predictions: list[Prediction] = field(default_factory=list)
     #: The ensemble verdict, with its own abstention state.
     ensemble: EnsembleResult | None = None
@@ -64,22 +73,99 @@ class TargetProfile:
     #: Human-readable statement of what this entry does and does not claim.
     claim: str = ""
 
-    def to_dict(self) -> dict[str, Any]:
+    def serialized_predictions(self) -> list[dict[str, Any]]:
+        """The predictions in response form, with the abstention policy applied."""
+        return [policy.serialize(p) for p in self.predictions]
+
+    def serialized_ensemble(self) -> dict[str, Any] | None:
+        """The ensemble result in response form, built from the declared ensemble schema.
+
+        `EnsembleContribution.to_dict()` carries `raw_score` and `calibrated_score` copied
+        straight from the base `Prediction`, and `feature_values` carries the same number again
+        as a stacker feature. The ensemble legitimately *used* those numbers — that is what a
+        stacker does — but publishing them re-exposes exactly the values the per-prediction
+        policy withheld, in a different part of the same response.
+
+        **`ensemble_score` is not published when any contributing score was withheld.** An
+        earlier version argued it was "a separate quantity with its own abstention state", and
+        that was wrong: the stacker is a published deterministic function (logistic, with
+        `coef` and feature importances exposed by `/api/models`), so its output is an invertible
+        transform of the withheld feature. Given every other feature, one published
+        `ensemble_score` recovers the withheld base score algebraically. Publishing a function
+        of a withheld value publishes the value.
+
+        The construction lives in `np_core.api.schemas.build_public_ensemble`, which declares
+        the block field by field and derives the withheld features from the **declared model
+        ids** — `m_<model>_score` is built from `contributions[].model_id`, so the release
+        decision is no longer a `m_*_score` name pattern. What stays here is the *structure*:
+        which models were withheld, and the flags that say the ensemble score was withheld
+        rather than never computed.
+
+        The ensemble is only presented when **no** contributing prediction was withheld.
+        """
+        from ..api.schemas import build_public_ensemble
+
+        return build_public_ensemble(self.ensemble, withheld_models=self.withheld_model_ids())
+
+    def serialized_ensemble_audit(self) -> dict[str, Any] | None:
+        """The ensemble result including the withheld numbers, for offline records only.
+
+        The counterpart to `serialized_ensemble`, mirroring `policy.serialize_audit`. Not
+        reachable from any route: nothing in `api/main.py` calls it, and
+        `tests/test_release_boundary.py` asserts that over `app.routes`.
+
+        `ensemble_score` is restored to the value the stacker produced, and each withheld
+        contribution carries `withheld_raw_score` / `withheld_ensemble_score` — the exact field
+        names Phase 3.1 published to clients, now confined to the audit artefact.
+        """
+        if self.ensemble is None:
+            return None
+        payload = self.ensemble.to_dict()
+        withheld_models = self.withheld_model_ids()
+        for contribution in payload.get("contributions") or []:
+            if contribution.get("model_id") in withheld_models:
+                contribution["withheld_by_policy"] = True
+                contribution["withheld_raw_score"] = contribution.get("raw_score")
+        if withheld_models:
+            payload["ensemble_withheld_models"] = sorted(withheld_models)
+            if payload.get("ensemble_score") is not None:
+                payload["withheld_ensemble_score"] = payload["ensemble_score"]
+        payload["audit_record"] = True
+        return payload
+
+    def withheld_model_ids(self) -> set[str]:
+        """The models whose scores the policy *withheld* for this target.
+
+        One derivation, used by both serialisations, so the response and the audit record can
+        never disagree about which contributions were withheld.
+
+        **`value_withheld`, not `abstained`.** An abstention covers two different facts: a model
+        that produced a number the policy refused to publish, and a model that had no number to
+        begin with because the target is outside its coverage. Only the first is a withholding.
+        Conflating them — the first Phase 3.2 integration did — measured on the real registry:
+        **107 of 147 targets** reported "a contributing model's score was withheld by the
+        abstention policy, so no ensemble estimate is reported", when in fact nothing was
+        withheld and no ensemble number existed to expose. That is the coverage-gap-as-limitation
+        error, reported as a policy decision.
+        """
         return {
-            "target_id": self.target_id,
-            "gene_symbol": self.gene_symbol,
-            "protein_name": self.protein_name,
-            "family": self.family,
-            "subfamily": self.subfamily,
-            "systems": list(self.systems),
-            "predictions": [p.to_dict() for p in self.predictions],
-            "ensemble": self.ensemble.to_dict() if self.ensemble else None,
-            "experimental": [e.to_dict() for e in self.experimental],
-            "assessment": self.assessment.to_dict() if self.assessment else None,
-            "conflicts": list(self.conflicts),
-            "applicability": self.applicability.to_dict() if self.applicability else None,
-            "claim": self.claim,
+            p["model_id"]
+            for p in self.serialized_predictions()
+            if p.get("value_withheld") is True and p["model_id"]
         }
+
+    def to_dict(self) -> dict[str, Any]:
+        """This target's entry, constructed from the declared public schema.
+
+        Built by `np_core.api.schemas.build_target_profile`, which reads only declared fields:
+        `predictions` goes through `policy.serialize` (never `p.to_dict()`) — this one line was
+        the P0, where the profile route returned every score the policy withheld — and every
+        other block is projected against a declared shape, so a field the schema does not name
+        cannot reach a client by riding along in this dict.
+        """
+        from ..api.schemas import build_target_profile
+
+        return build_target_profile(self)
 
 
 @dataclass
@@ -93,43 +179,45 @@ class CNSProfile:
     limitations: list[str]
 
     def to_dict(self) -> dict[str, Any]:
-        return {
-            "compound": self.compound,
-            "cns_descriptors": self.cns_descriptors,
-            "targets": [t.to_dict() for t in self.targets],
-            "mechanisms": self.mechanisms,
-            "abstentions": self.abstentions,
-            "provenance": self.provenance,
-            "limitations": self.limitations,
-        }
+        """The full profile document, assembled from the declared schemas.
+
+        Predictions inside it are already `policy.serialize` records; the surrounding blocks are
+        projected by `schemas.build_profile_body`, which also accumulates the quarantine ledger
+        for anything an adapter wrote outside the declared shapes.
+        """
+        from ..api.schemas import build_profile_body
+
+        return build_profile_body(self)
 
     def summary(self, top_n: int = 10) -> dict[str, Any]:
-        """Compact ranked view for a UI list. Ranking is by evidence *type* first."""
+        """Compact ranked view for a UI list. Ranking is by evidence *type* first.
+
+        Phase 3.2: `ensemble_score` is read from `serialized_ensemble()`, not from
+        ``t.ensemble.ensemble_score``. The old direct read was a third publishing channel for
+        exactly the number `serialized_ensemble` had just refused to publish: when a contributing
+        base score was withheld, the full profile's ``targets[].ensemble.ensemble_score`` was
+        null while ``summary.top_targets[].ensemble_score`` — in the *same response*, from
+        `/api/profile` — carried the stacker output, which is an invertible function of the
+        withheld feature. One response cannot answer both ways.
+
+        Ranking still uses the raw score, because ordering is not publishing: the withheld value
+        moves a target's position in a list, which reveals far less than the number itself and is
+        needed for the list to stay meaningful. The published field is the redacted one, read
+        from the declared summary entry builder — never from the `EnsembleResult`.
+        """
+        from ..api.schemas import build_summary_entry
+
         def key(t: TargetProfile) -> tuple[int, float]:
             has_exp = 1 if t.experimental else 0
             score = t.ensemble.ensemble_score if (t.ensemble and t.ensemble.ensemble_score is not None) else -1.0
             return (has_exp, score)
 
         ranked = sorted(self.targets, key=key, reverse=True)[:top_n]
+        top_targets = [build_summary_entry(t, t.serialized_ensemble()) for t in ranked]
         return {
             "compound": self.compound,
             "cns_descriptors": self.cns_descriptors,
-            "top_targets": [
-                {
-                    "target_id": t.target_id,
-                    "gene_symbol": t.gene_symbol,
-                    "protein_name": t.protein_name,
-                    "family": t.family,
-                    "has_experimental_evidence": bool(t.experimental),
-                    "experimental_record_count": len(t.experimental),
-                    "ensemble_score": t.ensemble.ensemble_score if t.ensemble else None,
-                    "ensemble_abstained": bool(t.ensemble.abstain) if t.ensemble else None,
-                    "abstain_reason": t.ensemble.abstain_reason if t.ensemble else None,
-                    "evidence_strength": t.assessment.evidence_strength if t.assessment else None,
-                    "in_domain": t.applicability.in_domain if t.applicability else None,
-                }
-                for t in ranked
-            ],
+            "top_targets": top_targets,
             "abstention_count": len(self.abstentions),
             "limitations": self.limitations,
         }
@@ -195,7 +283,14 @@ def build_profile(
         elif preds:
             app = derive_applicability(preds)
 
-        claim = _claim_statement(preds, ens, exp, assessment)
+        # Which contributing models the policy withheld, derived once and shared by the claim
+        # text and the ensemble block so the two cannot disagree about the same target.
+        withheld_models = {
+            p.model_id
+            for p in preds
+            if p.model_id and policy.decide(p).abstained
+        }
+        claim = _claim_statement(preds, ens, exp, assessment, withheld_models)
         profiles.append(
             TargetProfile(
                 target_id=tid,
@@ -234,18 +329,26 @@ def build_profile(
             if p.target_id not in signal_targets:
                 continue
             for pred in p.predictions:
-                if not getattr(pred, "available", True):
-                    # An unavailable prediction has no score; carrying its placeholder into
-                    # an edge would state a value the model never produced.
+                # Serialised through the policy layer *before* it becomes edge evidence.
+                # `MechanismEdge.to_dict()` copies `evidence` verbatim into the response, so an
+                # edge built from `pred.score` was a second path by which a withheld score
+                # reached the client — the score appeared in `profile.mechanisms[].edges[].evidence`
+                # while `profile.targets[].predictions[].score` correctly said null.
+                serialized = policy.serialize(pred)
+                if not serialized["available"]:
+                    # No score to carry. The edge still records that the model was asked and
+                    # what the policy decided, because "no prediction" is a fact about this
+                    # pair, not an absence of one.
                     continue
                 pred_edges.append(
                     {
-                        "target_id": pred.target_id,
-                        "model_id": pred.model_id,
-                        "model_version": pred.model_version,
-                        "score": pred.score,
-                        "score_kind": pred.score_kind,
-                        "in_domain": pred.in_domain,
+                        "target_id": serialized["target_id"],
+                        "model_id": serialized["model_id"],
+                        "model_version": serialized["model_version"],
+                        "score": serialized["score"],
+                        "score_kind": serialized["score_kind"],
+                        "in_domain": serialized["in_domain"],
+                        "abstention": serialized["abstention"],
                     }
                 )
         if pred_edges:
@@ -307,18 +410,38 @@ def build_profile(
 
 
 def _dominant_mechanism(records: list[ExperimentalEvidence]) -> Mechanism:
-    """The mechanism with the most supporting records; ties resolve to BINDING_ONLY.
+    """The best-supported functional mechanism from eligible functional evidence only.
 
-    Resolution to the least committal mechanism is deliberate: when the data do not
-    single out a functional mode, claiming one would be an invention.
+    A binding-category assay's `mechanism` may carry a source action annotation; it is not
+    an effect that assay demonstrated, so it is never counted here (Phase 3.9.1.1). Eligible
+    records are functional-modality rows whose `functional_effect` is explicit (not NULL and
+    not "unknown") and whose `mechanism` is a functional class. Ties resolve to UNKNOWN.
+    If no functional mechanism is eligible but binding observations exist, BINDING_ONLY is
+    returned as the least committal descriptor of what was actually measured; otherwise
+    UNKNOWN. Legacy rows without modality metadata are not treated as functional evidence.
     """
     counts: dict[Mechanism, int] = {}
+    has_binding_observation = False
+    has_functional_unknown = False
     for r in records:
-        counts[r.mechanism] = counts.get(r.mechanism, 0) + 1
-    if not counts:
+        scope = r.mechanism_scope
+        if is_functional_effect_record(r):
+            counts[r.mechanism] = counts.get(r.mechanism, 0) + 1
+        elif scope in ("binding_observation", "source_action_annotation_only"):
+            has_binding_observation = True
+        elif scope == "functional_effect_unknown":
+            has_functional_unknown = True
+    if counts:
+        top = max(counts.values())
+        winners = [m for m, n in counts.items() if n == top]
+        if len(winners) == 1:
+            return winners[0]
         return Mechanism.UNKNOWN
-    best = max(counts.items(), key=lambda kv: (kv[1], kv[0] is Mechanism.BINDING_ONLY))
-    return best[0]
+    if has_functional_unknown:
+        return Mechanism.UNKNOWN
+    if has_binding_observation:
+        return Mechanism.BINDING_ONLY
+    return Mechanism.UNKNOWN
 
 
 def _claim_statement(
@@ -326,8 +449,16 @@ def _claim_statement(
     ensemble: EnsembleResult | None,
     experimental: list[ExperimentalEvidence],
     assessment: EvidenceAssessment | None,
+    withheld_models: set[str] | None = None,
 ) -> str:
-    """A precise sentence about what this target entry licenses."""
+    """A precise sentence about what this target entry licenses.
+
+    ``withheld_models`` exists because a formatted string is a publishing channel: the ensemble
+    sentence below interpolates ``ensemble.ensemble_score`` to three decimal places, so when a
+    contributing base score was withheld the claim text reproduced a deterministic function of
+    that score in prose while ``targets[].ensemble.ensemble_score`` correctly said null. A
+    redaction that only covers numeric fields leaves every ``f"{value:.3f}"`` untouched.
+    """
     if experimental and assessment is not None:
         n_groups = assessment.n_independent
         return (
@@ -339,6 +470,13 @@ def _claim_statement(
                 if assessment.abstain
                 else "The assessment supports a claim within the stated assay context."
             )
+        )
+    if withheld_models:
+        return (
+            "A contributing model's score for this pair was withheld by the abstention policy, so "
+            "no ensemble estimate is reported: the stacker's output is a deterministic function "
+            "of the withheld input and would expose it. The individual model entries below state "
+            "their own decisions."
         )
     if ensemble is not None and not ensemble.abstain and ensemble.ensemble_score is not None:
         return (

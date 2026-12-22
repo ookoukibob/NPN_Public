@@ -205,22 +205,18 @@ def method_quality(records: list[ExperimentalEvidence]) -> DimensionScore:
         if r.data_validity_comment:
             penalty *= 0.5
             reasons.append(f"source validity comment: {r.data_validity_comment}")
-        flags = " ".join(r.assay.source_flags).lower()
-        for marker, mult in (
-            ("aggregat", 0.6),
-            ("interfer", 0.6),
-            ("inactive", 0.7),
-            ("non-specific", 0.5),
-            ("artifact", 0.3),
-        ):
-            if marker in flags:
-                penalty *= mult
-                reasons.append(f"source flag: {marker}")
-        conf = r.assay.source_assay_confidence
-        if conf is not None:
-            # ChEMBL's 0–9 scale; mapped monotonically, not treated as a probability.
-            penalty *= min(1.0, 0.4 + 0.0667 * max(0, min(9, conf)))
-            reasons.append(f"source assay confidence {conf}/9")
+        # Quality markers come from `data_validity_comment`, the field that actually carries the
+        # source's own quality assertions. That is handled above.
+        #
+        # This block previously scanned `activity_comment` (via the removed `source_flags` field)
+        # for markers including "inactive", which meant a pharmacological comment containing that
+        # word penalised the evidence row by 30% - treating a conclusion about activity as a
+        # data-quality flag. A comment is not a quality assertion and no longer affects the score.
+        #
+        # `source_assay_confidence` was removed: ChEMBL's activity payload has no
+        # `assay_confidence` key, the field was hardcoded None, and the branch below it was
+        # therefore unreachable. A dead confidence path is worse than no confidence path, because
+        # it reads as though confidence were being accounted for.
         value = base * penalty
         values.append(value)
         per.append({"evidence_id": r.evidence_id, "score": round(value, 4), "reasons": reasons})
@@ -357,15 +353,22 @@ def biological_relevance(records: list[ExperimentalEvidence]) -> DimensionScore:
     for r in records:
         score = 0.5
         reasons: list[str] = []
-        species = (r.assay.species or "").lower()
-        if "homo sapiens" in species or species == "human":
+        # `target_organism` is the organism declared for the ChEMBL **target**, and in this corpus
+        # it is uniformly "Homo sapiens". Scoring "human target = 1.0, else penalise" therefore
+        # awarded a constant 1.0 to every record and measured nothing.
+        #
+        # It is now reported as a stated fact rather than used as a differentiator. An assay-system
+        # species, where it can be recovered from the assay description, is a separate concept and
+        # must not be substituted here: a human clone assayed in rat tissue is still a human target.
+        target_organism = (r.assay.target_organism or "").lower()
+        if "homo sapiens" in target_organism or target_organism == "human":
             score = 1.0
-            reasons.append("human target")
-        elif species:
-            score = 0.55 if species in ("rattus norvegicus", "mus musculus") else 0.35
-            reasons.append(f"non-human species ({species})")
+            reasons.append("human target organism")
+        elif target_organism:
+            score = 0.5
+            reasons.append(f"non-human target organism ({target_organism})")
         else:
-            reasons.append("species not reported")
+            reasons.append("target organism not reported")
         variant = (r.assay.target_variant or "").lower()
         if variant and "wild" not in variant:
             score *= 0.7

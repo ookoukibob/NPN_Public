@@ -1,0 +1,7 @@
+# SQL definitions are scientific artifacts whose sha256 is recorded in dataset manifests.
+# Without this, a Windows checkout (CRLF) and a Linux checkout (LF) produce different hashes for the
+# same committed file, and a frozen manifest can never be re-verified against its own query.
+*.sql text eol=lf
+
+# Parquet and other binaries must never be line-ending translated.
+*.parquet binary

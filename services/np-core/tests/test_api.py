@@ -48,6 +48,172 @@ class TestPlatformRoutes:
         assert body["manifest"] is not None
         assert len(body["manifest"]["activity_sha256"]) == 64
 
+    def test_training_manifest_is_not_displaced_by_the_external_set(self, client):
+        """`data/datasets/` holds more than one manifest; the training one must win.
+
+        Phase 2 added `external_pdsp_ki.manifest.json`. A manifest picked by
+        filename sort would have made the external validation set "the" dataset,
+        which is how an out-of-distribution number gets presented as an internal
+        one. The route must report the training dataset by identity.
+        """
+        body = client.get("/api/datasets").json()
+        assert body["training_dataset_id"] == "cns_chembl_v1"
+        assert body["manifest"]["dataset_id"] == "cns_chembl_v1"
+        assert "external_pdsp_ki" in body["manifests"]
+        # the external set is listed, but is never the reported training set
+        assert body["manifests"]["external_pdsp_ki"]["dataset_id"] == "external_pdsp_ki"
+
+
+class TestReliabilityRoute:
+    """Phase 3: the platform must expose what it knows about its own reliability."""
+
+    def test_reliability_route_reports_domain_calibration_and_policy(self, client):
+        r = client.get("/api/reliability")
+        assert r.status_code == 200
+        body = r.json()
+        assert "applicability_domain" in body
+        assert "calibration" in body
+        assert "abstention_policy" in body
+        assert body["abstention_policy"]["version"]
+        assert len(body["abstention_policy"]["reasons"]) == 9
+
+    def test_every_model_reports_whether_a_domain_is_actually_attached(self, client):
+        """`attached: false` must be distinguishable from "attached and permissive".
+
+        The Phase 3 defect was a model card *claiming* an applicability domain that the
+        serving code did not implement. The route must report the artifact's real state.
+        """
+        body = client.get("/api/reliability").json()
+        for model_id, status in body["applicability_domain"].items():
+            assert "attached" in status
+            if not status["attached"]:
+                assert status.get("reason"), f"{model_id} says no domain but gives no reason"
+
+    def test_calibration_block_states_its_partition_and_event(self, client):
+        """An ECE without its partition and event is not interpretable."""
+        body = client.get("/api/reliability").json()
+        calibration = body.get("calibration")
+        if calibration is None:
+            pytest.skip("calibration analysis not run in this checkout")
+        assert calibration["partition"]
+        assert calibration["event"]
+        assert "NOT" in calibration["event"].upper() or "not" in calibration["event"]
+
+
+class TestAbstentionEnforcement:
+    """Phase 3 B5: abstention must be enforced in the request path, not just declared."""
+
+    def test_predictions_carry_an_abstention_block(self, client):
+        r = client.post(
+            "/api/predict",
+            json={"structure": "c1ccc2[nH]ccc2c1", "targets": ["TGT_ACHE_HUMAN"],
+                  "max_targets": 1},
+        )
+        assert r.status_code == 200
+        body = r.json()
+        assert body["abstention_policy"]["version"]
+        for model_id, plist in body["predictions"].items():
+            for p in plist:
+                assert "abstention" in p
+                assert "abstained" in p["abstention"]
+
+    def test_an_abstained_prediction_has_no_score(self, client):
+        """The core invariant: a withheld score must not be readable as a prediction.
+
+        Phase 3.1 §5 changed *which* predictions abstain: an out-of-domain tier only withholds
+        when its thresholds carry `validation_status == "validated"`. The shipped artifacts
+        carry `unvalidated` thresholds, so a PEG chain now warns rather than abstains — this
+        test previously asserted the unconditional behaviour and correctly failed.
+
+        The invariant is asserted two ways: over whatever the live artifacts produce, and over
+        a synthetic abstention so the property is checked even when nothing abstains live.
+        """
+        from np_core.models.abstention import AbstentionPolicy
+        from np_core.models.base import Prediction
+        from np_core.models.policy import serialize
+
+        # (a) live: whatever abstains must carry no score
+        r = client.post(
+            "/api/predict",
+            json={"structure": "OCCOCCOCCOCCOCCOCCOCCOCCO", "targets": ["TGT_ACHE_HUMAN"],
+                  "max_targets": 1},
+        )
+        for model_id, plist in r.json()["predictions"].items():
+            for p in plist:
+                if p["abstention"]["abstained"]:
+                    assert p["score"] is None, (
+                        f"{model_id} abstained but still exposed a score"
+                    )
+                    assert p["available"] is False
+                    # Phase 3.2: the withheld number is NOT in the normal response, under any
+                    # key. It lives in the audit record instead.
+                    def _no_withheld_number(node):
+                        if isinstance(node, dict):
+                            return all(
+                                not k.startswith("withheld") and _no_withheld_number(v)
+                                for k, v in node.items()
+                            )
+                        if isinstance(node, list):
+                            return all(_no_withheld_number(v) for v in node)
+                        return True
+
+                    assert _no_withheld_number(p), (
+                        "the normal response still carries a withheld value or a withheld_* key"
+                    )
+
+        # (b) synthetic: a validated out-of-domain prediction must withhold, and the
+        # serialiser must be what removes the score.
+        pred = Prediction(
+            model_id="probe", model_version="1", target_id="TGT_ACHE_HUMAN",
+            score=0.93, score_kind="probability", in_domain=False,
+            domain_detail={
+                "calibrated": True,
+                "tier": "out_of_domain",
+                "thresholds": {"validation_status": "validated",
+                               "validation_protocol": "probe",
+                               "validated_population": "probe"},
+            },
+        )
+        payload = serialize(pred)
+        assert payload["abstention"]["abstained"] is True
+        assert payload["score"] is None
+        assert payload["score_kind"] is None
+        assert payload["available"] is False
+        # The withheld number must NOT reach the normal response; the audit record keeps it.
+        from np_core.models.policy import serialize_audit
+
+        assert "withheld_score" not in payload.get("diagnostics", {})
+        audit = serialize_audit(pred)
+        assert audit["withheld_value"] == pytest.approx(0.93)
+        assert audit["value_withheld"] is True
+
+        # (c) and the same tier with provisional thresholds must NOT withhold.
+        provisional = Prediction(
+            model_id="probe", model_version="1", target_id="TGT_ACHE_HUMAN",
+            score=0.93, score_kind="probability", in_domain=False,
+            domain_detail={
+                "calibrated": True,
+                "tier": "out_of_domain",
+                "thresholds": {"validation_status": "provisional"},
+            },
+        )
+        payload2 = serialize(provisional)
+        assert payload2["abstention"]["abstained"] is False
+        assert payload2["score"] == pytest.approx(0.93)
+        assert payload2["abstention"]["detail"]["domain_warning"]
+
+    def test_absence_is_never_rendered_as_zero(self, client):
+        r = client.post(
+            "/api/predict",
+            json={"structure": "OCCOCCOCCOCCOCCOCCOCCOCCO", "targets": ["TGT_ACHE_HUMAN"],
+                  "max_targets": 1},
+        )
+        for model_id, plist in r.json()["predictions"].items():
+            for p in plist:
+                if not p["available"]:
+                    assert p["score"] is None
+                    assert p["score_kind"] is None
+
 
 class TestTargetRoutes:
     def test_list_all(self, client):
@@ -210,16 +376,14 @@ class TestProfileRoute:
         if examined == 0:
             pytest.skip("no target produced both an applicability verdict and an ensemble")
 
-    def test_out_of_domain_molecule_makes_the_ensemble_abstain(self, client):
-        """The applicability gate must run before the ensemble, not after.
+    def test_ensemble_domain_abstention_is_validation_aware(self, client):
+        """Phase 3.2: only a *validated* exclusion may withhold the ensemble.
 
-        Without that ordering the rule was dead code in the real request path and an
-        out-of-domain molecule still received a confident ensemble number (haloperidol at
-        ADORA2A: max Tanimoto 0.28, ensemble 0.047).
-
-        The gate is asserted structurally rather than through one hand-picked molecule:
-        for every target in a real profile, if the applicability verdict is False then the
-        ensemble must have abstained.
+        This test previously asserted `applicability.in_domain is False ⇒ ensemble abstains`.
+        That is now wrong by design: `in_domain=False` covers both `marginal` and `unvalidated
+        out_of_domain`, neither of which may withhold. The invariant it checks now is that the
+        ensemble abstains on domain grounds **only** when the domain gate is eligible, and that
+        the reason names eligibility rather than the deprecated boolean.
         """
         body = client.post(
             "/api/profile", json={"structure": HALOPERIDOL, "max_targets": 40}
@@ -231,16 +395,19 @@ class TestProfileRoute:
             if app is None or ens is None:
                 continue
             checked += 1
-            if app["in_domain"] is False:
-                assert ens["abstain"] is True, (
-                    f"{target['gene_symbol']}: out of domain but the ensemble still "
-                    f"reported {ens['ensemble_score']}"
+
+            eligible = bool(app.get("gate_eligible", False))
+            if not eligible:
+                # An ineligible gate must never be the *reason* the ensemble withheld.
+                reason = (ens.get("abstain_reason") or "").lower()
+                assert "applicability" not in reason, (
+                    f"{target['gene_symbol']}: the ensemble abstained on domain grounds "
+                    f"({ens.get('abstain_reason')!r}) but the gate was not eligible "
+                    f"(tier={app.get('worst_tier')!r}, "
+                    f"status={app.get('validation_status')!r})"
                 )
-                assert "applicability domain" in (ens["abstain_reason"] or "")
+
         if checked == 0:
-            # No ensemble artifact is servable in this environment (absent, or a feature
-            # -set mismatch that `_ensemble_compatible` refuses). The wiring cannot be
-            # exercised, and saying so is better than a test that passes vacuously.
             models = client.get("/api/models").json()
             pytest.skip(
                 "no servable ensemble: "

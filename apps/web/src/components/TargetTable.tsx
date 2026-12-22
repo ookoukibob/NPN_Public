@@ -1,5 +1,5 @@
 import type { TargetProfile } from '../api'
-import { scoreKindLabel } from '../api'
+import { domainWarning, predictionState, scoreKindLabel } from '../api'
 
 interface Props {
   targets: TargetProfile[]
@@ -51,27 +51,43 @@ function EnsembleCell({ target }: { target: TargetProfile }) {
 /**
  * Model score cell. An unavailable prediction is shown as "no coverage" — never as 0.00,
  * which would read as a confident prediction of inactivity.
+ *
+ * Withheld predictions are excluded from `usable`: a score the policy abstained on is not a
+ * score this table may rank by. Before the policy layer existed, `/api/profile` returned those
+ * numbers and this cell would have shown one as an ordinary value.
  */
 function ScoreCell({ target }: { target: TargetProfile }) {
-  const usable = target.predictions.filter(
-    (p) => p.available && p.score !== null && p.score_kind !== null,
-  )
+  const scored = target.predictions.filter((p) => predictionState(p) === 'scored')
+  const usable = scored.filter((p) => p.available && p.score !== null && p.score_kind !== null)
   const unavailable = target.predictions.length - usable.length
   const first = usable[0]
   if (!first || first.score === null || first.score_kind === null) {
+    const abstained = target.predictions.some((p) => predictionState(p) === 'abstained')
+    const failed = target.predictions.some((p) => predictionState(p) === 'failed')
+    const title = failed
+      ? 'The model raised while computing this prediction'
+      : abstained
+        ? 'The policy withheld the score for this target'
+        : 'No model has been fitted for this target'
     return (
-      <span className="muted small" title="No model has been fitted for this target">
-        no coverage
+      <span className="muted small" title={title}>
+        {failed ? 'error' : abstained ? 'withheld' : 'no coverage'}
         {unavailable > 0 ? ` (${unavailable})` : ''}
       </span>
     )
   }
   const kind = scoreKindLabel(first.score_kind)
+  const warning = domainWarning(first)
   return (
-    <div title={kind.explanation}>
+    <div title={warning ?? kind.explanation}>
       <span className="mono-sm">{first.score.toFixed(2)}</span>{' '}
       <span className="muted small">{kind.short}</span>
       {!kind.isProbability && <span className="muted small"> · not a probability</span>}
+      {warning && (
+        <div className="warn small" title={warning}>
+          domain not validated
+        </div>
+      )}
     </div>
   )
 }

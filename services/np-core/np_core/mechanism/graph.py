@@ -177,6 +177,12 @@ class MechanismGraph:
 
 
 def _caveat_for(edges: list[MechanismEdge], weakest: str) -> str:
+    if any(e.relation == "source_action_annotation_on_binding_measurement" for e in edges):
+        return (
+            "this path includes a binding-category measurement whose action word is a "
+            "source-level annotation, not a functional effect demonstrated by that assay; "
+            "the compound-target relationship is a binding observation"
+        )
     if weakest == "experimental":
         return (
             "every edge on this path is experimentally established, but the path as a "
@@ -383,15 +389,54 @@ def link_compound_evidence(
                 continue
             if rec.value > min_value_nM:
                 continue
+        scope = getattr(rec, "mechanism_scope", "unclassified")
+        if scope == "source_action_annotation_only":
+            # The assay measured binding; the action word is a source annotation attached to
+            # that record, not a functional effect demonstrated by the measurement.
+            relation = "source_action_annotation_on_binding_measurement"
+            epistemic_status = "experimental"
+            confidence_statement = (
+                "a binding-category measurement carrying a source-level action annotation; "
+                "the annotation is not an agonism, antagonism or enzyme-inhibition effect "
+                "demonstrated by this assay"
+            )
+        elif scope == "binding_observation":
+            relation = "experimentally_measured_binding_observation"
+            epistemic_status = "experimental"
+            confidence_statement = (
+                "a reported binding-category measurement; it establishes a binding observation, "
+                "not a functional effect"
+            )
+        elif scope == "functional_effect_supported":
+            relation = "experimentally_reported_functional_effect"
+            epistemic_status = "experimental"
+            confidence_statement = (
+                "a functional-assay measurement with an explicit source-supported functional "
+                "effect; its strength depends on assay, species and replication"
+            )
+        elif scope == "functional_effect_unknown":
+            relation = "experimentally_measured_functional_effect_unknown"
+            epistemic_status = "experimental"
+            confidence_statement = (
+                "a functional-category measurement whose specific pharmacological effect is "
+                "explicitly unknown"
+            )
+        else:
+            relation = "experimentally_reported_observation"
+            epistemic_status = "experimental"
+            confidence_statement = (
+                "a reported measurement without recorded modality/effect semantics; no "
+                "functional mechanism is asserted by this edge"
+            )
         graph.add(
             MechanismEdge(
                 edge_id=f"E_{compound_id}_{rec.target_id}_exp_{rec.evidence_id}",
                 source_node=compound_id,
                 source_kind="compound",
-                relation="experimentally_reported_to_act_on",
+                relation=relation,
                 target_node=rec.target_id,
                 target_kind="target",
-                epistemic_status="experimental",
+                epistemic_status=epistemic_status,
                 evidence={
                     "evidence_id": rec.evidence_id,
                     "endpoint": rec.endpoint.value,
@@ -399,13 +444,15 @@ def link_compound_evidence(
                     "unit": rec.unit,
                     "qualifier": rec.qualifier.value,
                     "mechanism": rec.mechanism.value,
+                    "mechanism_scope": scope,
+                    "source_action_type": getattr(rec, "source_action_type", None),
+                    "target_family": getattr(rec, "target_family", None),
+                    "assay_modality": getattr(rec, "assay_modality", None),
+                    "functional_effect": getattr(rec, "functional_effect", None),
                     "source": rec.attribution.source if rec.attribution else None,
                     "source_record_id": rec.attribution.record_id if rec.attribution else None,
                 },
-                confidence_statement=(
-                    "a reported measurement; its strength depends on assay, species and "
-                    "replication, which are carried on the evidence record"
-                ),
+                confidence_statement=confidence_statement,
             )
         )
         added += 1

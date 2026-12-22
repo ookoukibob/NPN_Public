@@ -76,6 +76,19 @@ class Endpoint(str, Enum):
 
     KI = "ki"
     KD = "kd"
+    #: An *apparent* dissociation constant - measured under conditions where the true Kd is not
+    #: isolated (e.g. Kinobeads, competition without a stated Hill correction). Deliberately a
+    #: distinct member: filing it as `KD` would present a conditional estimate as a binding constant.
+    KD_APPARENT = "kd_apparent"
+    #: An apparent inhibition constant, conditional on the assay system. Same reasoning as
+    #: `KD_APPARENT`; 143 snapshot records carry an apparent-Ki source type.
+    KI_APPARENT = "ki_apparent"
+    #: Functional antagonist potency: the negative log of the antagonist concentration that produces
+    #: a two-fold rightward shift in an agonist dose-response curve (Schild analysis). A *functional*
+    #: quantity, not a binding affinity. 1,195 snapshot records carry `type = 'pA2'` under
+    #: `standard_type = 'Kd'`; filing them as Kd conflated a functional potency with a dissociation
+    #: constant and put 1,159 of them into the Kd label pool.
+    PA2 = "pa2"
     IC50 = "ic50"
     EC50 = "ec50"
     AC50 = "ac50"
@@ -98,6 +111,12 @@ class Qualifier(str, Enum):
     LESS_EQUAL = "<="
     GREATER_EQUAL = ">="
     APPROXIMATE = "~"
+    #: The source reported a number without stating how it relates to the true value.
+    #: This is neither an equality (the source never made that claim) nor a bound (the
+    #: censoring is not known), so it is its own state. `is_censored` treats it as not
+    #: exact, which is the conservative reading: a value whose relation is unstated must
+    #: not be compared as a precise equality.
+    UNSPECIFIED = "unspecified"
 
 
 class AssayTechnique(str, Enum):
@@ -226,31 +245,48 @@ class AssayContext:
     technique: AssayTechnique = AssayTechnique.UNKNOWN
     assay_type_raw: str | None = None          #: verbatim source assay type
     assay_description: str | None = None
-    species: str | None = None                 #: species of the *target* material
+    #: The organism declared for the **ChEMBL target**, verbatim from `target_organism`.
+    #:
+    #: This is a property of the target record, NOT of the assay system. An assay that measures a
+    #: human clone expressed in rat tissue declares `Homo sapiens` here while the biological
+    #: system was rat. Conflating the two is how a previous phase produced an unsupported
+    #: "7.72% non-human" claim. Any assay-system species is a separate, inferred field.
+    target_organism: str | None = None
     target_variant: str | None = None          #: e.g. 'wild type', 'T25N mutant'
-    cell_system: str | None = None
+    #: UniProt accession the variant refers to, when the source states one. Distinct from
+    #: `target_variant`: one is the reading, the other the identifier it applies to.
+    target_variant_accession: str | None = None
+    #: The assay-format ontology label, verbatim from `bao_label`.
+    #:
+    #: Values in this corpus are assay formats: "cell-based format", "single protein format",
+    #: "cell membrane format", "cell-free format". This is NOT a cell system and must not be
+    #: named as one; it classifies how the assay was run, not what biological material it used.
+    bao_label: str | None = None
     radiologand: str | None = None             #: radioligand used, binding assays
     temperature_c: float | None = None
     ph: float | None = None
-    #: ChEMBL 'assay_confidence' score, when reported. Kept as the source's own
-    #: number, not converted to our scale.
-    source_assay_confidence: int | None = None
-    #: Free-text flags the source attached (e.g. 'Potential aggregation').
-    source_flags: tuple[str, ...] = ()
+    # NOTE on two removed fields.
+    #
+    # `source_assay_confidence` was permanently None: ChEMBL's activity payload has no
+    # `assay_confidence` key (verified across the corpus), so the field could never hold a value
+    # and naming it `source_*` implied a provenance it did not have.
+    #
+    # `source_flags` was populated by copying `activity_comment`, which overloaded two
+    # semantically different fields: a flag asserts something about data quality, a comment is
+    # free text. `activity_comment` is carried on `ExperimentalEvidence` in its own right.
 
     def to_dict(self) -> dict[str, Any]:
         return {
             "technique": self.technique.value,
             "assay_type_raw": self.assay_type_raw,
             "assay_description": self.assay_description,
-            "species": self.species,
+            "target_organism": self.target_organism,
             "target_variant": self.target_variant,
-            "cell_system": self.cell_system,
+            "target_variant_accession": self.target_variant_accession,
+            "bao_label": self.bao_label,
             "radiologand": self.radiologand,
             "temperature_c": self.temperature_c,
             "ph": self.ph,
-            "source_assay_confidence": self.source_assay_confidence,
-            "source_flags": list(self.source_flags),
         }
 
 
@@ -281,6 +317,137 @@ class ExperimentalEvidence:
     transform_chain: tuple[str, ...] = ()
     kind: Literal[EvidenceKind.EXPERIMENTAL] = EvidenceKind.EXPERIMENTAL
 
+    # --- Phase 3.3.9: fields v1 parsed and then discarded ------------------
+    #
+    # Each of these exists in the raw ChEMBL payload. Version 1 either never parsed it or parsed
+    # it and did not emit it, so the shipped artifact could not answer basic questions about its
+    # own rows: which assay a measurement came from, what the source said the relation was before
+    # normalisation, or whether the source had already flagged the row as a duplicate.
+    #
+    # They are additive with defaults, so existing construction sites keep working.
+
+    #: The source's own statement of direction for screen-level results.
+    #:
+    #: **These two fields are currently unreachable and carry no data.** `text_value` and
+    #: `standard_text_value` are populated only where `standard_value` is null — the two channels
+    #: are perfectly mutually exclusive (measured: 2,522 records with text and a value, 0 records
+    #: with both) — and the parser drops every record with a null `standard_value` as `no_value`
+    #: before an `ExperimentalEvidence` exists. So an observation that carries a text verdict has
+    #: no row to carry it.
+    #:
+    #: They are declared rather than removed for two reasons: the parser now reads them so a future
+    #: build that *does* create rows for text-only records will populate them, and deleting the
+    #: fields would hide the question instead of answering it. Any analysis of source-declared
+    #: direction must therefore read `activity_comment`, which IS reachable, or construct a
+    #: separate text-only evidence type. See phase-03.3.9-v2-build-report.md.
+    standard_text_value: str | None = None
+    text_value: str | None = None
+
+    #: The source's duplicate flag. Always present in this payload, never consulted by v1.
+    potential_duplicate: int | None = None
+
+    #: The specific assay this measurement came from. v1 could not trace a row to its assay,
+    #: which makes assay-level heterogeneity impossible to measure.
+    assay_chembl_id: str | None = None
+
+    #: The publication record. Distinct from `replication_group`, which is our derived grouping:
+    #: several documents can belong to one group.
+    document_chembl_id: str | None = None
+
+    #: Source's own activity identifier `record_id`, distinct from `activity_id`. Conflating the
+    #: two was a prior audit defect; they are kept separately.
+    source_record_id_secondary: str | None = None
+
+    #: ChEMBL's binding-assay ontologies, when present.
+    bao_endpoint: str | None = None
+    bao_label: str | None = None
+
+    #: Source-depositor id, so a systematic depositor artefact is attributable.
+    src_id: str | None = None
+
+    #: Source-computed potency on a log scale. Never a replacement for `value`; a cross-check.
+    pchembl_value: float | None = None
+
+    # --- Phase 3.9.1 G-02/G-03: semantic axes kept separate from mechanism ----------
+    #: The source's raw action_type text, unwrapped but not normalised or re-cased.
+    source_action_type: str | None = None
+    #: Authoritative target-registry family, or "unknown" when not supplied. Never guessed.
+    target_family: str | None = None
+    #: Assay modality derived from raw assay_type: binding/functional/adme/toxicity/
+    #: physicochemical/unknown. This describes the assay, not a pharmacological effect.
+    assay_modality: str | None = None
+    #: Source-supported functional effect for functional assays only. `None` on binding/
+    #: unknown assays; `"unknown"` when a functional assay lacks a usable source action.
+    functional_effect: str | None = None
+
+    @property
+    def mechanism_scope(self) -> str:
+        """How `mechanism` may be read for this record (see semantics.mechanism_scope_for)."""
+        from ..evidence.semantics import mechanism_scope_for
+
+        return mechanism_scope_for(
+            assay_modality=self.assay_modality,
+            functional_effect=self.functional_effect,
+            mechanism=self.mechanism.value if self.mechanism else None,
+            source_action_type=self.source_action_type,
+        )
+
+    def bounds_nm(self) -> tuple[float | None, float | None]:
+        """The concentration interval this observation supports, in nM.
+
+        ChEMBL does **not** provide an upper-bound column: `standard_upper_value` is null in 100%
+        of this payload. An interval is therefore *constructed* from (`qualifier`, `value`), and
+        that construction is what this method encodes.
+
+        Returns `(lower, upper)` where either may be `None` for an unbounded side. An exact
+        measurement returns `(v, v)`. A relation whose direction is not established returns
+        `(None, None)` rather than pretending to an interval it cannot support.
+
+        Returns `(None, None)` for any value that cannot describe a concentration at all — zero,
+        negative, NaN or infinite. This matters: the shipped v1 artifact contains 198 such rows
+        (194 zeros and 4 negatives, 197 of them with qualifier `=`), and returning `(0.0, 0.0)`
+        for them would state that the compound binds at zero nanomolar. An impossible measurement
+        has no interval; it is a data defect to be quarantined, not a bound.
+
+        Potency direction, which callers must get right: concentration and potency are inversely
+        related, so a `>` on concentration means the true potency is **at most** the nominal value.
+        """
+        if self.value is None:
+            return (None, None)
+        v = float(self.value)
+        if not (v == v) or v in (float("inf"), float("-inf")):
+            return (None, None)
+        if v <= 0.0:
+            # A concentration must be positive. Zero and negatives are not measurable quantities.
+            return (None, None)
+        match self.qualifier:
+            case Qualifier.EXACT:
+                return (v, v)
+            case Qualifier.GREATER_THAN | Qualifier.GREATER_EQUAL:
+                return (v, None)          # concentration is at least v; potency at most
+            case Qualifier.LESS_THAN | Qualifier.LESS_EQUAL:
+                return (None, v)          # concentration is at most v; potency at least
+            case Qualifier.APPROXIMATE:
+                # Deliberately *not* (v, v). `~` concedes an unknown error, so the observation is
+                # bounded by an uncertainty we do not have. Callers must check `qualifier` before
+                # treating this as a point; returning a degenerate interval invited exactly the
+                # silent-exactness this project forbids.
+                return (None, None)
+            case _:
+                return (None, None)       # unspecified: no direction may be inferred
+
+    def is_usable_point(self) -> bool:
+        """Whether this observation may contribute a point value to a point-valued label.
+
+        Exact values only. `~` is approximate, bounds are censored, `unspecified` has no direction.
+        """
+        return (
+            self.qualifier is Qualifier.EXACT
+            and self.value is not None
+            and float(self.value) > 0.0
+            and float(self.value) == float(self.value)
+        )
+
     @property
     def is_censored(self) -> bool:
         return self.qualifier is not Qualifier.EXACT
@@ -304,6 +471,22 @@ class ExperimentalEvidence:
             "data_validity_comment": self.data_validity_comment,
             "activity_comment": self.activity_comment,
             "transform_chain": list(self.transform_chain),
+            # Phase 3.3.9 additions
+            "standard_text_value": self.standard_text_value,
+            "text_value": self.text_value,
+            "potential_duplicate": self.potential_duplicate,
+            "assay_chembl_id": self.assay_chembl_id,
+            "document_chembl_id": self.document_chembl_id,
+            "source_record_id_secondary": self.source_record_id_secondary,
+            "bao_endpoint": self.bao_endpoint,
+            "bao_label": self.bao_label,
+            "src_id": self.src_id,
+            "pchembl_value": self.pchembl_value,
+            "source_action_type": self.source_action_type,
+            "target_family": self.target_family,
+            "assay_modality": self.assay_modality,
+            "functional_effect": self.functional_effect,
+            "mechanism_scope": self.mechanism_scope,
         }
 
 

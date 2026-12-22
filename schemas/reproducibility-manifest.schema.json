@@ -1,0 +1,198 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ookoukibob/NeuropharmacologyNext/schemas/reproducibility-manifest.schema.json",
+  "title": "NPN reproducibility manifest",
+  "description": "Records the inputs, configuration and outputs of one experiment so that it is uniquely determined. A manifest that omits or fabricates a field is worse than no manifest, because it certifies the wrong experiment. Fields are required unless explicitly nullable.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "manifest_version",
+    "kind",
+    "snapshot_id",
+    "git",
+    "dataset",
+    "sql",
+    "environment"
+  ],
+  "properties": {
+    "manifest_version": {
+      "const": "npn-repro-1.0.0",
+      "description": "Schema version. Changing the contract requires a new value, never an in-place edit."
+    },
+    "kind": {
+      "enum": ["frozen_benchmark", "regression_model"],
+      "description": "Which family of experiment this records."
+    },
+    "snapshot_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The dataset snapshot every number in this manifest derives from."
+    },
+    "cohort": {
+      "type": "string",
+      "description": "Benchmark cohort id, for kind=frozen_benchmark."
+    },
+    "model_id": {
+      "type": "string",
+      "description": "Model id, for kind=regression_model."
+    },
+    "target_id": {"type": "string"},
+    "endpoint": {"type": "string"},
+    "label_scale": {"type": "string"},
+    "serving_split": {"type": "string"},
+    "registered_target": {"type": ["string", "null"]},
+    "registered_endpoint": {"type": ["string", "null"]},
+    "assay_context": {"type": ["string", "null"]},
+    "feature_set_version": {"type": "string"},
+    "features": {
+      "type": "object",
+      "description": "The feature contract the model was trained on. Recorded because a model is only reproducible together with the exact featurisation.",
+      "additionalProperties": true
+    },
+    "metrics": {"type": "object"},
+    "coverage": {"type": "object"},
+    "evaluation_json_sha256": {
+      "type": ["string", "null"],
+      "pattern": "^[a-f0-9]{64}$"
+    },
+
+    "git": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["commit", "branch"],
+      "properties": {
+        "commit": {"type": "string", "pattern": "^[a-f0-9]{40}$",
+                   "description": "Full commit SHA the run was made from."},
+        "branch": {"type": "string", "minLength": 1}
+      }
+    },
+
+    "dataset": {
+      "type": "object",
+      "required": ["persisted_dataset", "dataset_sha256"],
+      "properties": {
+        "dataset_id": {"type": ["string", "null"]},
+        "dataset_sha256": {
+          "type": ["string", "null"],
+          "pattern": "^[a-f0-9]{64}$",
+          "description": "SHA-256 of the frozen dataset file. Null is only permitted together with persisted_dataset=false and a dataset_note explaining what is reproducible instead."
+        },
+        "persisted_dataset": {
+          "type": "boolean",
+          "description": "Whether a frozen dataset file exists for this experiment."
+        },
+        "dataset_note": {"type": "string"},
+        "manifest_sha256": {"type": ["string", "null"], "pattern": "^[a-f0-9]{64}$"},
+        "rows": {
+          "description": "Population counts. Either a total or per-fold, never a count without a unit.",
+          "oneOf": [
+            {"type": "integer", "minimum": 0},
+            {
+              "type": "object",
+              "additionalProperties": {"type": "integer", "minimum": 0}
+            }
+          ]
+        },
+        "eligible_population": {"type": ["integer", "null"], "minimum": 0},
+        "compounds": {"type": ["integer", "null"], "minimum": 0},
+        "excluded": {"type": ["integer", "null"], "minimum": 0},
+        "structures": {"type": ["integer", "null"], "minimum": 0},
+        "split_kind": {"type": "string"},
+        "split_group": {"type": "string"},
+        "seed": {"type": "integer"},
+        "reference_evaluation": {"type": "object"}
+      }
+    },
+
+    "sql": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": ["path", "exists", "sha256"],
+            "properties": {
+              "path": {"type": "string", "minLength": 1},
+              "exists": {"type": "boolean"},
+              "sha256": {"type": ["string", "null"], "pattern": "^[a-f0-9]{64}$"},
+              "bytes_lf_normalised": {"type": "integer", "minimum": 0}
+            }
+          },
+          {"type": "string"}
+        ]
+      },
+      "description": "Each canonical query with a hash over LF-normalised text, so a CRLF checkout does not change the identity."
+    },
+
+    "artifact": {
+      "type": "object",
+      "required": ["path", "sha256", "committed_to_git", "regenerate_with"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"type": ["string", "null"], "pattern": "^[a-f0-9]{64}$"},
+        "committed_to_git": {
+          "const": false,
+          "description": "Generated binaries are never committed; a manifest claiming otherwise is wrong."
+        },
+        "regenerate_with": {"type": "string", "pattern": "\\.py$"}
+      }
+    },
+
+    "environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["python", "rdkit", "numpy", "pandas", "scikit_learn",
+                   "postgresql", "schema_version", "node"],
+      "properties": {
+        "python": {"type": "string", "minLength": 1},
+        "platform": {"type": "string"},
+        "rdkit": {"type": "string", "minLength": 1},
+        "numpy": {"type": "string", "minLength": 1},
+        "pandas": {"type": "string", "minLength": 1},
+        "scikit_learn": {"type": "string", "minLength": 1},
+        "postgresql": {"type": "string", "minLength": 1},
+        "schema_version": {"type": "integer", "minimum": 1},
+        "node": {"type": "string", "minLength": 1}
+      }
+    }
+  },
+
+  "allOf": [
+    {
+      "description": "A benchmark manifest must identify its cohort and carry a real dataset hash.",
+      "if": {"properties": {"kind": {"const": "frozen_benchmark"}}, "required": ["kind"]},
+      "then": {
+        "required": ["cohort", "dataset"],
+        "properties": {
+          "dataset": {
+            "required": ["dataset_sha256", "persisted_dataset"],
+            "properties": {
+              "dataset_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+              "persisted_dataset": {"const": true}
+            }
+          }
+        }
+      }
+    },
+    {
+      "description": "A regression manifest must identify its model, artifact and split, and must not leave dataset_sha256 null without saying why.",
+      "if": {"properties": {"kind": {"const": "regression_model"}}, "required": ["kind"]},
+      "then": {
+        "required": ["model_id", "target_id", "endpoint", "artifact", "serving_split", "dataset"],
+        "properties": {
+          "dataset": {
+            "required": ["split_kind", "seed", "rows"],
+            "anyOf": [
+              {"properties": {"dataset_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}}},
+              {"properties": {
+                "dataset_sha256": {"type": "null"},
+                "persisted_dataset": {"const": false}
+              }, "required": ["dataset_note"]}
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

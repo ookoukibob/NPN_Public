@@ -30,7 +30,7 @@ def make_record(
     qualifier: Qualifier = Qualifier.EXACT,
     technique: AssayTechnique = AssayTechnique.RADIOLIGAND_BINDING,
     mechanism: Mechanism = Mechanism.BINDING_ONLY,
-    species: str | None = "Homo sapiens",
+    target_organism: str | None = "Homo sapiens",
     group: str = "DOC1",
     source: str = "chembl",
     endpoint: Endpoint = Endpoint.KI,
@@ -49,9 +49,7 @@ def make_record(
         mechanism=mechanism,
         assay=AssayContext(
             technique=technique,
-            species=species,
-            source_assay_confidence=confidence,
-            source_flags=flags,
+            target_organism=target_organism,
         ),
         attribution=SourceAttribution(
             source=source,
@@ -207,8 +205,8 @@ class TestAssessment:
         assert q2 < q1
 
     def test_non_human_species_reduces_biological_relevance(self):
-        human = [make_record(value=10.0, group="A", species="Homo sapiens")]
-        rat = [make_record(value=10.0, group="A", species="Rattus norvegicus")]
+        human = [make_record(value=10.0, group="A", target_organism="Homo sapiens")]
+        rat = [make_record(value=10.0, group="A", target_organism="Rattus norvegicus")]
         h = next(d for d in assess_evidence(human, mechanism=Mechanism.BINDING_ONLY).dimensions
                  if d.name == "biological_relevance").score
         r = next(d for d in assess_evidence(rat, mechanism=Mechanism.BINDING_ONLY).dimensions

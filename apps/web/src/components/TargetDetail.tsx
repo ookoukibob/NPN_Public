@@ -1,5 +1,5 @@
-import type { TargetProfile } from '../api'
-import { scoreKindLabel } from '../api'
+import type { Prediction, TargetProfile } from '../api'
+import { domainWarning, predictionState, scoreKindLabel, withheldScore } from '../api'
 
 interface Props {
   target: TargetProfile
@@ -19,6 +19,169 @@ function DimensionBar({ name, score, rationale }: { name: string; score: number;
       </div>
     </div>
   )
+}
+
+/**
+ * A warning attached to a decision, shown next to the score it qualifies.
+ *
+ * This exists because an out-of-domain verdict reached with unvalidated thresholds is a
+ * warning, not a limit: the score is presented and the UI has to say why the domain verdict
+ * should not be read as a validation. Without it the page would imply a validation that
+ * nobody performed.
+ */
+function DomainWarning({ text }: { text: string }) {
+  return (
+    <div className="note warn small" style={{ marginTop: 6 }}>
+      <strong>Domain warning.</strong> {text}
+    </div>
+  )
+}
+
+function PredictionRow({ p }: { p: Prediction }) {
+  const state = predictionState(p)
+  const warning = domainWarning(p)
+
+  // `failed` — a defect, not a limitation. Say so in those words.
+  if (state === 'failed') {
+    return (
+      <tr>
+        <td className="small">
+          {p.model_id}
+          <div className="muted small">v{p.model_version}</div>
+        </td>
+        <td className="small">
+          <span className="badge bad">error</span>
+        </td>
+        <td className="muted small" colSpan={3}>
+          the model raised while computing this prediction, so no score exists — this is a
+          defect, not a limitation of the model.{' '}
+          {p.abstention?.message ?? p.notes ?? ''}
+        </td>
+      </tr>
+    )
+  }
+
+  // `unsupported` — the model was never fitted for this target. There is no number at all,
+  // which is a different fact from a number that was withheld.
+  if (state === 'unsupported') {
+    return (
+      <tr>
+        <td className="small">
+          {p.model_id}
+          <div className="muted small">v{p.model_version}</div>
+        </td>
+        <td className="small">
+          <span className="badge dim">no coverage</span>
+        </td>
+        <td className="muted small" colSpan={3}>
+          this model was not fitted for this target. That is a coverage gap, not a prediction
+          of inactivity — and never a score of zero.
+        </td>
+      </tr>
+    )
+  }
+
+  // `abstained` — a number exists; the policy will not present it as a prediction.
+  if (state === 'abstained') {
+    const raw = withheldScore(p)
+    return (
+      <tr>
+        <td className="small">
+          {p.model_id}
+          <div className="muted small">v{p.model_version}</div>
+        </td>
+        <td className="small">
+          <span className="badge warn">{p.abstention?.reason ?? 'abstained'}</span>
+        </td>
+        <td className="muted small" colSpan={3}>
+          {p.abstention?.message ?? 'the model declined to present a score'}
+          {raw !== null && (
+            <div className="muted small" style={{ marginTop: 4 }}>
+              The model computed <span className="mono-sm">{raw.toFixed(3)}</span>; it is
+              withheld and must not be read as a result.
+            </div>
+          )}
+        </td>
+      </tr>
+    )
+  }
+
+  // `scored` — a presented number, with its kind and any domain warning.
+  // TypeScript cannot narrow through `predictionState`, so the guard is restated rather than
+  // cast away. A null score here would be a bug in the helper, not a value to render as 0.
+  if (p.score === null || p.score_kind === null) {
+    return (
+      <tr>
+        <td className="small">{p.model_id}</td>
+        <td className="small">
+          <span className="badge dim">unavailable</span>
+        </td>
+        <td className="muted small" colSpan={3}>
+          no score and no score kind were returned for this prediction.
+        </td>
+      </tr>
+    )
+  }
+
+  const kind = scoreKindLabel(p.score_kind)
+  const tier = (p.domain_detail?.tier as string | undefined) ?? null
+  return (
+    <tr>
+      <td className="small">
+        {p.model_id}
+        <div className="muted small">v{p.model_version}</div>
+      </td>
+      <td className="mono-sm">{p.score.toFixed(3)}</td>
+      <td className="small">
+        <span className={kind.isProbability ? 'badge pred' : 'badge dim'}>{kind.short}</span>
+        <div className="muted small">{kind.explanation}</div>
+        {warning && <DomainWarning text={warning} />}
+      </td>
+      <td className="small">
+        {p.uncertainty === null ? (
+          <span className="muted">not provided</span>
+        ) : (
+          <span className="mono-sm">
+            {p.uncertainty.toFixed(3)} <span className="muted">{p.uncertainty_kind ?? ''}</span>
+          </span>
+        )}
+      </td>
+      <td className="small">
+        {p.in_domain === null ? (
+          <span className="muted" title="no applicability signal could be computed">
+            unknown
+          </span>
+        ) : (
+          <span className={tier === 'in_domain' ? '' : tier === 'marginal' ? 'warn' : 'bad'}>
+            {tier ?? (p.in_domain ? 'in' : 'out')}
+          </span>
+        )}
+      </td>
+    </tr>
+  )
+}
+
+/**
+ * Describe how a stored `mechanism` value may be read. A missing or unrecognised scope is
+ * treated as unclassified (legacy / pre-3.9.1.1 API): never as a demonstrated functional effect.
+ */
+function scopeDescription(scope: string | null | undefined): string {
+  switch (scope) {
+    case 'functional_effect_supported':
+      return 'functional effect supported by this assay'
+    case 'functional_effect_unknown':
+      return 'functional assay — effect unknown'
+    case 'binding_observation':
+      return 'binding observation — not a functional effect'
+    case 'source_action_annotation_only':
+      return 'source annotation only — not a functional effect of this assay'
+    case 'unclassified':
+    case null:
+    case undefined:
+      return 'unclassified — no functional interpretation'
+    default:
+      return `${scope.replace(/_/g, ' ')} (unrecognised scope — no functional interpretation)`
+  }
 }
 
 export function TargetDetail({ target, onClose }: Props) {
@@ -71,9 +234,12 @@ export function TargetDetail({ target, onClose }: Props) {
                 <tr>
                   <th>Endpoint</th>
                   <th>Value</th>
-                  <th>Mechanism</th>
+                  <th>Assay modality</th>
+                  <th>Source action</th>
+                  <th>Functional effect</th>
+                  <th>Mechanism / scope</th>
                   <th>Assay</th>
-                  <th>Species</th>
+                  <th>Target organism</th>
                   <th>Source</th>
                 </tr>
               </thead>
@@ -85,11 +251,21 @@ export function TargetDetail({ target, onClose }: Props) {
                       {e.qualifier !== '=' ? e.qualifier : ''}
                       {e.value.toLocaleString()} {e.unit}
                     </td>
-                    <td className="small">{e.mechanism.replace(/_/g, ' ')}</td>
+                    <td className="small">{e.assay_modality ?? 'not recorded'}</td>
+                    <td className="small">{e.source_action_type ?? '—'}</td>
+                    <td className="small">
+                      {e.functional_effect === null || e.functional_effect === undefined
+                        ? 'NULL (not applicable)'
+                        : e.functional_effect}
+                    </td>
+                    <td className="small">
+                      {e.mechanism.replace(/_/g, ' ')}
+                      <div className="muted small">{scopeDescription(e.mechanism_scope)}</div>
+                    </td>
                     <td className="small" title={e.assay.assay_description ?? ''}>
                       {e.assay.technique.replace(/_/g, ' ')}
                     </td>
-                    <td className="small">{e.assay.species ?? '—'}</td>
+                    <td className="small">{e.assay.target_organism ?? '—'}</td>
                     <td className="small">
                       {e.attribution?.record_url ? (
                         <a href={e.attribution.record_url} target="_blank" rel="noreferrer">
@@ -173,52 +349,9 @@ export function TargetDetail({ target, onClose }: Props) {
               </tr>
             </thead>
             <tbody>
-              {target.predictions.map((p) => {
-                if (!p.available || p.score_kind === null || p.score === null) {
-                  return (
-                    <tr key={`${p.model_id}-${p.target_id}`}>
-                      <td className="small">
-                        {p.model_id}
-                        <div className="muted small">v{p.model_version}</div>
-                      </td>
-                      <td className="small">
-                        <span className="badge dim">no coverage</span>
-                      </td>
-                      <td className="muted small" colSpan={3}>
-                        {p.notes ?? 'this model was not fitted for this target'}
-                      </td>
-                    </tr>
-                  )
-                }
-                const kind = scoreKindLabel(p.score_kind)
-                return (
-                  <tr key={`${p.model_id}-${p.target_id}`}>
-                    <td className="small">
-                      {p.model_id}
-                      <div className="muted small">v{p.model_version}</div>
-                    </td>
-                    <td className="mono-sm">{p.score.toFixed(3)}</td>
-                    <td className="small">
-                      <span className={kind.isProbability ? 'badge pred' : 'badge dim'}>
-                        {kind.short}
-                      </span>
-                      <div className="muted small">{kind.explanation}</div>
-                    </td>
-                    <td className="small">
-                      {p.uncertainty === null ? (
-                        <span className="muted">not provided</span>
-                      ) : (
-                        <span className="mono-sm">
-                          {p.uncertainty.toFixed(3)} {p.uncertainty_kind ?? ''}
-                        </span>
-                      )}
-                    </td>
-                    <td className="small">
-                      {p.in_domain === null ? '—' : p.in_domain ? 'in' : 'out'}
-                    </td>
-                  </tr>
-                )
-              })}
+              {target.predictions.map((p) => (
+                <PredictionRow key={`${p.model_id}-${p.target_id}`} p={p} />
+              ))}
             </tbody>
           </table>
         </div>

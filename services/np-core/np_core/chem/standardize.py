@@ -454,7 +454,19 @@ def standardize(
             tautomer_smiles = _canonical(tautomer)
             tautomer_differs = tautomer_smiles != _canonical(mol)
         except Exception as exc:  # pragma: no cover - RDKit version drift
-            warnings.append(f"tautomer enumeration unavailable: {exc}")
+            # Workstream B. `f"...{exc}"` put a dependency's message — which can name an
+            # absolute path, a temp directory or a library internal — into a warning that
+            # `/api/standardize`, `/api/predict` and `/api/profile` all publish. The public text
+            # now states the three facts a caller needs and nothing about the exception; the
+            # detail goes to the log.
+            from ..diagnostics import describe, log_exception
+
+            description = describe(exc, code="internal_error")
+            log_exception(description, where="standardize.tautomer", error=exc)
+            warnings.append(
+                "tautomer enumeration unavailable; primary structure retained and "
+                "unchanged (this does not affect the returned structure)"
+            )
         events.append(
             TransformEvent(
                 step="tautomer_candidate",

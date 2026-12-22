@@ -58,6 +58,43 @@ export interface Applicability {
   summary: string
 }
 
+export type AbstentionReason =
+  | 'unsupported_target'
+  | 'insufficient_training_data'
+  | 'out_of_domain'
+  | 'uncalibrated_output'
+  | 'unsupported_endpoint'
+  | 'model_incompatible'
+  | 'execution_failure'
+  | 'invalid_input'
+
+export interface Abstention {
+  abstained: boolean
+  reason: AbstentionReason | null
+  message: string
+  rule: string | null
+  detail: AbstentionDetail
+  policy_version: string
+}
+
+/**
+ * The domain facts a decision always carries.
+ *
+ * `domain_warning` is set when the applicability domain judged the compound out of domain but
+ * the thresholds behind that judgement were never validated. The score is then presented — an
+ * unvalidated rule is not grounds to withhold it — and this field says why the verdict should
+ * not be read as a limit. It must be shown wherever the score is shown, or the UI would imply
+ * a validation that does not exist.
+ */
+export interface AbstentionDetail {
+  domain_tier?: DomainTier | null
+  domain_validation_status?: 'validated' | 'provisional' | 'unvalidated' | null
+  domain_warning?: string | null
+  [key: string]: unknown
+}
+
+export type DomainTier = 'in_domain' | 'marginal' | 'out_of_domain' | 'unknown'
+
 export interface Prediction {
   model_id: string
   model_version: string
@@ -74,6 +111,53 @@ export interface Prediction {
   /** False when the model was not fitted for this target. Never render this as 0.0. */
   available: boolean
   diagnostics: Record<string, unknown>
+  /** Phase 3: present on every prediction from every route that exposes one. */
+  abstention?: Abstention
+}
+
+/**
+ * Which of four distinct states a prediction is in.
+ *
+ * These must not be collapsed into one "no value" branch. A coverage gap, a deliberate
+ * abstention, a computation failure and a score call for different words in the UI, and
+ * rendering them identically is how a bug comes to look like a limitation.
+ *
+ *   unsupported — the model was never fitted for this target; there is no number at all
+ *   failed      — the computation raised or the artifact is unusable; this is a defect
+ *   abstained   — a number exists but the policy will not present it as a prediction
+ *   scored      — a number is presented, with its score kind
+ */
+export type PredictionState =
+  | 'scored'
+  | 'abstained'
+  | 'unsupported'
+  | 'failed'
+
+export function predictionState(p: Prediction): PredictionState {
+  const reason = p.abstention?.reason ?? null
+  if (reason === 'execution_failure' || reason === 'model_incompatible' ||
+      reason === 'invalid_input') {
+    return 'failed'
+  }
+  // A coverage gap is not an abstention. The policy reports it with an abstention block so
+  // that every prediction carries a decision, but the model never had a number to withhold —
+  // saying "abstained" here would describe a deliberate refusal that did not happen.
+  if (reason === 'unsupported_target') return 'unsupported'
+  if (p.abstention?.abstained) return 'abstained'
+  if (p.score === null || !p.available) return 'unsupported'
+  return 'scored'
+}
+
+/** The domain warning attached to a decision, or null. Never invent one. */
+export function domainWarning(p: Prediction): string | null {
+  const warning = p.abstention?.detail?.domain_warning
+  return typeof warning === 'string' && warning.length > 0 ? warning : null
+}
+
+/** The withheld value, if the policy withheld one. Read only from diagnostics. */
+export function withheldScore(p: Prediction): number | null {
+  const raw = p.diagnostics?.withheld_score
+  return typeof raw === 'number' ? raw : null
 }
 
 export interface EnsembleContribution {
@@ -103,6 +187,18 @@ export interface EnsembleResult {
   feature_values: Record<string, number>
 }
 
+/**
+ * Evidential scope of `mechanism` (Phase 3.9.1.1). A closed union plus `string` because a
+ * frontend may be served by an older API revision that predates the field; callers must treat an
+ * unknown or missing value conservatively, never as a functional effect.
+ */
+export type MechanismScope =
+  | 'functional_effect_supported'
+  | 'functional_effect_unknown'
+  | 'binding_observation'
+  | 'source_action_annotation_only'
+  | 'unclassified'
+
 export interface ExperimentalEvidence {
   evidence_id: string
   kind: 'experimental'
@@ -113,18 +209,24 @@ export interface ExperimentalEvidence {
   unit: string
   qualifier: string
   mechanism: string
+  source_action_type: string | null
+  target_family: string | null
+  assay_modality: string | null
+  functional_effect: string | null
+  /** Optional for compatibility with pre-3.9.1.1 API responses; absent means unclassified. */
+  mechanism_scope?: MechanismScope | string | null
   assay: {
     technique: string
     assay_type_raw: string | null
     assay_description: string | null
-    species: string | null
+    /** ChEMBL target organism; the historical field name `species` was never the assay system. */
+    target_organism: string | null
     target_variant: string | null
-    cell_system: string | null
+    target_variant_accession: string | null
+    bao_label: string | null
     radiologand: string | null
     temperature_c: number | null
     ph: number | null
-    source_assay_confidence: number | null
-    source_flags: string[]
   }
   attribution: {
     source: string

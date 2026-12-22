@@ -134,48 +134,194 @@ def enrichment_factor(y_true: np.ndarray, y_score: np.ndarray, fraction: float =
     return (hits / top) / (y_true.sum() / n)
 
 
-def bedroc(y_true: np.ndarray, y_score: np.ndarray, alpha: float = 20.0) -> float | None:
-    """BEDROC (Truchon & Bayly 2007) — early-recognition ranking quality.
+def bedroc_bounds(n_act: int, n: int, alpha: float = 20.0) -> tuple[float, float]:
+    """The RIE of the best and worst possible ranking, in closed form.
 
-    Definition used (and the reason the earlier draft was wrong):
+    Truchon & Bayly give these analytically, and the closed form is preferable to
+    taking the extremes of a discrete weight vector because it does not depend on
+    how the ranks happen to be spaced:
 
-        w(r)    = exp(-alpha * r / N)                  r = 1..N, 1 = best rank
-        W       = sum over all ranks of w(r)
-        S       = sum of w over the actives' ranks
-        RIE     = S / (n_act * W / N)                  so random ranking → RIE = 1
-        RIE_max = S_max / (n_act * W / N)              actives occupy ranks 1..n_act
-        BEDROC  = (RIE - 1) / (RIE_max - 1)
+        RIE_max = (1 - exp(-alpha * r)) / (r * (1 - exp(-alpha)))
+        RIE_min = (1 - exp( alpha * r)) / (r * (1 - exp( alpha)))
 
-    This normalisation makes random ranking exactly 0 and a perfect ranking exactly
-    1, which is what makes BEDROC comparable across datasets with different active
-    fractions. alpha = 20 puts most of the weight in the top ~8 % of the list.
+    with ``r = n_act / n``. RIE_max is the ranking with every active first; RIE_min
+    the ranking with every active last. Both are verified against RDKit's
+    ``CalcBEDROC`` in the test suite.
+
+    Note that **RIE_min is not zero** (it is ~1e-7 at r = 0.01 and 9e-5 at
+    r = 0.5). That is why chance BEDROC is not zero either — see
+    :func:`bedroc_chance`.
     """
-    y_true = np.asarray(y_true).astype(int)
-    score = np.asarray(y_score, dtype=float)
-    n = len(y_true)
-    n_act = int(y_true.sum())
-    if n == 0 or n_act == 0 or n_act == n:
-        return None
-    if not _distinct_enough(score):
-        # A constant score has no ranking; any BEDROC computed from `argsort` would be
-        # an artifact of tie-breaking, not a measurement.
-        return None
+    if n <= 0 or n_act <= 0 or n_act > n:
+        raise ValueError("need 0 < n_act <= n")
+    r = n_act / n
+    rie_max = -math.expm1(-alpha * r) / (r * -math.expm1(-alpha))
+    rie_min = -math.expm1(alpha * r) / (r * -math.expm1(alpha))
+    return rie_min, rie_max
+
+
+def bedroc_chance(n_act: int, n: int, alpha: float = 20.0) -> float:
+    """The BEDROC a ranking with no information scores, i.e. E[RIE] = 1.
+
+    This is **not zero**, and the difference is large enough to reverse conclusions.
+    It runs from ~0.055 at an active fraction of 0.01 to ~0.82 at 0.82:
+
+        f = 0.01 → 0.055      f = 0.10 → 0.116
+        f = 0.05 → 0.079      f = 0.20 → 0.204      f = 0.50 → 0.500
+
+    A BEDROC of 0.30 on a set that is 82 % active is therefore *far worse than
+    chance*, while the same 0.30 on a 1 % active set is a strong early-recognition
+    result. Reporting BEDROC without its chance baseline is uninterpretable, so
+    :func:`bedroc_detail` always returns both.
+    """
+    rie_min, rie_max = bedroc_bounds(n_act, n, alpha)
+    return (1.0 - rie_min) / (rie_max - rie_min)
+
+
+def _tie_averaged_weights(score: np.ndarray, alpha: float) -> tuple[np.ndarray, int]:
+    """Rank weights with ties averaged, plus the number of tied groups.
+
+    ``argsort`` imposes an arbitrary order on tied scores, and the metric then
+    reports whatever that order happens to produce. Measured on a 200-row set with a
+    40-way tie at the top, the spread across tie orders was **0.29 BEDROC units** —
+    the same model scored anywhere from 0.11 to 0.40 depending on numpy's
+    tie-breaking.
+
+    Averaging the weight within each tied block removes the dependence entirely: it
+    is the expected value over all consistent orderings, computed exactly rather
+    than by sampling. A fully constant score vector then returns the chance value,
+    which is the correct statement about a model with no ranking information — not
+    ``None``, and certainly not the 1.0 that naive argsort produced.
+    """
+    n = len(score)
     order = np.argsort(-score, kind="stable")
     ranks = np.empty(n, dtype=np.float64)
     ranks[order] = np.arange(1, n + 1)
-    w = np.exp(-alpha * ranks / n)
-    total_w = float(w.sum())
-    if total_w <= 0:
-        return None
-    s = float(w[y_true == 1].sum())
+    weights = np.exp(-alpha * ranks / n)
+
+    _, inverse = np.unique(score, return_inverse=True)
+    n_groups = int(inverse.max()) + 1 if n else 0
+    if n_groups == n:
+        return weights, 0
+
+    averaged = np.empty(n, dtype=np.float64)
+    for group in range(n_groups):
+        mask = inverse == group
+        if mask.sum() > 1:
+            averaged[mask] = weights[mask].mean()
+        else:
+            averaged[mask] = weights[mask]
+    return averaged, int((np.bincount(inverse) > 1).sum())
+
+
+def bedroc_detail(
+    y_true: np.ndarray, y_score: np.ndarray, alpha: float = 20.0
+) -> dict[str, Any]:
+    """BEDROC with everything needed to interpret it.
+
+    Returns the standard score plus the raw RIE, both bounds, the chance baseline and
+    a tie count — because a BEDROC number on its own is not interpretable. A caller
+    that reports only ``bedroc`` is reporting a number whose meaning depends on the
+    active fraction it was computed at.
+    """
+    y = np.asarray(y_true).astype(int)
+    score = np.asarray(y_score, dtype=float)
+    n = len(y)
+    n_act = int(y.sum())
+    out: dict[str, Any] = {
+        "n": n,
+        "n_active": n_act,
+        "active_fraction": round(n_act / n, 6) if n else None,
+        "alpha": alpha,
+        "bedroc": None,
+        "rie": None,
+        "rie_min": None,
+        "rie_max": None,
+        "chance_bedroc": None,
+        "tied_groups": None,
+        "undefined_reason": None,
+    }
+    if n == 0:
+        out["undefined_reason"] = "empty input"
+        return out
+    if n_act == 0:
+        out["undefined_reason"] = "no actives: RIE is undefined"
+        return out
+    if n_act == n:
+        # Every row is active, so every ranking is both best and worst. RDKit returns
+        # 1.0 here; there is no information in the metric, so it is reported as
+        # undefined rather than as a perfect result.
+        out["undefined_reason"] = "all rows are active: BEDROC carries no information"
+        return out
+
+    weights, tied = _tie_averaged_weights(score, alpha)
+    total_w = float(np.exp(-alpha * np.arange(1, n + 1) / n).sum())
     baseline = n_act * total_w / n
-    rie = s / baseline
-    # Perfect ranking: the n_act highest-weight positions.
-    s_max = float(np.sort(w)[-n_act:].sum())
-    rie_max = s_max / baseline
-    if rie_max - 1.0 <= 1e-12:
-        return None
-    return float((rie - 1.0) / (rie_max - 1.0))
+    rie = float(weights[y == 1].sum()) / baseline
+    rie_min, rie_max = bedroc_bounds(n_act, n, alpha)
+    chance = (1.0 - rie_min) / (rie_max - rie_min)
+
+    out.update(
+        {
+            "rie": rie,
+            "rie_min": rie_min,
+            "rie_max": rie_max,
+            "chance_bedroc": chance,
+            "tied_groups": tied,
+        }
+    )
+
+    if np.unique(score).size < 2:
+        # A fully constant vector has no ranking at all. Tie-averaging makes the
+        # value computable (it is the chance value), but returning it would let a
+        # model with zero ranking information report a number that reads like a
+        # measurement. Phase 1 removed exactly that artefact — BEDROC 1.0 for a
+        # constant vector — so the refusal is kept, with the chance value still
+        # reported so a reader can see what was declined.
+        out["undefined_reason"] = (
+            "constant score vector: no ranking exists. chance_bedroc is the value an "
+            "uninformative ranking would score, and is not the model's result"
+        )
+        return out
+
+    if rie_max - rie_min <= 1e-12:
+        out["undefined_reason"] = "degenerate bounds"
+        return out
+    out["bedroc"] = float((rie - rie_min) / (rie_max - rie_min))
+    return out
+
+
+def bedroc(y_true: np.ndarray, y_score: np.ndarray, alpha: float = 20.0) -> float | None:
+    """BEDROC (Truchon & Bayly 2007) — early-recognition ranking quality.
+
+    The standard definition:
+
+        w(r)    = exp(-alpha * r / N)              r = 1..N, rank 1 is best
+        W       = sum of w over all ranks
+        S       = sum of w over the actives' ranks
+        RIE     = S / (n_act * W / N)              E[RIE] = 1 for an uninformative ranking
+        BEDROC  = (RIE - RIE_min) / (RIE_max - RIE_min)
+
+    **This function previously used ``(RIE - 1) / (RIE_max - 1)``, which is not the
+    standard normalisation and is wrong in a specific, consequential way.** Because
+    RIE legitimately falls below 1 for a worse-than-chance ranking, the old formula
+    produced negative values — and a negative BEDROC is impossible under the
+    standard definition, since RIE_min is by construction the *worst possible*
+    ranking. The Phase 2 report's "BEDROC −0.413" was therefore not a BEDROC at all;
+    it was a mis-normalised RIE.
+
+    Under the corrected definition the useful reference point is
+    :func:`bedroc_chance`, which is **not zero** (0.055 at an active fraction of
+    0.01, 0.204 at 0.20). Compare against that, not against 0.
+
+    alpha = 20 puts most of the weight in the top ~8 % of the list.
+
+    Returns ``None`` when no ranking exists: no actives, all rows active, or a
+    constant score vector. Ties among *otherwise distinct* scores are averaged rather
+    than broken arbitrarily, so the result does not depend on numpy's tie-breaking.
+    Use :func:`bedroc_detail` to see the bounds and the chance baseline alongside.
+    """
+    return bedroc_detail(y_true, y_score, alpha)["bedroc"]
 
 
 def bootstrap_ci(

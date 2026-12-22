@@ -41,6 +41,14 @@ def main() -> int:
     ap.add_argument("--per-target", type=int, default=1000)
     ap.add_argument("--limit-targets", type=int, default=None)
     ap.add_argument("--refresh", action="store_true")
+    ap.add_argument(
+        "--db",
+        default=str(DB),
+        help=(
+            "SQLite database path. Use a NEW or copied file for upgrades; the default "
+            "data/np_core.sqlite is the local API store and is not modified by inspection."
+        ),
+    )
     args = ap.parse_args()
 
     registry = TargetRegistry.load(REGISTRY)
@@ -48,8 +56,9 @@ def main() -> int:
     if args.limit_targets:
         targets = targets[: args.limit_targets]
 
-    store = EvidenceStore(DB)
+    store = EvidenceStore(args.db)
     store.upsert_targets(registry.records, registry_version=registry.version)
+    before = store.stats().experimental_evidence
 
     t0 = time.time()
     total = 0
@@ -64,6 +73,7 @@ def main() -> int:
                 cache_dir=CACHE,
                 max_records=args.per_target,
                 refresh=args.refresh,
+                target_family=target.family,
             )
         except Exception as exc:
             failures.append({"target_id": target.target_id, "reason": str(exc)})
@@ -81,16 +91,29 @@ def main() -> int:
             )
 
     stats = store.stats()
+    version_counts = store.semantic_version_counts()
     store.set_meta("evidence_loaded_at", time.strftime("%Y-%m-%dT%H:%M:%S%z"))
     store.close()
 
     print(f"\nloaded {total:,} evidence records for {len(compounds):,} compounds "
           f"in {time.time() - t0:.0f}s")
     print(f"store: {stats.to_dict()}")
+    print(
+        f"experimental rows before={before}, after={stats.experimental_evidence}, "
+        f"upserted in this run={total}, failed targets={len(failures)}"
+    )
+    print(f"semantic_schema_version counts: {version_counts}")
+    if before and total and stats.experimental_evidence < before:
+        print("WARNING: experimental row count decreased — investigate before using this store")
     if failures:
         print(f"failed targets ({len(failures)}):")
         for f in failures[:10]:
             print(f"  {f['target_id']}: {f['reason']}")
+        print(
+            "partial reload: at least one target failed; the store is incomplete and must not be "
+            "promoted as a completed refresh"
+        )
+        return 1
     return 0
 
 

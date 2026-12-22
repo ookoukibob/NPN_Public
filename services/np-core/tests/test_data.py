@@ -109,7 +109,11 @@ class TestQualifiersAndEndpoints:
         assert _qualifier("<") is Qualifier.LESS_THAN
         assert _qualifier(">") is Qualifier.GREATER_THAN
         assert _qualifier(">=") is Qualifier.GREATER_EQUAL
-        assert _qualifier(None) is Qualifier.EXACT
+        # An absent relation is a reported number *without* a stated relation: that is
+        # not an equality, and it is not a parse failure either. See
+        # `test_parser_integrity.TestAbsentRelation` for the measured consequence.
+        assert _qualifier(None) is Qualifier.UNSPECIFIED
+        assert _qualifier("") is Qualifier.UNSPECIFIED
 
     def test_censored_value_retains_its_qualifier(self):
         rec, _ = activity_to_evidence(
@@ -147,12 +151,12 @@ class TestMechanismMapping:
 
     def test_agonist_annotation_is_respected(self):
         assert _mechanism_from_activity(
-            activity(action_type="AGONIST"), Endpoint.EC50
+            activity(action_type="AGONIST", assay_type="B"), Endpoint.EC50, "gpcr"
         ) is Mechanism.AGONIST
 
     def test_antagonist_annotation_is_respected(self):
         assert _mechanism_from_activity(
-            activity(action_type="ANTAGONIST"), Endpoint.IC50
+            activity(action_type="ANTAGONIST", assay_type="B"), Endpoint.IC50, "gpcr"
         ) is Mechanism.ANTAGONIST
 
     def test_inhibitor_is_class_dependent(self):
@@ -162,25 +166,33 @@ class TestMechanismMapping:
         antagonist was stored as an enzyme inhibitor; the assay-technique gate then judged
         a cAMP assay unable to observe it and the assessment abstained on real data.
         """
+        # G-02: on a receptor, INHIBITOR alone is not a conventional antagonist
+        # claim. The raw source annotation remains available in source_action_type;
+        # the mechanism stays explicitly unknown.
         assert _mechanism_from_activity(
-            activity(action_type="INHIBITOR"), Endpoint.IC50, "gpcr"
-        ) is Mechanism.ANTAGONIST
+            activity(action_type="INHIBITOR", assay_type="F"), Endpoint.IC50, "gpcr"
+        ) is Mechanism.UNKNOWN
         assert _mechanism_from_activity(
-            activity(action_type="INHIBITOR"), Endpoint.IC50, "enzyme"
+            activity(action_type="INHIBITOR", assay_type="F"), Endpoint.IC50, "enzyme"
         ) is Mechanism.ENZYME_INHIBITOR
         assert _mechanism_from_activity(
-            activity(action_type="INHIBITOR"), Endpoint.IC50, "transporter"
+            activity(action_type="INHIBITOR", assay_type="F"), Endpoint.IC50, "transporter"
         ) is Mechanism.TRANSPORTER_INHIBITOR
 
-    def test_blocker_on_a_gpcr_is_a_channel_blocker(self):
+    def test_blocker_is_only_a_channel_blocker_on_ion_channel(self):
         assert _mechanism_from_activity(
-            activity(action_type="BLOCKER"), Endpoint.IC50, "gpcr"
+            activity(action_type="BLOCKER", assay_type="F"), Endpoint.IC50, "ion_channel"
         ) is Mechanism.CHANNEL_BLOCKER
+        # Phase 3.9.1.1: receptor families do not acquire a channel-blocker label.
+        for family in ("gpcr", "nuclear_receptor"):
+            assert _mechanism_from_activity(
+                activity(action_type="BLOCKER", assay_type="B"), Endpoint.KI, family
+            ) is Mechanism.UNKNOWN
 
     def test_class_inconsistent_action_is_unknown(self):
         """An agonist annotation on an enzyme has no class-consistent reading."""
         assert _mechanism_from_activity(
-            activity(action_type="AGONIST"), Endpoint.EC50, "enzyme"
+            activity(action_type="AGONIST", assay_type="F"), Endpoint.EC50, "enzyme"
         ) is Mechanism.UNKNOWN
 
     def test_no_annotation_with_a_binding_endpoint_is_binding_only(self):

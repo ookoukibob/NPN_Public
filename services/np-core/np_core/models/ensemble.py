@@ -116,6 +116,205 @@ class EnsembleResult:
 CALIBRATABLE_KINDS = {"z_score", "raw", "rank", "regression"}
 
 
+def _gate_from_predictions(predictions: dict[str, Any]) -> dict[str, Any] | None:
+    """Derive the domain gate from each prediction's **own** domain provenance.
+
+    R9 (Phase 3.2.2). Re-deriving `domain_gate_eligible(tier, status)` inside `combine()` from
+    the *caller's* context only moved the trust boundary one step: a caller that supplies a
+    matching forged pair `tier="out_of_domain", validation_status="validated"` is accepted,
+    because nothing checks those values against the prediction they claim to describe.
+
+    The authoritative source is the prediction itself. Each `Prediction` carries a
+    `domain_detail` with its **own** `tier` and its **own** `thresholds.validation_status`,
+    attached by the adapter that computed them. Reading eligibility from there means a caller
+    cannot grant withholding by assertion, and one model's validated status cannot be lent to
+    another.
+
+    Returns `None` when no prediction carries a `domain_detail` at all — in which case the
+    caller's context is used as a fallback and the decision records that it did.
+    """
+    try:
+        from .applicability import _domain_gate_inputs
+        from .domain_gate import aggregate_domain_gate
+    except Exception:  # pragma: no cover - import cycle guard
+        return None
+
+    items = [p for p in predictions.values() if p is not None]
+    if not items:
+        return None
+    # `domain_detail` defaults to `{}`, so "is it present" is the wrong test. What makes a
+    # prediction authoritative is that its domain actually reported something: a tier, a
+    # validation status, or a threshold record. An empty dict means the adapter attached no
+    # domain evidence and the caller's context is the only source left.
+    def _has_provenance(pred: Any) -> bool:
+        detail = getattr(pred, "domain_detail", None)
+        if not isinstance(detail, dict) or not detail:
+            return False
+        if detail.get("tier") is not None:
+            return True
+        thresholds = detail.get("thresholds")
+        if isinstance(thresholds, dict) and thresholds.get("validation_status") is not None:
+            return True
+        return False
+
+    if not any(_has_provenance(p) for p in items):
+        return None
+
+    avail = [p for p in items if getattr(p, "available", True)]
+    gate = aggregate_domain_gate(_domain_gate_inputs(avail))
+    return {
+        "eligible": bool(getattr(gate, "eligible", False)),
+        "tier": getattr(gate, "tier", None),
+        "validation_status": getattr(gate, "validation_status", None),
+        "models": ", ".join(
+            sorted(
+                k
+                for k, v in (getattr(gate, "contributing_models", None) or {}).items()
+                if v.get("eligible")
+            )
+        ),
+        "rule": getattr(gate, "rule", None),
+    }
+
+
+def _read_domain_gate(
+    context: dict[str, Any], *, predictions: dict[str, Any] | None = None
+) -> dict[str, Any]:
+    """Read the domain gate from `context`, treating *absent* as ineligible.
+
+    The three domain facts are read as three separate keys:
+
+    * ``domain_gate_eligible`` (bool) — the decision, from `domain_gate_eligible`;
+    * ``domain_tier`` / ``domain_validation_status`` — what produced it, for the reason text.
+
+    ``applicability_in_domain`` is **not** read here, and must not be reintroduced. It carried
+    three different facts at once: `marginal` is `False`, so it triggered ensemble abstention
+    that `AbstentionPolicy(abstain_on_marginal=False)` does not; and an `unvalidated`
+    `out_of_domain` triggered it too, though the single-model policy only warns. One layer
+    above the same evidence, the base model presented a number and the ensemble refused.
+
+    Missing keys are not eligible. An old caller that passes no gate does not thereby license
+    abstention *or* publication — it simply has not asked the domain question, and the result
+    records that as ``source="absent"`` rather than silently guessing an answer from the
+    deprecated boolean.
+    """
+    raw = context.get("domain_gate_eligible")
+    if raw is None:
+        return {
+            "eligible": False,
+            "source": "absent",
+            "note": (
+                "domain_gate_eligible was absent from the caller's context; absent is not "
+                "eligible, so no domain abstention was applied. The deprecated "
+                "'applicability_in_domain' boolean is no longer read: it could not distinguish "
+                "a marginal observation, or an unvalidated exclusion, from a validated one"
+            ),
+            "tier": context.get("domain_tier"),
+            "validation_status": context.get("domain_validation_status"),
+            "models": "",
+        }
+    # **R9 (Phase 3.2.2): the prediction's own provenance outranks the caller's context.**
+    #
+    # Phase 3.2.1 re-derived the predicate from the caller's `tier`/`status`, which only moved
+    # the trust boundary: a caller supplying a matching forged pair was still accepted. The
+    # authoritative values are the ones each prediction carries in its own `domain_detail`.
+    derived = _gate_from_predictions(predictions) if predictions else None
+    if derived is not None:
+        source = "prediction_provenance"
+        eligible = derived["eligible"]
+        tier = derived["tier"]
+        status = derived["validation_status"]
+        claimed_tier = context.get("domain_tier")
+        claimed_status = context.get("domain_validation_status")
+        note = (
+            f"eligibility derived from each prediction's own domain provenance "
+            f"(tier={tier!r}, validation_status={status!r})"
+        )
+        if (claimed_tier, claimed_status) != (tier, status):
+            # Observable disagreement: the caller's summary does not match the predictions.
+            source = "prediction_provenance_overrode_caller"
+            note += (
+                f"; the caller's context claimed (tier={claimed_tier!r}, "
+                f"validation_status={claimed_status!r}) and was overridden"
+            )
+        drivers = derived["models"]
+        return {
+            "eligible": eligible,
+            "source": source,
+            "note": note,
+            "tier": tier,
+            "validation_status": status,
+            "models": drivers,
+        }
+
+    # Identity comparison, not truthiness: a string "False", a 0.0, a non-empty list and a
+    # 1 are all "not the boolean True". Only the boolean True licences withholding.
+    claimed = raw is True
+    tier = context.get("domain_tier")
+    status = context.get("domain_validation_status")
+
+    # **R9 (Phase 3.2.1): re-derive the decision; do not accept the caller's word for it.**
+    #
+    # `combine()` previously took `domain_gate_eligible is True` as proof. A caller could then
+    # withhold an ensemble by asserting eligibility that the tier and status in the *same*
+    # context did not support — measured: `eligible=True` with `tier="in_domain"`, with
+    # `status="unvalidated"`, and with no tier at all all withheld. That put a second, forgeable
+    # policy boundary above the authoritative one.
+    #
+    # The authoritative predicate is `domain_gate_eligible(tier, status)` from
+    # `models/domain_gate.py`; the boolean is now a *claim* that must agree with it. Where they
+    # disagree the predicate wins and the disagreement is recorded, so a caller cannot widen or
+    # narrow the policy by assertion.
+    #
+    # A missing gate stays ineligible (absent is not licence), and a missing *tier* stays
+    # ineligible — never silently promoted to "validated out-of-domain".
+    from .domain_gate import domain_gate_eligible as _predicate
+
+    authoritative = _predicate(tier, status)
+    if claimed and not authoritative:
+        eligible = False
+        note = (
+            f"the caller asserted domain_gate_eligible=True but the accompanying evidence does "
+            f"not support it (tier={tier!r}, validation_status={status!r}); the authoritative "
+            "predicate is what decides, so no domain abstention was applied"
+        )
+        source = "caller_disagreed_with_predicate"
+    elif not claimed and authoritative:
+        # The caller withheld permission the evidence grants. We do not override it — a caller
+        # being *more* conservative is not a safety failure — but the mismatch is recorded.
+        eligible = False
+        note = (
+            f"the caller asserted domain_gate_eligible=False although the evidence qualifies "
+            f"(tier={tier!r}, validation_status={status!r}); the stricter caller choice is "
+            "honoured and recorded"
+        )
+        source = "caller_stricter_than_predicate"
+    else:
+        eligible = authoritative
+        source = "context"
+        if not eligible:
+            note = (
+                f"the domain gate was consulted and did not licence withholding "
+                f"(tier={tier!r}, validation_status={status!r})"
+            )
+        else:
+            note = (
+                f"a validated out-of-domain exclusion licences withholding "
+                f"(tier={tier!r}, validation_status={status!r})"
+            )
+    drivers = context.get("domain_gate_models")
+    if isinstance(drivers, (list, tuple, set)):
+        drivers = ", ".join(sorted(str(d) for d in drivers))
+    return {
+        "eligible": eligible,
+        "source": source,
+        "note": note,
+        "tier": tier,
+        "validation_status": status,
+        "models": drivers if isinstance(drivers, str) else "",
+    }
+
+
 class EnsembleMetaModel:
     """Logistic stacker over base-model scores and context features."""
 
@@ -359,7 +558,28 @@ class EnsembleMetaModel:
         context: dict[str, Any],
         abstain_spread: float = 0.35,
     ) -> EnsembleResult:
-        """Combine base predictions into one ensemble result, or abstain."""
+        """Combine base predictions into one ensemble result, or abstain.
+
+        Target-level scientific holds take precedence over stacking. The pooled meta-model
+        hold is applied after checking whether any base model covers this target, preserving
+        the distinction between a scientific block and a genuine coverage gap.
+        """
+        target_issue = next(
+            (
+                (prediction.domain_detail or {}).get("scientific_validity_issue")
+                for prediction in predictions.values()
+                if prediction is not None
+                and (prediction.domain_detail or {}).get("scientific_validity_issue")
+            ),
+            None,
+        )
+        if target_issue:
+            return EnsembleResult(
+                target_id, None, self._score_kind(), None, [], context, True,
+                f"base prediction withheld by scientific-validity policy: {target_issue}",
+                "cns_ensemble", self.version,
+            )
+
         contributions: list[EnsembleContribution] = []
         usable = 0
         for mid in self.model_ids:
@@ -402,6 +622,14 @@ class EnsembleMetaModel:
                 "from zero usable predictions",
                 "cns_ensemble", self.version,
             )
+        scientific_issue = context.get("scientific_validity_issue")
+        if scientific_issue:
+            return EnsembleResult(
+                target_id, None, self._score_kind(), None, contributions, context, True,
+                f"scientific validity hold: {scientific_issue}; pooled meta-model requires "
+                "retraining on corrected labels and independent validation",
+                "cns_ensemble", self.version,
+            )
         if usable < self.abstain_below_coverage:
             return EnsembleResult(
                 target_id, None, self._score_kind(), None, contributions, context, True,
@@ -431,9 +659,15 @@ class EnsembleMetaModel:
 
         abstain = False
         reason: str | None = None
-        if context.get("applicability_in_domain") is False:
+        gate = _read_domain_gate(context, predictions=predictions)
+        if gate["eligible"]:
             abstain = True
-            reason = "molecule is outside the applicability domain of the base models"
+            reason = (
+                "validated applicability-domain exclusion from "
+                f"{gate['models'] or 'the base models'}: the thresholds carrying that "
+                "exclusion are themselves validated, so the extrapolation is grounds for "
+                "withholding rather than a caveat on a published number"
+            )
         elif spread > abstain_spread:
             abstain = True
             reason = (
@@ -449,6 +683,18 @@ class EnsembleMetaModel:
         elif context.get("n_training_ligands") == 0:
             abstain = True
             reason = "the model records zero training ligands for this target"
+
+        # The domain decision is recorded on the result whether or not it withheld, so a
+        # reader can tell "the domain was consulted and permitted publication" from "the
+        # domain was never consulted" — the two states a single boolean could not express.
+        context["domain_gate_decision"] = {
+            "eligible": gate["eligible"],
+            "source": gate["source"],
+            "note": gate["note"],
+            "domain_tier": gate["tier"],
+            "domain_validation_status": gate["validation_status"],
+            "abstained_on_domain": bool(gate["eligible"]),
+        }
 
         return EnsembleResult(
             target_id=target_id,

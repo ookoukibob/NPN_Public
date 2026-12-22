@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 
-d = json.loads(Path("data/benchmarks/evaluation_v5.json").read_text(encoding="utf-8"))
+d = json.loads(Path("data/benchmarks/evaluation_v6.json").read_text(encoding="utf-8"))
 
 print("=== splits ===")
 for k, v in d["splits"].items():

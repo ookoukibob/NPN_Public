@@ -313,7 +313,7 @@ def audit_split(df: pd.DataFrame, split: Split, *, scaffold_kind: str = "murcko"
                 LeakageFinding(
                     "compound_leak", "fatal",
                     f"{len(shared)} compound(s) appear in both train and test — this is not a cold split",
-                    len(shared), sorted(shared)[:10],
+                    len(shared), _safe_sorted(shared)[:10],
                 )
             )
 
@@ -325,7 +325,7 @@ def audit_split(df: pd.DataFrame, split: Split, *, scaffold_kind: str = "murcko"
                 LeakageFinding(
                     "target_leak", "fatal",
                     f"{len(shared)} target(s) appear in both train and test — this is not a cold split",
-                    len(shared), sorted(shared)[:10],
+                    len(shared), _safe_sorted(shared)[:10],
                 )
             )
 
@@ -337,7 +337,7 @@ def audit_split(df: pd.DataFrame, split: Split, *, scaffold_kind: str = "murcko"
                 LeakageFinding(
                     "scaffold_leak", "fatal",
                     f"{len(shared)} scaffold(s) appear in both train and test",
-                    len(shared), sorted(shared)[:10],
+                    len(shared), _safe_sorted(shared)[:10],
                 )
             )
 
@@ -349,7 +349,7 @@ def audit_split(df: pd.DataFrame, split: Split, *, scaffold_kind: str = "murcko"
                 LeakageFinding(
                     "family_leak", "fatal",
                     f"{len(shared)} target family/families appear in both folds",
-                    len(shared), sorted(shared),
+                    len(shared), _safe_sorted(shared),
                 )
             )
 
@@ -379,13 +379,26 @@ def audit_split(df: pd.DataFrame, split: Split, *, scaffold_kind: str = "murcko"
                     "publication_shared", "warning",
                     f"{len(shared)} publication(s) contribute rows to both train and test; "
                     "the test rows are not independent evidence for those publications",
-                    len(shared), sorted(shared)[:10],
+                    len(shared), _safe_sorted(shared)[:10],
                 )
             )
 
     if not findings:
         findings.append(LeakageFinding("clean", "info", "no leakage detected", 0))
     return findings
+
+
+def _safe_sorted(values) -> list[str]:
+    """Sort heterogeneous values for display without raising.
+
+    A column of identifiers can legitimately mix `str` and `float('nan')` — pandas turns
+    `None` into NaN, and a publication group is genuinely absent for some rows. A bare
+    `sorted()` on that mix raises `TypeError: '<' not supported between instances of 'float'
+    and 'str'`, which crashed the leakage audit on real data instead of reporting a finding.
+    Display order is not scientific content, so a total order over the string form is
+    sufficient and cannot fail.
+    """
+    return sorted({str(v) for v in values})
 
 
 def has_fatal(findings: list[LeakageFinding]) -> bool:

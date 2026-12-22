@@ -49,9 +49,7 @@ def _record(value: float = 12.0, group: str = "DOC1", **kw) -> ExperimentalEvide
                 technique=AssayTechnique.RADIOLIGAND_BINDING,
                 assay_type_raw="B",
                 assay_description="Affinity at human 5-HT2A",
-                species="Homo sapiens",
-                source_assay_confidence=9,
-                source_flags=("clean",),
+                target_organism="Homo sapiens",
             ),
         ),
         attribution=kw.pop(
@@ -147,9 +145,8 @@ class TestEvidenceRoundTrip:
         assert r.qualifier is rec.qualifier
         assert r.mechanism is rec.mechanism
         assert r.assay.technique is rec.assay.technique
-        assert r.assay.species == rec.assay.species
-        assert r.assay.source_assay_confidence == rec.assay.source_assay_confidence
-        assert r.assay.source_flags == rec.assay.source_flags
+        assert r.assay.target_organism == rec.assay.target_organism
+        assert r.assay.bao_label == rec.assay.bao_label
         assert r.attribution == rec.attribution
         assert r.transform_chain == rec.transform_chain
 

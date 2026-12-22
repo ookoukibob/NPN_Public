@@ -59,6 +59,10 @@ from np_core.bench.metrics import (  # noqa: E402
 from np_core.bench.negatives import build_all_negatives  # noqa: E402
 from np_core.bench.splits import audit_split, has_fatal, make_split  # noqa: E402
 from np_core.chem.descriptors import DESCRIPTOR_SET_VERSION  # noqa: E402
+from np_core.evidence.semantics import (  # noqa: E402
+    is_functional_effect_record,
+    mechanism_scope_for,
+)
 from np_core.models.applicability import (  # noqa: E402
     DescriptorDomain,
     SimilarityDomain,
@@ -113,6 +117,16 @@ def build_pairs(
 
     Only molar endpoints are eligible: a `%` inhibition value cannot be turned into an
     affinity label at all.
+
+    Phase 3.9.1.2 — this label is a **potency/observed-active pair**, not a claim that a
+    `mechanism` was demonstrated. `mechanism` is never a label here; it is carried only as
+    label provenance and is never an input feature. `mechanism_scope` is derived with the
+    shared helper so a binding source annotation ('antagonist' on a binding assay) is visible
+    in `mechanism_scopes` as `source_action_annotation_only`, never misread as a functional
+    effect. The binary label itself comes from the measurement value (median log10 of molar
+    values) and, for negatives, an explicitly constructed decoy; it is not conditioned on
+    mechanism scope. That task definition is intentional and unchanged; the training gate
+    qualifies only rows with a resolved source annotation and excludes functional/ADME rows.
     """
     acts = acts.copy()
     acts["value"] = pd.to_numeric(acts["value"], errors="coerce")
@@ -133,6 +147,7 @@ def build_pairs(
         med_log = group["log_value"].median()
         logs = group["log_value"]
         spread = float(logs.max() - logs.min()) if len(logs) > 1 else 0.0
+        censored = group["qualifier"] != "=" if "qualifier" in group.columns else None
         return pd.Series(
             {
                 "label": 1,
@@ -142,6 +157,61 @@ def build_pairs(
                 "log10_spread": spread,
                 "endpoints": "|".join(sorted(group["endpoint"].unique())),
                 "label_rule": "median_log10",
+                # --- Phase 3.3.8: measurement conditions carried to the label -------
+                # These were previously computed here and then discarded when `positives`
+                # was narrowed to five columns, so a label could not be traced back to the
+                # observations that produced it, could not tell whether it rested on a
+                # censored bound, and could not tell which endpoint it represented.
+                "n_endpoints": int(group["endpoint"].nunique()),
+                "n_censored": int(censored.sum()) if censored is not None else 0,
+                "fully_censored": bool(censored.all()) if censored is not None else False,
+                "qualifiers": "|".join(sorted(group["qualifier"].unique()))
+                if "qualifier" in group.columns else "",
+                "evidence_ids": "|".join(sorted(group["evidence_id"].astype(str).unique()))
+                if "evidence_id" in group.columns else "",
+                "source_record_ids": "|".join(
+                    sorted(group["source_record_id"].astype(str).unique())
+                ) if "source_record_id" in group.columns else "",
+                "assay_types": "|".join(sorted(group["assay_type"].dropna().astype(str).unique()))
+                if "assay_type" in group.columns else "",
+                "techniques": "|".join(sorted(group["technique"].dropna().astype(str).unique()))
+                if "technique" in group.columns else "",
+                "mechanisms": "|".join(sorted(group["mechanism"].dropna().astype(str).unique()))
+                if "mechanism" in group.columns else "",
+                # Phase 3.9.1.2: carry the evidential scope alongside the mechanism word, so a
+                # reviewer can tell a functional effect from a binding source annotation or a
+                # legacy/unclassified label without re-joining the source frame.
+                "mechanism_scopes": "|".join(sorted({
+                    mechanism_scope_for(
+                        assay_modality=getattr(row, "assay_modality", None),
+                        functional_effect=getattr(row, "functional_effect", None),
+                        mechanism=getattr(row, "mechanism", None),
+                        source_action_type=getattr(row, "source_action_type", None),
+                    )
+                    for row in group.itertuples(index=False)
+                })) if any(
+                    c in group.columns
+                    for c in ("assay_modality", "functional_effect", "source_action_type")
+                ) else "",
+                # Only rows whose evidential scope supports a functional effect may supply a
+                # functional mechanism word to a label's provenance. A binding assay whose source
+                # annotation says 'agonist' contributes nothing here (Phase 3.9.1.2).
+                "functional_effect_mechanisms": "|".join(sorted({
+                    str(getattr(row, "mechanism", ""))
+                    for row in group.itertuples(index=False)
+                    if is_functional_effect_record(row._asdict())
+                })) if any(
+                    c in group.columns
+                    for c in ("assay_modality", "functional_effect", "source_action_type")
+                ) else "",
+                "functional_effects": "|".join(sorted(group["functional_effect"].dropna().astype(str).unique()))
+                if "functional_effect" in group.columns else "",
+                "annotations": "|".join(
+                    sorted(group["activity_comment"].dropna().astype(str).unique())
+                ) if "activity_comment" in group.columns else "",
+                "validity_comments": "|".join(
+                    sorted(group["data_validity_comment"].dropna().astype(str).unique())
+                ) if "data_validity_comment" in group.columns else "",
             }
         )
 
@@ -153,7 +223,22 @@ def build_pairs(
 
     # Pair-level metadata for the benchmark table.
     meta_cols = positives[["target_id", "compound_key", "n_measurements", "log10_spread", "label_rule"]]
-    positives = positives[["target_id", "compound_key", "label", "value", "unit"]]
+    # Phase 3.3.8: the label frame keeps provenance and measurement conditions. The model
+    # features are unchanged — this only stops the frame from discarding what it already knows.
+    # `label_provenance` lists what a reviewer needs to audit a label; dropping it was the
+    # mechanism behind D-05 (2,680 source-declared-inactive rows becoming positives with no
+    # way to detect it downstream).
+    label_provenance = [
+        c for c in (
+            "n_endpoints", "n_censored", "fully_censored", "qualifiers",
+            "evidence_ids", "source_record_ids", "assay_types", "techniques",
+            "mechanisms", "mechanism_scopes", "functional_effect_mechanisms", "annotations",
+            "validity_comments",
+        ) if c in positives.columns
+    ]
+    positives = positives[
+        ["target_id", "compound_key", "label", "value", "unit"] + label_provenance
+    ]
 
     corpus = (
         acts[["compound_key", "canonical_smiles"]]
@@ -188,7 +273,13 @@ def build_pairs(
     pos_frames = []
     for tid, group in positives.groupby("target_id"):
         g = group.head(per_target)
-        pos_frames.append(g[["target_id", "compound_key", "label"]].assign(source="observed"))
+        # Phase 3.3.8: keep the provenance columns here too. This line previously narrowed to
+        # three columns and `meta_cols` was merged back afterwards, which is why the provenance
+        # computed in `_aggregate` never reached the final frame.
+        keep = ["target_id", "compound_key", "label"] + [
+            c for c in label_provenance if c in g.columns
+        ]
+        pos_frames.append(g[keep].assign(source="observed"))
     pos_df = pd.concat(pos_frames, ignore_index=True)
 
     if scheme == "none":
@@ -426,17 +517,34 @@ def main() -> int:
             continue
         test = pairs.iloc[split.test_idx]
         rows = []
+        no_score = 0
         for _, row in test.iterrows():
             try:
                 preds = sea.predict(row["canonical_smiles"], [row["target_id"]])
             except Exception:
+                no_score += 1
                 continue
             p = preds[0] if preds else None
             if p is None:
+                no_score += 1
                 continue
-            rows.append({"y": int(row["label"]), "score": p.score, "in_domain": p.in_domain})
+            if p.score is None or not np.isfinite(p.score):
+                # The adapter is allowed to return no score (no coverage, or no shared
+                # fingerprint bits). That is *not* a score of zero, and passing `None`
+                # straight into sklearn raised `ValueError: Input contains NaN` — the
+                # metric layer correctly refused, the caller was wrong. Such rows are
+                # excluded and counted instead of being coerced.
+                no_score += 1
+                continue
+            rows.append(
+                {"y": int(row["label"]), "score": float(p.score), "in_domain": p.in_domain}
+            )
         if not rows:
-            sea_paths[kind] = {"error": "no predictions on the test fold"}
+            sea_paths[kind] = {
+                "error": "no scored predictions on the test fold",
+                "n_test_rows": int(len(test)),
+                "n_without_score": no_score,
+            }
             continue
         df = pd.DataFrame(rows)
         y = df["y"].to_numpy()
@@ -444,6 +552,8 @@ def main() -> int:
         sea_paths[kind] = {
             "n": int(len(df)),
             "n_positives": int(y.sum()),
+            "n_without_score": no_score,
+            "coverage_of_test_fold": round(len(df) / max(1, len(test)), 4),
             "roc_auc": roc_auc(y, s),
             "pr_auc": pr_auc(y, s),
             "bedroc_alpha20": bedroc(y, s),
@@ -570,15 +680,26 @@ def main() -> int:
     return 0
 
 
-def train_boosted(pairs: pd.DataFrame, split, *, min_positives: int, seed: int, metrics_out: dict):
+def train_boosted(pairs: pd.DataFrame, split, *, min_positives: int, seed: int, metrics_out: dict,
+                  provenance: dict | None = None):
     """Fit one gradient-boosted classifier per target with enough positives.
 
     `split` is required. Passing `None` used to mean "train on every row", which silently
     converted a refused benchmark into a model fitted on all of it.
+
+    `provenance` is required in practice: Phase 3.8.5 established that this function validated nothing,
+    so a hand-built four-row frame with a `label` column reached model fitting. The frame is now
+    qualified against its declared provenance before any row is used. There is deliberately no
+    `skip_validation` / `force` / `legacy_trusted` switch — a bypass switch would restore exactly the
+    behaviour this control exists to remove.
     """
     from sklearn.calibration import IsotonicRegression
     from sklearn.ensemble import HistGradientBoostingClassifier
 
+    from np_core.bench.training_qualification import (
+        TrainingQualificationError,
+        qualify_training_frame,
+    )
     from np_core.models.boosted import _features
 
     if split is None:
@@ -586,6 +707,33 @@ def train_boosted(pairs: pd.DataFrame, split, *, min_positives: int, seed: int, 
             "train_boosted requires a usable split; training on every row is not a "
             "benchmark and must not be reachable by falling through"
         )
+
+    # ------------------------------------------------------------------
+    # Phase 3.8.5 — fail-closed qualification at the actual training boundary
+    # ------------------------------------------------------------------
+    #
+    # This runs before any row is touched. A caller-supplied frame never passes through
+    # `build_pairs`, the manifest or the dataset builder, so the check must be here.
+    #
+    # The gate does NOT decide what an inactivity annotation means. A row whose annotation is
+    # unresolved is kept with `label = pd.NA` — neither positive nor negative — and excluded from the
+    # positive set below. Resolving that question is a pharmacological decision this phase does not
+    # make.
+    pairs, qualification = qualify_training_frame(pairs, provenance=provenance)
+    metrics_out["qualification"] = qualification.as_dict()
+
+    # Only rows with a resolved positive label participate as positives. `label` is `pd.NA` for an
+    # unresolved or contradicted annotation, so a comparison against 1 is False for those rows rather
+    # than silently treating the missing value as negative.
+    positive_mask = pairs["label"].eq(1)
+    if not positive_mask.any():
+        raise TrainingQualificationError(
+            "no row carries a resolved positive label after qualification",
+            control="training_entrypoint",
+            reason_code="no_qualified_positives",
+            detail={"rows": int(len(pairs))},
+        )
+
     train_idx = set(split.train_idx.tolist())
     valid_idx = set(split.valid_idx.tolist())
     models: dict[str, TargetModel] = {}
@@ -635,6 +783,12 @@ def train_boosted(pairs: pd.DataFrame, split, *, min_positives: int, seed: int, 
                 metrics["roc_auc_calibrated"] = roc_auc(y_va, cal)
                 metrics["ece_calibrated"] = expected_calibration_error(y_va, cal)["ece"]
                 metrics["brier_calibrated"] = brier(y_va, cal)
+                # The spread of calibrated probabilities around the observed outcomes.
+                # Stored so serving can report an *empirical* uncertainty instead of
+                # fabricating one: this is how far the calibrated probability actually sat
+                # from the observed rate on the validation fold.
+                residual = cal - y_va.astype(float)
+                metrics["calibration_residual_sd"] = float(np.sqrt(np.mean(residual**2)))
             except Exception as exc:
                 metrics["calibration_error"] = str(exc)
                 calibrator = None

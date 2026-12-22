@@ -9,10 +9,12 @@ silently absent.
 from __future__ import annotations
 
 import json
+import pickle
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
+from ..diagnostics import describe, log_exception
 from ..store.sqlite_store import EvidenceStore
 from ..targets.registry import TargetRegistry
 
@@ -23,6 +25,11 @@ DB_PATH = DATA / "np_core.sqlite"
 MODELS_DIR = DATA / "models"
 DATASETS_DIR = DATA / "datasets"
 
+#: The dataset the models are trained on. Named explicitly rather than inferred:
+#: the directory also holds the frozen external validation set, and letting the
+#: API report whichever manifest sorts last would silently swap the answer.
+TRAINING_DATASET_ID = "cns_chembl_v1"
+
 
 @dataclass
 class Runtime:
@@ -31,6 +38,7 @@ class Runtime:
     models: dict[str, Any] = field(default_factory=dict)
     model_status: dict[str, dict[str, Any]] = field(default_factory=dict)
     dataset_manifest: dict[str, Any] | None = None
+    dataset_manifests: dict[str, dict[str, Any]] = field(default_factory=dict)
     ensemble: Any = None
 
     def load(self) -> "Runtime":
@@ -42,9 +50,35 @@ class Runtime:
         return self
 
     def _load_dataset_manifest(self) -> None:
-        candidates = sorted(DATASETS_DIR.glob("*.manifest.json"))
-        if candidates:
-            self.dataset_manifest = json.loads(candidates[-1].read_text(encoding="utf-8"))
+        """Load every dataset manifest; designate the training one explicitly.
+
+        ``data/datasets/`` now holds more than one manifest — the training set
+        (``cns_chembl_v1``) and the frozen external validation set
+        (``external_pdsp_ki``). Picking by filename sort would let an external
+        dataset silently become "the" dataset the API reports, so the training
+        manifest is selected by dataset id and the rest are kept alongside it.
+        """
+        self.dataset_manifests = {}
+        for path in sorted(DATASETS_DIR.glob("*.manifest.json")):
+            try:
+                manifest = json.loads(path.read_text(encoding="utf-8"))
+            except (OSError, json.JSONDecodeError):
+                continue
+            dataset_id = manifest.get("dataset_id") or path.name.removesuffix(
+                ".manifest.json"
+            )
+            self.dataset_manifests[dataset_id] = manifest
+
+        training = self.dataset_manifests.get(TRAINING_DATASET_ID)
+        if training is None:
+            # Fall back to the newest manifest that describes a training set: it
+            # carries the activity hash, which external validation sets do not.
+            hashed = [
+                (mid, m) for mid, m in self.dataset_manifests.items() if m.get("activity_sha256")
+            ]
+            if hashed:
+                training = sorted(hashed, key=lambda kv: kv[1].get("created_at") or "")[-1][1]
+        self.dataset_manifest = training
 
     def _load_models(self) -> None:
         """Load every artifact we can, and record why the others are not loaded."""
@@ -58,9 +92,16 @@ class Runtime:
                 import joblib
 
                 self.models["sea_lite"] = joblib.load(sea_path)
-                self.model_status["sea_lite"] = {"loaded": True, "path": str(sea_path)}
+                self.model_status["sea_lite"] = {"loaded": True, "artifact": Path(sea_path).name}
             except Exception as exc:
-                self.model_status["sea_lite"] = {"loaded": False, "reason": str(exc)}
+                description = describe(exc, code=_artifact_load_code(exc))
+                log_exception(description, where="runtime.load(sea_lite)", error=exc)
+                self.model_status["sea_lite"] = {
+                    "loaded": False,
+                    "reason": description.public_message,
+                    "error_code": description.code,
+                    "error_type": description.error_type,
+                }
         else:
             self.model_status["sea_lite"] = {
                 "loaded": False,
@@ -71,13 +112,50 @@ class Runtime:
         if boosted_path.exists():
             try:
                 self.models["boosted_target_clf"] = BoostedTargetClassifier.load(boosted_path)
-                self.model_status["boosted_target_clf"] = {"loaded": True, "path": str(boosted_path)}
+                self.model_status["boosted_target_clf"] = {"loaded": True, "artifact": Path(boosted_path).name}
             except Exception as exc:
-                self.model_status["boosted_target_clf"] = {"loaded": False, "reason": str(exc)}
+                description = describe(exc, code=_artifact_load_code(exc))
+                log_exception(description, where="runtime.load(boosted_target_clf)", error=exc)
+                self.model_status["boosted_target_clf"] = {
+                    "loaded": False,
+                    "reason": description.public_message,
+                    "error_code": description.code,
+                    "error_type": description.error_type,
+                }
         else:
             self.model_status["boosted_target_clf"] = {
                 "loaded": False,
                 "reason": "no trained artifact; run scripts/train_models.py",
+            }
+
+        # Affinity regression: one target, one endpoint. Loaded through its own adapter so the
+        # artifact schema lives in one place and the trainer and loader cannot drift.
+        aff_path = MODELS_DIR / "drd2_ki_regressor.joblib"
+        if aff_path.exists():
+            try:
+                from ..models.affinity import AffinityRegressor
+
+                self.models["drd2_ki_regressor"] = AffinityRegressor.load(aff_path)
+                self.model_status["drd2_ki_regressor"] = {
+                    "loaded": True,
+                    "artifact": Path(aff_path).name,
+                }
+            except Exception as exc:
+                description = describe(exc, code=_artifact_load_code(exc))
+                log_exception(description, where="runtime.load(drd2_ki_regressor)", error=exc)
+                self.model_status["drd2_ki_regressor"] = {
+                    "loaded": False,
+                    "reason": description.public_message,
+                    "error_code": description.code,
+                    "error_type": description.error_type,
+                }
+        else:
+            self.model_status["drd2_ki_regressor"] = {
+                "loaded": False,
+                "reason": (
+                    "no trained affinity artifact; the regression task is unavailable until one is "
+                    "fitted"
+                ),
             }
 
         ens_path = MODELS_DIR / "cns_ensemble.json"
@@ -86,16 +164,30 @@ class Runtime:
                 self.ensemble = EnsembleMetaModel.from_dict(
                     json.loads(ens_path.read_text(encoding="utf-8"))
                 )
-                self.model_status["cns_ensemble"] = {"loaded": True, "path": str(ens_path)}
+                self.model_status["cns_ensemble"] = {"loaded": True, "artifact": Path(ens_path).name}
             except Exception as exc:
-                self.model_status["cns_ensemble"] = {"loaded": False, "reason": str(exc)}
+                description = describe(exc, code=_artifact_load_code(exc))
+                log_exception(description, where="runtime.load(cns_ensemble)", error=exc)
+                self.model_status["cns_ensemble"] = {
+                    "loaded": False,
+                    "reason": description.public_message,
+                    "error_code": description.code,
+                    "error_type": description.error_type,
+                }
         else:
             self.model_status["cns_ensemble"] = {
                 "loaded": False,
                 "reason": "no fitted meta-model; run scripts/train_models.py",
             }
 
-    def ready(self) -> dict[str, Any]:
+    def ready_internal(self) -> dict[str, Any]:
+        """Internal readiness, **including the raw status dict**. Never return this to a client.
+
+        Kept separate from `ready()` so a response can only be built from the projected form.
+        The split is the whole point: before this existed, `/api/health` spread `ready()` straight
+        into its response, so `model_status` reached the wire unprojected and a poisoned entry
+        published an absolute path.
+        """
         return {
             "registry_loaded": self.registry is not None,
             "registry_targets": len(self.registry) if self.registry else 0,
@@ -111,6 +203,38 @@ class Runtime:
             if self.dataset_manifest
             else None,
         }
+
+    def ready(self) -> dict[str, Any]:
+        """Public readiness. This is the only readiness a transport may return.
+
+        `models` is projected through the single canonical status boundary; every other field is
+        a boolean, a count or a dataset identifier produced by this class.
+        """
+        from . import schemas
+
+        document = self.ready_internal()
+        document["models"] = schemas.sanitize_model_status(self.model_status)
+        return document
+
+
+def _artifact_load_code(exc: BaseException) -> str:
+    """Classify an exception **raised while loading an artifact**.
+
+    **§10.1 Phase 3.3.4.** The class alone cannot say "artifact incompatible" — a `ValueError` is
+    raised by a corrupted file, by a schema mismatch and by arithmetic inside a constructor. This
+    call site is the one that knows the answer, so it supplies the category instead of letting the
+    generic mapping guess.
+    """
+    if isinstance(exc, FileNotFoundError):
+        return "artifact_missing"
+    if isinstance(exc, (PermissionError, IsADirectoryError, EOFError, pickle.UnpicklingError)):
+        return "artifact_load_failed"
+    if isinstance(exc, (json.JSONDecodeError, UnicodeDecodeError)):
+        return "artifact_load_failed"
+    if isinstance(exc, (ValueError, KeyError, TypeError, AttributeError)):
+        # Decoded, but not the shape this build expects.
+        return "artifact_incompatible"
+    return "artifact_load_failed"
 
 
 RUNTIME = Runtime()

@@ -107,6 +107,11 @@ CREATE TABLE IF NOT EXISTS experimental_evidence (
     data_validity_comment TEXT,
     activity_comment TEXT,
     transform_chain_json TEXT NOT NULL,
+    source_action_type TEXT,
+    target_family TEXT,
+    assay_modality TEXT,
+    functional_effect TEXT,
+    semantic_schema_version INTEGER NOT NULL DEFAULT 1,
     payload_hash TEXT NOT NULL,
     ingested_at TEXT NOT NULL
 );
@@ -207,6 +212,47 @@ class StoreStats:
         }
 
 
+#: Legacy assay keys written by earlier code versions, mapped to their corrected names.
+#:
+#: `species` was the TARGET organism, not an assay-system species, so it becomes `target_organism`.
+#: `cell_system` held a BAO assay-format label, so it becomes `bao_label`.
+#: `source_flags` and `source_assay_confidence` were removed outright - the first duplicated
+#: `activity_comment`, the second could never hold a value - so they are dropped on read rather
+#: than resurrected under a new name.
+_LEGACY_ASSAY_KEYS = {
+    "species": "target_organism",
+    "cell_system": "bao_label",
+}
+_REMOVED_ASSAY_KEYS = frozenset({"source_flags", "source_assay_confidence"})
+
+
+def _translate_legacy_assay_keys(payload: dict) -> dict:
+    """Translate an `assay_json` payload from any prior schema to the current one.
+
+    A row written before the rename still carries the old keys. Without this, reading an existing
+    database raises TypeError, which is a schema migration problem masquerading as a code bug.
+    """
+    out: dict = {}
+    for key, value in payload.items():
+        if key in _REMOVED_ASSAY_KEYS:
+            continue
+        out[_LEGACY_ASSAY_KEYS.get(key, key)] = value
+    # `AssayContext(**payload)` performs no type coercion, so a value serialized as a plain string
+    # came back as a string while a freshly constructed record held the enum. That is a real
+    # round-trip defect: identity comparisons across a store cycle failed.
+    if isinstance(out.get("technique"), str):
+        try:
+            out["technique"] = AssayTechnique(out["technique"])
+        except ValueError:
+            out["technique"] = AssayTechnique.UNKNOWN
+    return out
+
+
+def _row_optional(row: sqlite3.Row, column: str) -> Any:
+    """Read a column that may be absent from a pre-migration row mapping."""
+    return row[column] if column in row.keys() else None
+
+
 class EvidenceStore:
     """SQLite-backed evidence repository with deterministic, idempotent upserts."""
 
@@ -216,7 +262,37 @@ class EvidenceStore:
         self._conn = sqlite3.connect(str(self.path), check_same_thread=False)
         self._conn.row_factory = sqlite3.Row
         self._conn.executescript(SCHEMA)
+        self._migrate_experimental_semantic_columns()
         self._conn.commit()
+
+    def _migrate_experimental_semantic_columns(self) -> None:
+        """Add the Phase 3.9.1 semantic columns to an existing SQLite store in place.
+
+        Additive only: existing rows are preserved; the new columns are NULL for legacy rows,
+        and `semantic_schema_version` defaults to 1. A legacy row's four semantic fields are
+        therefore absent (`None`), never fabricated as `unknown`. New rows written by this
+        build carry `semantic_schema_version=2`. No existing column is rewritten or dropped.
+        """
+        cols = {
+            str(row[1])
+            for row in self._conn.execute("PRAGMA table_info(experimental_evidence)").fetchall()
+        }
+        additions = (
+            ("source_action_type", "TEXT"),
+            ("target_family", "TEXT"),
+            ("assay_modality", "TEXT"),
+            ("functional_effect", "TEXT"),
+            ("semantic_schema_version", "INTEGER NOT NULL DEFAULT 1"),
+        )
+        missing = [(name, decl) for name, decl in additions if name not in cols]
+        if not missing:
+            return
+        # SQLite DDL is transactional: either every missing column is added or none is. A failed
+        # or interrupted migration therefore cannot leave a half-migrated store that looks
+        # current to `semantic_schema_version`.
+        with self.transaction() as c:
+            for name, decl in missing:
+                c.execute(f"ALTER TABLE experimental_evidence ADD COLUMN {name} {decl}")
 
     # -- lifecycle ---------------------------------------------------------
     def close(self) -> None:
@@ -387,9 +463,15 @@ class EvidenceStore:
                         registry_version)
                     VALUES(?,?,?,?,?,?,?,?,?,?,?,?)
                     ON CONFLICT(target_id) DO UPDATE SET
+                        gene_symbol=excluded.gene_symbol,
                         protein_name=excluded.protein_name,
+                        family=excluded.family,
+                        subfamily=excluded.subfamily,
+                        organism=excluded.organism,
+                        taxid=excluded.taxid,
                         uniprot_id=excluded.uniprot_id,
                         chembl_target_id=excluded.chembl_target_id,
+                        cns_role=excluded.cns_role,
                         systems_json=excluded.systems_json,
                         registry_version=excluded.registry_version
                     """,
@@ -447,12 +529,18 @@ class EvidenceStore:
                         mechanism, technique, assay_json, source, source_record_id,
                         attribution_json, replication_group, publication_doi, publication_pmid,
                         data_validity_comment, activity_comment, transform_chain_json,
-                        payload_hash, ingested_at)
-                    VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+                        source_action_type, target_family, assay_modality, functional_effect,
+                        semantic_schema_version, payload_hash, ingested_at)
+                    VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
                     ON CONFLICT(evidence_id) DO UPDATE SET
                         value=excluded.value, unit=excluded.unit,
                         qualifier=excluded.qualifier, mechanism=excluded.mechanism,
                         assay_json=excluded.assay_json, attribution_json=excluded.attribution_json,
+                        source_action_type=excluded.source_action_type,
+                        target_family=excluded.target_family,
+                        assay_modality=excluded.assay_modality,
+                        functional_effect=excluded.functional_effect,
+                        semantic_schema_version=excluded.semantic_schema_version,
                         payload_hash=excluded.payload_hash
                     """,
                     (
@@ -464,7 +552,9 @@ class EvidenceStore:
                         json.dumps(attribution, ensure_ascii=False),
                         r.replication_group, r.publication_doi, r.publication_pmid,
                         r.data_validity_comment, r.activity_comment,
-                        json.dumps(list(r.transform_chain)), _hash(payload), now_iso(),
+                        json.dumps(list(r.transform_chain)),
+                        r.source_action_type, r.target_family, r.assay_modality,
+                        r.functional_effect, 2, _hash(payload), now_iso(),
                     ),
                 )
                 n += 1
@@ -478,7 +568,7 @@ class EvidenceStore:
         if target_id:
             sql += " AND target_id=?"
             args.append(target_id)
-        sql += " ORDER BY target_id, endpoint, value"
+        sql += " ORDER BY target_id, endpoint, value, evidence_id"
         rows = self._conn.execute(sql, args).fetchall()
         return [self._row_to_experimental(r) for r in rows]
 
@@ -492,7 +582,8 @@ class EvidenceStore:
         return [self._row_to_experimental(r) for r in rows]
 
     def _row_to_experimental(self, row: sqlite3.Row) -> ExperimentalEvidence:
-        assay = AssayContext(**json.loads(row["assay_json"]))
+        assay_payload = json.loads(row["assay_json"])
+        assay = AssayContext(**_translate_legacy_assay_keys(assay_payload))
         attribution_dict = json.loads(row["attribution_json"])
         attribution = SourceAttribution(**attribution_dict) if attribution_dict else None
         return ExperimentalEvidence(
@@ -504,19 +595,7 @@ class EvidenceStore:
             unit=row["unit"],
             qualifier=Qualifier(row["qualifier"]),
             mechanism=Mechanism(row["mechanism"]),
-            assay=AssayContext(
-                technique=AssayTechnique(assay.technique),
-                assay_type_raw=assay.assay_type_raw,
-                assay_description=assay.assay_description,
-                species=assay.species,
-                target_variant=assay.target_variant,
-                cell_system=assay.cell_system,
-                radiologand=assay.radiologand,
-                temperature_c=assay.temperature_c,
-                ph=assay.ph,
-                source_assay_confidence=assay.source_assay_confidence,
-                source_flags=tuple(assay.source_flags),
-            ),
+            assay=assay,
             attribution=attribution,
             replication_group=row["replication_group"],
             publication_doi=row["publication_doi"],
@@ -524,6 +603,10 @@ class EvidenceStore:
             data_validity_comment=row["data_validity_comment"],
             activity_comment=row["activity_comment"],
             transform_chain=tuple(json.loads(row["transform_chain_json"])),
+            source_action_type=_row_optional(row, "source_action_type"),
+            target_family=_row_optional(row, "target_family"),
+            assay_modality=_row_optional(row, "assay_modality"),
+            functional_effect=_row_optional(row, "functional_effect"),
         )
 
     # -- computational evidence -------------------------------------------
@@ -730,6 +813,14 @@ class EvidenceStore:
             datasets=count("dataset_version"),
             models=count("model_version"),
         )
+
+    def semantic_version_counts(self) -> dict[int, int]:
+        """Rows per semantic_schema_version; version 1 rows are legacy/unclassified."""
+        rows = self._conn.execute(
+            "SELECT semantic_schema_version, COUNT(*) AS n FROM experimental_evidence "
+            "GROUP BY semantic_schema_version ORDER BY semantic_schema_version"
+        ).fetchall()
+        return {int(r[0]): int(r[1]) for r in rows}
 
     def evidence_summary_by_target(self, compound_key_value: str) -> list[dict[str, Any]]:
         rows = self._conn.execute(

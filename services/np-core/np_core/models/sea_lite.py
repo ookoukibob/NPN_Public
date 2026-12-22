@@ -46,6 +46,7 @@ import numpy as np
 from ..chem.descriptors import FINGERPRINTS, fingerprint_matrix
 from ..chem.similarity import bulk_tanimoto, sphere_exclusion_similarity
 from .base import ModelAdapter, ModelCard, Prediction
+from .scientific_validity import TARGET_LABEL_INTEGRITY_LIMITATION
 
 
 @dataclass
@@ -93,6 +94,7 @@ class SEALite(ModelAdapter):
             "2D topology only; cannot detect pharmacophore-equivalent scaffold hops",
             "targets with <10 ligands have an unreliable null and are flagged",
             "E-values are conditional on the background sample used to fit the null",
+            TARGET_LABEL_INTEGRITY_LIMITATION,
         ),
     )
 
@@ -104,12 +106,16 @@ class SEALite(ModelAdapter):
         k_neighbours: int = 50,
         exclusion_radius: float = 0.85,
         min_ligands_for_null: int = 8,
+        domain: Any = None,
     ):
         self.ligand_sets = ligand_sets
         self.fingerprint = fingerprint
         self.k = k_neighbours
         self.exclusion_radius = exclusion_radius
         self.min_ligands = min_ligands_for_null
+        #: Optional `ApplicabilityDomain`. When absent, `in_domain` falls back to the legacy
+        #: 0.30 similarity convention, which is flagged as unvalidated in `domain_detail`.
+        self.domain = domain
 
     # -- construction ------------------------------------------------------
     @classmethod
@@ -224,7 +230,7 @@ class SEALite(ModelAdapter):
                         target_id=tid,
                         score=None,
                         score_kind="raw",
-                        in_domain=False,
+                        in_domain=None,  # no model exists here, so no domain claim is made
                         available=False,
                         domain_detail={"reason": "target has no ligand set in this model"},
                         notes="target not covered by SEA-lite: no score exists, this is not a zero",
@@ -242,7 +248,7 @@ class SEALite(ModelAdapter):
                         target_id=tid,
                         score=None,
                         score_kind="raw",
-                        in_domain=False,
+                        in_domain=None,  # no model exists here, so no domain claim is made
                         available=False,
                         domain_detail={"reason": "no non-zero similarity"},
                         notes=(
@@ -262,6 +268,24 @@ class SEALite(ModelAdapter):
                 # Gumbel survival: P(M > m) = 1 - exp(-exp(-z))
                 evalue = float(ts.n_ligands * math.exp(-math.exp(-z))) if z > -5 else float(ts.n_ligands)
             score_kind = "z_score" if z is not None else "raw"
+
+            # Tiered domain, when a reference is attached. SEA-lite's own ligand set *is* the
+            # reference, so the similarity it already computed is the signal — no second pass
+            # over the fingerprints is needed.
+            tier_detail: dict[str, Any] = {}
+            in_domain: bool | None = max_sim >= 0.30
+            if self.domain is not None:
+                from .domain_tiers import DomainSignals
+
+                signals = DomainSignals(
+                    max_similarity=round(max_sim, 4),
+                    mean_similarity_topk=round(mean_sim, 4),
+                    n_ligands_compared=int(sims.size),
+                    n_positives=ts.n_ligands,
+                )
+                verdict = self.domain.judge(signals)
+                tier_detail = verdict.to_dict()
+                in_domain = verdict.in_domain
             preds.append(
                 Prediction(
                     model_id=self.card.model_id,
@@ -271,7 +295,7 @@ class SEALite(ModelAdapter):
                     score_kind=score_kind,
                     uncertainty=(float(ts.null_beta) if ts.null_beta else None),
                     uncertainty_kind="gumbel_scale_beta" if ts.null_beta else None,
-                    in_domain=max_sim >= 0.30,
+                    in_domain=in_domain,
                     domain_detail={
                         "max_similarity": round(max_sim, 4),
                         "mean_similarity": round(mean_sim, 4),
@@ -285,6 +309,12 @@ class SEALite(ModelAdapter):
                             "smaller is more surprising, not more probable"
                         ),
                         "in_domain_threshold": 0.30,
+                        "in_domain_threshold_source": (
+                            "legacy convention, NOT validated. Superseded by the tiered "
+                            "domain when one is attached; see "
+                            "docs/validation/model-reliability-and-applicability.md"
+                        ),
+                        **tier_detail,
                     },
                     notes="; ".join(ts.notes) if ts.notes else None,
                     diagnostics={

@@ -112,8 +112,22 @@ class Prediction:
     #: How the score should be read. A probability is only called a probability when a
     #: calibration step produced it.
     score_kind: Literal["probability", "regression", "rank", "z_score", "p_value", "raw"]
+    #: A per-prediction uncertainty. **`None` unless a single component has been shown to
+    #: relate to genuinely held-out error.** Not a container for "some numbers we computed":
+    #: a value here is a claim about this compound's error, and an unvalidated claim is worse
+    #: than an absent one, because it renders as a precision the model does not have.
     uncertainty: float | None = None
+    #: Names the mechanism behind `uncertainty`. `None` whenever `uncertainty` is `None` — a
+    #: kind without a value asserts a mechanism that produced nothing.
     uncertainty_kind: str | None = None
+    #: The separate quantities that *were* computed, each named for what it measures.
+    #: They are deliberately **not** combined: adding an empirical residual spread to a
+    #: sample-size adequacy heuristic in quadrature asserts that they share a scale and a
+    #: meaning, which has to be demonstrated rather than assumed. Keys are mechanism names;
+    #: values are that mechanism's number.
+    uncertainty_components: dict[str, float] = field(default_factory=dict)
+    #: Why `uncertainty` is or is not reported, in words a reviewer can act on.
+    uncertainty_note: str | None = None
     in_domain: bool | None = None
     domain_detail: dict[str, Any] = field(default_factory=dict)
     notes: str | None = None
@@ -124,6 +138,17 @@ class Prediction:
     #: feature attributions, …).
     diagnostics: dict[str, Any] = field(default_factory=dict)
 
+    def __post_init__(self) -> None:
+        """Enforce the invariant that a *kind* never travels without a *value*.
+
+        ``uncertainty_kind="isotonic_residual_sd+1/sqrt(n_positives)"`` with
+        ``uncertainty=None`` reads as "the mechanism ran and produced nothing", which is a
+        different claim from "no validated uncertainty is reported". The second is the true
+        one whenever the value is absent, so the kind is dropped rather than left dangling.
+        """
+        if self.uncertainty is None and self.uncertainty_kind is not None:
+            self.uncertainty_kind = None
+
     def to_dict(self) -> dict[str, Any]:
         return {
             "model_id": self.model_id,
@@ -133,6 +158,8 @@ class Prediction:
             "score_kind": self.score_kind if self.score is not None else None,
             "uncertainty": self.uncertainty,
             "uncertainty_kind": self.uncertainty_kind,
+            "uncertainty_components": dict(self.uncertainty_components),
+            "uncertainty_note": self.uncertainty_note,
             "in_domain": self.in_domain,
             "domain_detail": dict(self.domain_detail),
             "notes": self.notes,
