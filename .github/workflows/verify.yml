@@ -35,9 +35,11 @@ on:
   push:
     branches:
       - "agent/**"
+      - "sync/**"
   pull_request:
     branches:
       - "agent/**"
+      - "main"
   workflow_dispatch:
 
 jobs:
