@@ -39,6 +39,11 @@ CANDIDATE = (
     ROOT / "data" / "candidates" / "cns_chembl_candidate_20261218"
     / "cns_chembl_candidate_20261218.activities.parquet"
 )
+pytestmark = pytest.mark.skipif(
+    not CANDIDATE.is_file(),
+    reason="full cns_chembl_candidate_20261218 Parquet is not included in this public copy; real-record cross-pipeline tests are deferred",
+)
+
 REGISTRY = ROOT / "data" / "targets" / "cns_targets.json"
 
 

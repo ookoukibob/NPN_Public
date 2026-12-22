@@ -59,9 +59,14 @@ class TestPlatformRoutes:
         body = client.get("/api/datasets").json()
         assert body["training_dataset_id"] == "cns_chembl_v1"
         assert body["manifest"]["dataset_id"] == "cns_chembl_v1"
-        assert "external_pdsp_ki" in body["manifests"]
-        # the external set is listed, but is never the reported training set
-        assert body["manifests"]["external_pdsp_ki"]["dataset_id"] == "external_pdsp_ki"
+        external_manifest = ROOT / "data" / "datasets" / "external_pdsp_ki.manifest.json"
+        if external_manifest.is_file():
+            assert "external_pdsp_ki" in body["manifests"]
+            # the external set is listed, but is never the reported training set
+            assert body["manifests"]["external_pdsp_ki"]["dataset_id"] == "external_pdsp_ki"
+        else:
+            # Public-copy policy omits the PDSP/BindingDB-derived manifest pending redistribution review.
+            assert "external_pdsp_ki" not in body["manifests"]
 
 
 class TestReliabilityRoute:
