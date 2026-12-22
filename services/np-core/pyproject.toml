@@ -3,7 +3,7 @@ name = "np-core"
 version = "0.1.0"
 description = "CNS pharmacology intelligence core: structure standardization, target registry, evidence store, model adapters, benchmarking."
 requires-python = ">=3.11,<3.13"
-license = { text = "PolyForm-Noncommercial-1.0.0" }
+license = { text = "Apache-2.0" }
 dependencies = [
   "rdkit>=2024.3",
   "numpy>=1.26",
