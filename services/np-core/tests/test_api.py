@@ -8,6 +8,7 @@ the model artifacts, which the runtime already handles by reporting them unavail
 from __future__ import annotations
 
 import json
+from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
@@ -59,7 +60,7 @@ class TestPlatformRoutes:
         body = client.get("/api/datasets").json()
         assert body["training_dataset_id"] == "cns_chembl_v1"
         assert body["manifest"]["dataset_id"] == "cns_chembl_v1"
-        external_manifest = ROOT / "data" / "datasets" / "external_pdsp_ki.manifest.json"
+        external_manifest = Path(__file__).resolve().parents[3] / "data" / "datasets" / "external_pdsp_ki.manifest.json"
         if external_manifest.is_file():
             assert "external_pdsp_ki" in body["manifests"]
             # the external set is listed, but is never the reported training set
