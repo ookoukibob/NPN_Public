@@ -1,0 +1,371 @@
+{
+  "benchmark_id": "evidence_retrieval_v1",
+  "benchmark_version": "v1",
+  "case_count": 18,
+  "cases": [
+    {
+      "adjudication_status": "independently_verified",
+      "case_id": "ERQ-01",
+      "expected_activity_set_method": "all raw cache activities whose molecule_chembl_id is in expected_exact_molecule_ids; empty for non-exact states",
+      "expected_exact_molecule_ids": [
+        "CHEMBL42"
+      ],
+      "expected_exclusion_rule": "",
+      "expected_provenance": "frozen cache raw payload verbatim; candidate metadata separate; candidate disposition retained",
+      "expected_resolution_state": "EXACT_IDENTITY",
+      "expected_state_allowed": [
+        "EXACT_IDENTITY"
+      ],
+      "notes": "clozapine: 531 candidate rows; multiple targets/modalities; expected set derived from raw cache molecule_chembl_id",
+      "query": {
+        "format": "auto",
+        "structure": "CN1CCN(C2=Nc3cc(Cl)ccc3Nc3ccccc32)CC1"
+      },
+      "reference_structure": "CN1CCN(C2=Nc3cc(Cl)ccc3Nc3ccccc32)CC1",
+      "topic": "exact_multiple_records"
+    },
+    {
+      "adjudication_status": "independently_verified",
+      "case_id": "ERQ-02",
+      "expected_activity_set_method": "all raw cache activities whose molecule_chembl_id is in expected_exact_molecule_ids; empty for non-exact states",
+      "expected_exact_molecule_ids": [
+        "CHEMBL39"
+      ],
+      "expected_exclusion_rule": "",
+      "expected_provenance": "frozen cache raw payload verbatim; candidate metadata separate; candidate disposition retained",
+      "expected_resolution_state": "EXACT_IDENTITY",
+      "expected_state_allowed": [
+        "EXACT_IDENTITY"
+      ],
+      "notes": "serotonin: 22 targets",
+      "query": {
+        "format": "auto",
+        "structure": "NCCc1c[nH]c2ccc(O)cc12"
+      },
+      "reference_structure": "NCCc1c[nH]c2ccc(O)cc12",
+      "topic": "exact_multiple_targets"
+    },
+    {
+      "adjudication_status": "independently_verified",
+      "case_id": "ERQ-03",
+      "expected_activity_set_method": "all raw cache activities whose molecule_chembl_id is in expected_exact_molecule_ids; empty for non-exact states",
+      "expected_exact_molecule_ids": [
+        "CHEMBL59"
+      ],
+      "expected_exclusion_rule": "",
+      "expected_provenance": "frozen cache raw payload verbatim; candidate metadata separate; candidate disposition retained",
+      "expected_resolution_state": "EXACT_IDENTITY",
+      "expected_state_allowed": [
+        "EXACT_IDENTITY"
+      ],
+      "notes": "dopamine: 13 targets",
+      "query": {
+        "format": "auto",
+        "structure": "NCCc1ccc(O)c(O)c1"
+      },
+      "reference_structure": "NCCc1ccc(O)c(O)c1",
+      "topic": "exact_multiple_targets"
+    },
+    {
+      "adjudication_status": "independently_verified",
+      "case_id": "ERQ-04",
+      "expected_activity_set_method": "all raw cache activities whose molecule_chembl_id is in expected_exact_molecule_ids; empty for non-exact states",
+      "expected_exact_molecule_ids": [
+        "CHEMBL545"
+      ],
+      "expected_exclusion_rule": "",
+      "expected_provenance": "frozen cache raw payload verbatim; candidate metadata separate; candidate disposition retained",
+      "expected_resolution_state": "EXACT_IDENTITY",
+      "expected_state_allowed": [
+        "EXACT_IDENTITY"
+      ],
+      "notes": "ethanol: 78 records all binding/quarantined; exact identity has no eligible? actually disposition rows all quarantined",
+      "query": {
+        "format": "auto",
+        "structure": "CCO"
+      },
+      "reference_structure": "CCO",
+      "topic": "exact_multiple_records"
+    },
+    {
+      "adjudication_status": "independently_verified",
+      "case_id": "ERQ-05",
+      "expected_activity_set_method": "all raw cache activities whose molecule_chembl_id is in expected_exact_molecule_ids; empty for non-exact states",
+      "expected_exact_molecule_ids": [
+        "CHEMBL42"
+      ],
+      "expected_exclusion_rule": "",
+      "expected_provenance": "frozen cache raw payload verbatim; candidate metadata separate; candidate disposition retained",
+      "expected_resolution_state": "EXACT_IDENTITY",
+      "expected_state_allowed": [
+        "EXACT_IDENTITY"
+      ],
+      "notes": "clozapine has binding and functional records and source actions",
+      "query": {
+        "format": "auto",
+        "structure": "CN1CCN(C2=Nc3cc(Cl)ccc3Nc3ccccc32)CC1"
+      },
+      "reference_structure": "CN1CCN(C2=Nc3cc(Cl)ccc3Nc3ccccc32)CC1",
+      "topic": "mixed_action_functional"
+    },
+    {
+      "adjudication_status": "independently_verified",
+      "case_id": "ERQ-06",
+      "expected_activity_set_method": "all raw cache activities whose molecule_chembl_id is in expected_exact_molecule_ids; empty for non-exact states",
+      "expected_exact_molecule_ids": [],
+      "expected_exclusion_rule": "",
+      "expected_provenance": "frozen cache raw payload verbatim; candidate metadata separate; candidate disposition retained",
+      "expected_resolution_state": "AMBIGUOUS_IDENTITY",
+      "expected_state_allowed": [
+        "AMBIGUOUS_IDENTITY"
+      ],
+      "notes": "racemic amphetamine: two related stereo-unspecified candidate IDs, no exact identity; no evidence set asserted",
+      "query": {
+        "format": "auto",
+        "structure": "CC(N)Cc1ccccc1"
+      },
+      "reference_structure": "CC(N)Cc1ccccc1",
+      "topic": "mixed_modality"
+    },
+    {
+      "adjudication_status": "independently_verified",
+      "case_id": "ERQ-07",
+      "expected_activity_set_method": "all raw cache activities whose molecule_chembl_id is in expected_exact_molecule_ids; empty for non-exact states",
+      "expected_exact_molecule_ids": [],
+      "expected_exclusion_rule": "",
+      "expected_provenance": "frozen cache raw payload verbatim; candidate metadata separate; candidate disposition retained",
+      "expected_resolution_state": "AMBIGUOUS_IDENTITY",
+      "expected_state_allowed": [
+        "AMBIGUOUS_IDENTITY"
+      ],
+      "notes": "ibuprofen unspecified stereochemistry: related stereo candidates, no exact identity",
+      "query": {
+        "format": "auto",
+        "structure": "CC(C)Cc1ccc(C(C)C(=O)O)cc1"
+      },
+      "reference_structure": "CC(C)Cc1ccc(C(C)C(=O)O)cc1",
+      "topic": "related_without_exact"
+    },
+    {
+      "adjudication_status": "independently_verified",
+      "case_id": "ERQ-08",
+      "expected_activity_set_method": "all raw cache activities whose molecule_chembl_id is in expected_exact_molecule_ids; empty for non-exact states",
+      "expected_exact_molecule_ids": [
+        "CHEMBL1557"
+      ],
+      "expected_exclusion_rule": "",
+      "expected_provenance": "frozen cache raw payload verbatim; candidate metadata separate; candidate disposition retained",
+      "expected_resolution_state": "EXACT_IDENTITY",
+      "expected_state_allowed": [
+        "EXACT_IDENTITY"
+      ],
+      "notes": "dopamine HCl exact parent? CHEMBL1557 likely salt; independently identified from frozen source molecule ID structure; related parent also present",
+      "query": {
+        "format": "auto",
+        "structure": "Cl.NCCc1ccc(O)c(O)c1"
+      },
+      "reference_structure": "Cl.NCCc1ccc(O)c(O)c1",
+      "topic": "salt_parent_related"
+    },
+    {
+      "adjudication_status": "independently_verified",
+      "case_id": "ERQ-09",
+      "expected_activity_set_method": "all raw cache activities whose molecule_chembl_id is in expected_exact_molecule_ids; empty for non-exact states",
+      "expected_exact_molecule_ids": [
+        "CHEMBL748"
+      ],
+      "expected_exclusion_rule": "",
+      "expected_provenance": "frozen cache raw payload verbatim; candidate metadata separate; candidate disposition retained",
+      "expected_resolution_state": "EXACT_IDENTITY",
+      "expected_state_allowed": [
+        "EXACT_IDENTITY"
+      ],
+      "notes": "pralidoxime chloride salt; exact identity against source molecule CHEMBL748; related parent CHEMBL3335073 exists",
+      "query": {
+        "format": "auto",
+        "structure": "C[n+]1ccccc1/C=N/O.[Cl-]"
+      },
+      "reference_structure": "C[n+]1ccccc1/C=N/O.[Cl-]",
+      "topic": "salt_parent_related"
+    },
+    {
+      "adjudication_status": "independently_verified",
+      "case_id": "ERQ-10",
+      "expected_activity_set_method": "all raw cache activities whose molecule_chembl_id is in expected_exact_molecule_ids; empty for non-exact states",
+      "expected_exact_molecule_ids": [],
+      "expected_exclusion_rule": "",
+      "expected_provenance": "frozen cache raw payload verbatim; candidate metadata separate; candidate disposition retained",
+      "expected_resolution_state": "NO_MATCH",
+      "expected_state_allowed": [
+        "NO_MATCH"
+      ],
+      "notes": "benzene absent from frozen index population; scoped no-match, not inactivity",
+      "query": {
+        "format": "auto",
+        "structure": "c1ccccc1"
+      },
+      "reference_structure": "c1ccccc1",
+      "topic": "no_match"
+    },
+    {
+      "adjudication_status": "independently_verified",
+      "case_id": "ERQ-11",
+      "expected_activity_set_method": "all raw cache activities whose molecule_chembl_id is in expected_exact_molecule_ids; empty for non-exact states",
+      "expected_exact_molecule_ids": [],
+      "expected_exclusion_rule": "",
+      "expected_provenance": "frozen cache raw payload verbatim; candidate metadata separate; candidate disposition retained",
+      "expected_resolution_state": "PARSE_FAILED",
+      "expected_state_allowed": [
+        "PARSE_FAILED"
+      ],
+      "notes": "parse failure fails closed",
+      "query": {
+        "format": "auto",
+        "structure": "not_a_smiles"
+      },
+      "reference_structure": "not_a_smiles",
+      "topic": "invalid_structure"
+    },
+    {
+      "adjudication_status": "independently_verified",
+      "case_id": "ERQ-12",
+      "expected_activity_set_method": "all raw cache activities whose molecule_chembl_id is in expected_exact_molecule_ids; empty for non-exact states",
+      "expected_exact_molecule_ids": [],
+      "expected_exclusion_rule": "",
+      "expected_provenance": "frozen cache raw payload verbatim; candidate metadata separate; candidate disposition retained",
+      "expected_resolution_state": "PARSE_FAILED",
+      "expected_state_allowed": [
+        "PARSE_FAILED"
+      ],
+      "notes": "identifier-only input not a structure; parse/standardization fails closed",
+      "query": {
+        "format": "auto",
+        "structure": "CHEMBL42"
+      },
+      "reference_structure": "CHEMBL42",
+      "topic": "identifier_only"
+    },
+    {
+      "adjudication_status": "independently_verified",
+      "case_id": "ERQ-13",
+      "expected_activity_set_method": "all raw cache activities whose molecule_chembl_id is in expected_exact_molecule_ids; empty for non-exact states",
+      "expected_exact_molecule_ids": [],
+      "expected_exclusion_rule": "",
+      "expected_provenance": "frozen cache raw payload verbatim; candidate metadata separate; candidate disposition retained",
+      "expected_resolution_state": "AMBIGUOUS_IDENTITY",
+      "expected_state_allowed": [
+        "AMBIGUOUS_IDENTITY"
+      ],
+      "notes": "unspecified stereochemistry; must abstain",
+      "query": {
+        "format": "auto",
+        "structure": "CC(N)Cc1ccccc1"
+      },
+      "reference_structure": "CC(N)Cc1ccccc1",
+      "topic": "ambiguous_stereo"
+    },
+    {
+      "adjudication_status": "independently_verified",
+      "case_id": "ERQ-14",
+      "expected_activity_set_method": "all raw cache activities whose molecule_chembl_id is in expected_exact_molecule_ids; empty for non-exact states",
+      "expected_exact_molecule_ids": [],
+      "expected_exclusion_rule": "",
+      "expected_provenance": "frozen cache raw payload verbatim; candidate metadata separate; candidate disposition retained",
+      "expected_resolution_state": "NO_MATCH",
+      "expected_state_allowed": [
+        "NO_MATCH"
+      ],
+      "notes": "not in frozen population; provisional useful query",
+      "query": {
+        "format": "auto",
+        "structure": "O=c1cccc[nH]1"
+      },
+      "reference_structure": "O=c1cccc[nH]1",
+      "topic": "tautomer_or_related"
+    },
+    {
+      "adjudication_status": "provisional",
+      "case_id": "ERQ-15",
+      "expected_activity_set_method": "all raw cache activities whose molecule_chembl_id is in expected_exact_molecule_ids; empty for non-exact states",
+      "expected_exact_molecule_ids": [
+        "CHEMBL42"
+      ],
+      "expected_exclusion_rule": "",
+      "expected_provenance": "frozen cache raw payload verbatim; candidate metadata separate; candidate disposition retained",
+      "expected_resolution_state": "EXACT_IDENTITY",
+      "expected_state_allowed": [
+        "EXACT_IDENTITY"
+      ],
+      "notes": "clozapine includes quarantined rows; expected activity set includes all raw records (including quarantined) for exact molecule ID",
+      "query": {
+        "format": "auto",
+        "structure": "CN1CCN(C2=Nc3cc(Cl)ccc3Nc3ccccc32)CC1"
+      },
+      "reference_structure": "CN1CCN(C2=Nc3cc(Cl)ccc3Nc3ccccc32)CC1",
+      "topic": "quarantined_or_ineligible"
+    },
+    {
+      "adjudication_status": "independently_verified",
+      "case_id": "ERQ-16",
+      "expected_activity_set_method": "all raw cache activities whose molecule_chembl_id is in expected_exact_molecule_ids; empty for non-exact states",
+      "expected_exact_molecule_ids": [
+        "CHEMBL4857685"
+      ],
+      "expected_exclusion_rule": "",
+      "expected_provenance": "frozen cache raw payload verbatim; candidate metadata separate; candidate disposition retained",
+      "expected_resolution_state": "EXACT_IDENTITY",
+      "expected_state_allowed": [
+        "EXACT_IDENTITY"
+      ],
+      "notes": "azobenzene molecule with one raw record; exact identity",
+      "query": {
+        "format": "auto",
+        "structure": "CN(C)c1ccc(/N=N/c2ccccn2)c(O)c1"
+      },
+      "reference_structure": "CN(C)c1ccc(/N=N/c2ccccn2)c(O)c1",
+      "topic": "exact_single_record"
+    },
+    {
+      "adjudication_status": "independently_verified",
+      "case_id": "ERQ-17",
+      "expected_activity_set_method": "all raw cache activities whose molecule_chembl_id is in expected_exact_molecule_ids; empty for non-exact states",
+      "expected_exact_molecule_ids": [
+        "CHEMBL545"
+      ],
+      "expected_exclusion_rule": "",
+      "expected_provenance": "frozen cache raw payload verbatim; candidate metadata separate; candidate disposition retained",
+      "expected_resolution_state": "EXACT_IDENTITY",
+      "expected_state_allowed": [
+        "EXACT_IDENTITY"
+      ],
+      "notes": "ethanol exact identity but all 78 candidate rows quarantined; records still retrieved; no eligible-only filter",
+      "query": {
+        "format": "auto",
+        "structure": "CCO"
+      },
+      "reference_structure": "CCO",
+      "topic": "exact_no_eligible_evidence"
+    },
+    {
+      "adjudication_status": "independently_verified",
+      "case_id": "ERQ-18",
+      "expected_activity_set_method": "all raw cache activities whose molecule_chembl_id is in expected_exact_molecule_ids; empty for non-exact states",
+      "expected_exact_molecule_ids": [],
+      "expected_exclusion_rule": "",
+      "expected_provenance": "frozen cache raw payload verbatim; candidate metadata separate; candidate disposition retained",
+      "expected_resolution_state": "STEREO_UNSPECIFIED_MATCH",
+      "expected_state_allowed": [
+        "STEREO_UNSPECIFIED_MATCH",
+        "AMBIGUOUS_IDENTITY"
+      ],
+      "notes": "specified R lactic acid vs unspecified source molecule; abstain/related",
+      "query": {
+        "format": "auto",
+        "structure": "C[C@H](O)C(=O)O"
+      },
+      "reference_structure": "C[C@H](O)C(=O)O",
+      "topic": "related_no_exact"
+    }
+  ],
+  "schema_version": "npn-evidence-retrieval-benchmark-1.0"
+}

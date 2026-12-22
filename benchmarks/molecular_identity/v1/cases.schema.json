@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "adjudication_status": {
+      "enum": [
+        "independently_verified",
+        "provisional",
+        "requires_human_adjudication",
+        "excluded_from_scoring"
+      ],
+      "type": "string"
+    },
+    "case_id": {
+      "pattern": "^MI-B[0-9]{2}-[0-9]{2}$",
+      "type": "string"
+    },
+    "category": {
+      "type": "string"
+    },
+    "chemical_relationship": {
+      "type": "string"
+    },
+    "expected_abstained": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "expected_abstention_behavior": {
+      "type": "string"
+    },
+    "expected_allowed_states": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "expected_resolution": {
+      "enum": [
+        "exact",
+        "related",
+        "ambiguous",
+        "abstain",
+        "related_or_no_match"
+      ],
+      "type": "string"
+    },
+    "identity_policy_version": {
+      "const": "layer-a-identity-v3"
+    },
+    "index_scope": {
+      "enum": [
+        "benchmark_constructed",
+        "full_v3"
+      ],
+      "type": "string"
+    },
+    "known_limitations": {
+      "type": "string"
+    },
+    "original_design_category": {
+      "pattern": "^B[0-9]+$",
+      "type": "string"
+    },
+    "query": {
+      "properties": {
+        "format": {
+          "type": "string"
+        },
+        "structure": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "structure",
+        "format"
+      ],
+      "type": "object"
+    },
+    "rationale": {
+      "type": "string"
+    },
+    "reference_source": {
+      "type": "string"
+    },
+    "references": {
+      "items": {
+        "properties": {
+          "external_identifier": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "source_version": {
+            "type": "string"
+          },
+          "structure": {
+            "type": "string"
+          },
+          "structure_sha256": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "structure",
+          "source",
+          "structure_sha256"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "verification_method": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "case_id",
+    "category",
+    "original_design_category",
+    "query",
+    "references",
+    "chemical_relationship",
+    "expected_resolution",
+    "expected_allowed_states",
+    "expected_abstained",
+    "expected_abstention_behavior",
+    "identity_policy_version",
+    "rationale",
+    "reference_source",
+    "adjudication_status",
+    "verification_method"
+  ],
+  "title": "NPN Molecular Identity Benchmark v1 Case",
+  "type": "object"
+}

@@ -1,0 +1,3467 @@
+{
+ "partition": "resubstitution: these are rows the model was fitted on, so the numbers describe fit quality, not generalisation. A held-out per-target calibration requires a refit and is reported by scripts/train_models.py on the scaffold split.",
+ "event": "the model's own event: active given the property-matched synthetic negatives. This is NOT the PDSP potent-vs-weak event, and an ECE across the two is not a calibration measurement.",
+ "min_rows_per_target": 40,
+ "n_targets": 40,
+ "per_target": {
+  "TGT_ACHE_HUMAN": {
+   "n": 1404,
+   "n_positive": 702,
+   "family": "enzyme",
+   "partition": "resubstitution (rows seen in training)",
+   "roc_auc": 0.9649302765399631,
+   "brier": 0.06080365795151375,
+   "ece": 0.04721213057663966,
+   "ece_ci95": {
+    "low": 0.036721017190051226,
+    "high": 0.060894314578161926,
+    "mean": 0.04832007121107011,
+    "n_valid_resamples": 200
+   },
+   "calibration_slope": 0.2639741353041104,
+   "calibration_intercept": -0.004614388363587534,
+   "reliability": [
+    {
+     "bin": 0,
+     "n": 626,
+     "mean_confidence": 0.00443942429623035,
+     "observed_rate": 0.039936102236421724,
+     "gap": 0.03549667794019137
+    },
+    {
+     "bin": 1,
+     "n": 36,
+     "mean_confidence": 0.14496621642214522,
+     "observed_rate": 0.3055555555555556,
+     "gap": 0.16058933913341036
+    },
+    {
+     "bin": 2,
+     "n": 26,
+     "mean_confidence": 0.25129190203159946,
+     "observed_rate": 0.46153846153846156,
+     "gap": 0.2102465595068621
+    },
+    {
+     "bin": 3,
+     "n": 26,
+     "mean_confidence": 0.35035858076315585,
+     "observed_rate": 0.46153846153846156,
+     "gap": 0.11117988077530572
+    },
+    {
+     "bin": 4,
+     "n": 74,
+     "mean_confidence": 0.42615607464657207,
+     "observed_rate": 0.5945945945945946,
+     "gap": 0.16843851994802256
+    },
+    {
+     "bin": 6,
+     "n": 7,
+     "mean_confidence": 0.6576173100499538,
+     "observed_rate": 0.7142857142857143,
+     "gap": 0.05666840423576047
+    },
+    {
+     "bin": 7,
+     "n": 2,
+     "mean_confidence": 0.726866867756785,
+     "observed_rate": 1.0,
+     "gap": 0.273133132243215
+    },
+    {
+     "bin": 8,
+     "n": 4,
+     "mean_confidence": 0.8601730881623162,
+     "observed_rate": 1.0,
+     "gap": 0.1398269118376838
+    },
+    {
+     "bin": 9,
+     "n": 603,
+     "mean_confidence": 0.9999335059125406,
+     "observed_rate": 0.9734660033167496,
+     "gap": -0.026467502595791004
+    }
+   ],
+   "mean_predicted": 0.47552277549923205,
+   "observed_rate": 0.5
+  },
+  "TGT_ADORA1_HUMAN": {
+   "n": 1626,
+   "n_positive": 813,
+   "family": "gpcr",
+   "partition": "resubstitution (rows seen in training)",
+   "roc_auc": 0.9781638775797352,
+   "brier": 0.05386812161018684,
+   "ece": 0.042229568722383155,
+   "ece_ci95": {
+    "low": 0.030609784381301807,
+    "high": 0.05301603435233641,
+    "mean": 0.04224501950957837,
+    "n_valid_resamples": 200
+   },
+   "calibration_slope": 1.0224703970134004,
+   "calibration_intercept": -0.14385966971130246,
+   "reliability": [
+    {
+     "bin": 0,
+     "n": 729,
+     "mean_confidence": 0.05027233391346547,
+     "observed_rate": 0.03566529492455418,
+     "gap": -0.014607038988911289
+    },
+    {
+     "bin": 1,
+     "n": 3,
+     "mean_confidence": 0.1491494482209009,
+     "observed_rate": 0.0,
+     "gap": -0.1491494482209009
+    },
+    {
+     "bin": 2,
+     "n": 2,
+     "mean_confidence": 0.21604963760635187,
+     "observed_rate": 0.0,
+     "gap": -0.21604963760635187
+    },
+    {
+     "bin": 3,
+     "n": 2,
+     "mean_confidence": 0.34747566053690865,
+     "observed_rate": 0.0,
+     "gap": -0.34747566053690865
+    },
+    {
+     "bin": 4,
+     "n": 1,
+     "mean_confidence": 0.46492386681485787,
+     "observed_rate": 0.0,
+     "gap": -0.46492386681485787
+    },
+    {
+     "bin": 5,
+     "n": 30,
+     "mean_confidence": 0.5120266703794722,
+     "observed_rate": 0.13333333333333333,
+     "gap": -0.37869333704613894
+    },
+    {
+     "bin": 6,
+     "n": 116,
+     "mean_confidence": 0.6704002150882903,
+     "observed_rate": 0.5344827586206896,
+     "gap": -0.13591745646760067
+    },
+    {
+     "bin": 7,
+     "n": 170,
+     "mean_confidence": 0.7421623047683471,
+     "observed_rate": 0.888235294117647,
+     "gap": 0.1460729893492999
+    },
+    {
+     "bin": 8,
+     "n": 13,
+     "mean_confidence": 0.8528156149726224,
+     "observed_rate": 1.0,
+     "gap": 0.14718438502737763
+    },
+    {
+     "bin": 9,
+     "n": 560,
+     "mean_confidence": 0.9984005254563426,
+     "observed_rate": 0.9946428571428572,
+     "gap": -0.0037576683134854516
+    }
+   ],
+   "mean_predicted": 0.5093318993561631,
+   "observed_rate": 0.5
+  },
+  "TGT_ADORA2A_HUMAN": {
+   "n": 1466,
+   "n_positive": 733,
+   "family": "gpcr",
+   "partition": "resubstitution (rows seen in training)",
+   "roc_auc": 0.9822655963550342,
+   "brier": 0.042667914147400905,
+   "ece": 0.03664685561409864,
+   "ece_ci95": {
+    "low": 0.031020275867767903,
+    "high": 0.04815305665813713,
+    "mean": 0.038449712146519564,
+    "n_valid_resamples": 200
+   },
+   "calibration_slope": 0.5639584339596978,
+   "calibration_intercept": 0.6698617357422932,
+   "reliability": [
+    {
+     "bin": 0,
+     "n": 617,
+     "mean_confidence": 0.00019470035035588717,
+     "observed_rate": 0.017828200972447326,
+     "gap": 0.01763350062209144
+    },
+    {
+     "bin": 1,
+     "n": 4,
+     "mean_confidence": 0.1524420943812891,
+     "observed_rate": 0.0,
+     "gap": -0.1524420943812891
+    },
+    {
+     "bin": 2,
+     "n": 4,
+     "mean_confidence": 0.26431934219174047,
+     "observed_rate": 0.25,
+     "gap": -0.01431934219174047
+    },
+    {
+     "bin": 3,
+     "n": 75,
+     "mean_confidence": 0.33694576053759956,
+     "observed_rate": 0.18666666666666668,
+     "gap": -0.15027909387093288
+    },
+    {
+     "bin": 4,
+     "n": 19,
+     "mean_confidence": 0.4519183933979026,
+     "observed_rate": 0.2631578947368421,
+     "gap": -0.18876049866106048
+    },
+    {
+     "bin": 5,
+     "n": 11,
+     "mean_confidence": 0.5433420484118408,
+     "observed_rate": 0.36363636363636365,
+     "gap": -0.1797056847754771
+    },
+    {
+     "bin": 6,
+     "n": 12,
+     "mean_confidence": 0.6485255556883645,
+     "observed_rate": 0.3333333333333333,
+     "gap": -0.31519222235503114
+    },
+    {
+     "bin": 7,
+     "n": 12,
+     "mean_confidence": 0.7321043639409872,
+     "observed_rate": 0.8333333333333334,
+     "gap": 0.10122896939234616
+    },
+    {
+     "bin": 8,
+     "n": 176,
+     "mean_confidence": 0.8731113916090666,
+     "observed_rate": 0.8522727272727273,
+     "gap": -0.020838664336339296
+    },
+    {
+     "bin": 9,
+     "n": 536,
+     "mean_confidence": 0.9651519189765458,
+     "observed_rate": 0.996268656716418,
+     "gap": 0.031116737739872113
+    }
+   ],
+   "mean_predicted": 0.4973928461391872,
+   "observed_rate": 0.5
+  },
+  "TGT_ADORA2B_HUMAN": {
+   "n": 1640,
+   "n_positive": 820,
+   "family": "gpcr",
+   "partition": "resubstitution (rows seen in training)",
+   "roc_auc": 0.9648944080904224,
+   "brier": 0.05825347898402143,
+   "ece": 0.06727815183446505,
+   "ece_ci95": {
+    "low": 0.05821796019567315,
+    "high": 0.07982352736728694,
+    "mean": 0.06834269143877178,
+    "n_valid_resamples": 200
+   },
+   "calibration_slope": 0.3686479618214805,
+   "calibration_intercept": 1.485533269386994,
+   "reliability": [
+    {
+     "bin": 0,
+     "n": 753,
+     "mean_confidence": 0.0008304346219940873,
+     "observed_rate": 0.03718459495351926,
+     "gap": 0.03635416033152517
+    },
+    {
+     "bin": 1,
+     "n": 5,
+     "mean_confidence": 0.15599699580584994,
+     "observed_rate": 0.4,
+     "gap": 0.24400300419415008
+    },
+    {
+     "bin": 2,
+     "n": 9,
+     "mean_confidence": 0.244985811292589,
+     "observed_rate": 0.3333333333333333,
+     "gap": 0.08834752204074431
+    },
+    {
+     "bin": 3,
+     "n": 4,
+     "mean_confidence": 0.35257894154279923,
+     "observed_rate": 0.25,
+     "gap": -0.10257894154279923
+    },
+    {
+     "bin": 4,
+     "n": 5,
+     "mean_confidence": 0.4693991019255009,
+     "observed_rate": 0.2,
+     "gap": -0.2693991019255009
+    },
+    {
+     "bin": 5,
+     "n": 7,
+     "mean_confidence": 0.5490974048567969,
+     "observed_rate": 0.5714285714285714,
+     "gap": 0.022331166571774475
+    },
+    {
+     "bin": 6,
+     "n": 2,
+     "mean_confidence": 0.6205603880127926,
+     "observed_rate": 0.0,
+     "gap": -0.6205603880127926
+    },
+    {
+     "bin": 7,
+     "n": 125,
+     "mean_confidence": 0.7142857142857139,
+     "observed_rate": 0.592,
+     "gap": -0.12228571428571389
+    },
+    {
+     "bin": 8,
+     "n": 684,
+     "mean_confidence": 0.8749914048888804,
+     "observed_rate": 0.966374269005848,
+     "gap": 0.09138286411696761
+    },
+    {
+     "bin": 9,
+     "n": 46,
+     "mean_confidence": 1.0,
+     "observed_rate": 1.0,
+     "gap": 0.0
+    }
+   ],
+   "mean_predicted": 0.45501958760155753,
+   "observed_rate": 0.5
+  },
+  "TGT_ADRA1A_HUMAN": {
+   "n": 1570,
+   "n_positive": 785,
+   "family": "gpcr",
+   "partition": "resubstitution (rows seen in training)",
+   "roc_auc": 0.9252326666396202,
+   "brier": 0.0857943533362959,
+   "ece": 0.08491899818677577,
+   "ece_ci95": {
+    "low": 0.07261416123632927,
+    "high": 0.10032394921302919,
+    "mean": 0.08655790495319887,
+    "n_valid_resamples": 200
+   },
+   "calibration_slope": 0.1901502491645766,
+   "calibration_intercept": 0.41710457348469837,
+   "reliability": [
+    {
+     "bin": 0,
+     "n": 800,
+     "mean_confidence": 0.0004906763020706074,
+     "observed_rate": 0.095,
+     "gap": 0.09450932369792939
+    },
+    {
+     "bin": 1,
+     "n": 6,
+     "mean_confidence": 0.16390512829177753,
+     "observed_rate": 0.3333333333333333,
+     "gap": 0.16942820504155578
+    },
+    {
+     "bin": 2,
+     "n": 6,
+     "mean_confidence": 0.2582059723999753,
+     "observed_rate": 0.6666666666666666,
+     "gap": 0.40846069426669135
+    },
+    {
+     "bin": 3,
+     "n": 27,
+     "mean_confidence": 0.34076090880132714,
+     "observed_rate": 0.7037037037037037,
+     "gap": 0.3629427949023766
+    },
+    {
+     "bin": 4,
+     "n": 4,
+     "mean_confidence": 0.4583989252759045,
+     "observed_rate": 0.75,
+     "gap": 0.2916010747240955
+    },
+    {
+     "bin": 5,
+     "n": 10,
+     "mean_confidence": 0.5518433798366148,
+     "observed_rate": 0.6,
+     "gap": 0.04815662016338518
+    },
+    {
+     "bin": 6,
+     "n": 10,
+     "mean_confidence": 0.6533694756483339,
+     "observed_rate": 1.0,
+     "gap": 0.3466305243516661
+    },
+    {
+     "bin": 7,
+     "n": 11,
+     "mean_confidence": 0.742257567544635,
+     "observed_rate": 0.8181818181818182,
+     "gap": 0.07592425063718322
+    },
+    {
+     "bin": 8,
+     "n": 7,
+     "mean_confidence": 0.8671015803601511,
+     "observed_rate": 0.7142857142857143,
+     "gap": -0.15281586607443676
+    },
+    {
+     "bin": 9,
+     "n": 689,
+     "mean_confidence": 0.9991718806576253,
+     "observed_rate": 0.9448476052249637,
+     "gap": -0.054324275432661606
+    }
+   ],
+   "mean_predicted": 0.464124488228033,
+   "observed_rate": 0.5
+  },
+  "TGT_ADRA1D_HUMAN": {
+   "n": 1642,
+   "n_positive": 821,
+   "family": "gpcr",
+   "partition": "resubstitution (rows seen in training)",
+   "roc_auc": 0.9509569892632644,
+   "brier": 0.0783076267481811,
+   "ece": 0.060228401111934275,
+   "ece_ci95": {
+    "low": 0.04848856924678588,
+    "high": 0.07524645641452044,
+    "mean": 0.06160155929944134,
+    "n_valid_resamples": 200
+   },
+   "calibration_slope": 0.3461290511103425,
+   "calibration_intercept": 0.7941806356142195,
+   "reliability": [
+    {
+     "bin": 0,
+     "n": 657,
+     "mean_confidence": 0.0002596202983771132,
+     "observed_rate": 0.0319634703196347,
+     "gap": 0.03170385002125759
+    },
+    {
+     "bin": 1,
+     "n": 10,
+     "mean_confidence": 0.13103391465279976,
+     "observed_rate": 0.2,
+     "gap": 0.06896608534720025
+    },
+    {
+     "bin": 2,
+     "n": 4,
+     "mean_confidence": 0.2400249448502508,
+     "observed_rate": 0.0,
+     "gap": -0.2400249448502508
+    },
+    {
+     "bin": 3,
+     "n": 7,
+     "mean_confidence": 0.3403250994401627,
+     "observed_rate": 0.0,
+     "gap": -0.3403250994401627
+    },
+    {
+     "bin": 4,
+     "n": 5,
+     "mean_confidence": 0.4454854428153173,
+     "observed_rate": 0.0,
+     "gap": -0.4454854428153173
+    },
+    {
+     "bin": 5,
+     "n": 6,
+     "mean_confidence": 0.5435411722318864,
+     "observed_rate": 0.0,
+     "gap": -0.5435411722318864
+    },
+    {
+     "bin": 6,
+     "n": 160,
+     "mean_confidence": 0.6656374234226835,
+     "observed_rate": 0.375,
+     "gap": -0.2906374234226835
+    },
+    {
+     "bin": 7,
+     "n": 8,
+     "mean_confidence": 0.7553324103548037,
+     "observed_rate": 0.75,
+     "gap": -0.005332410354803696
+    },
+    {
+     "bin": 8,
+     "n": 661,
+     "mean_confidence": 0.8883561008856518,
+     "observed_rate": 0.9213313161875946,
+     "gap": 0.032975215301942806
+    },
+    {
+     "bin": 9,
+     "n": 124,
+     "mean_confidence": 0.9935776632286759,
+     "observed_rate": 0.9919354838709677,
+     "gap": -0.0016421793577081623
+    }
+   ],
+   "mean_predicted": 0.5074687085028935,
+   "observed_rate": 0.5
+  },
+  "TGT_ADRB3_HUMAN": {
+   "n": 1694,
+   "n_positive": 847,
+   "family": "gpcr",
+   "partition": "resubstitution (rows seen in training)",
+   "roc_auc": 0.9814429425892343,
+   "brier": 0.049446625217478085,
+   "ece": 0.06708218095376792,
+   "ece_ci95": {
+    "low": 0.058475654050249785,
+    "high": 0.07795338522431655,
+    "mean": 0.06761618151057085,
+    "n_valid_resamples": 200
+   },
+   "calibration_slope": 1.4253806292909137,
+   "calibration_intercept": 0.3413519521586821,
+   "reliability": [
+    {
+     "bin": 0,
+     "n": 515,
+     "mean_confidence": 0.0013563528013206096,
+     "observed_rate": 0.001941747572815534,
+     "gap": 0.0005853947714949243
+    },
+    {
+     "bin": 1,
+     "n": 299,
+     "mean_confidence": 0.16645572517162824,
+     "observed_rate": 0.056856187290969896,
+     "gap": -0.10959953788065835
+    },
+    {
+     "bin": 2,
+     "n": 17,
+     "mean_confidence": 0.23024513653401618,
+     "observed_rate": 0.8823529411764706,
+     "gap": 0.6521078046424544
+    },
+    {
+     "bin": 3,
+     "n": 8,
+     "mean_confidence": 0.35057290840719857,
+     "observed_rate": 1.0,
+     "gap": 0.6494270915928014
+    },
+    {
+     "bin": 4,
+     "n": 7,
+     "mean_confidence": 0.45695132168228525,
+     "observed_rate": 0.8571428571428571,
+     "gap": 0.40019153546057185
+    },
+    {
+     "bin": 5,
+     "n": 9,
+     "mean_confidence": 0.5513098724328075,
+     "observed_rate": 0.8888888888888888,
+     "gap": 0.33757901645608135
+    },
+    {
+     "bin": 6,
+     "n": 24,
+     "mean_confidence": 0.650795877747606,
+     "observed_rate": 0.7083333333333334,
+     "gap": 0.057537455585727315
+    },
+    {
+     "bin": 7,
+     "n": 95,
+     "mean_confidence": 0.7510484768432367,
+     "observed_rate": 0.8315789473684211,
+     "gap": 0.08053047052518436
+    },
+    {
+     "bin": 8,
+     "n": 261,
+     "mean_confidence": 0.8107431984360343,
+     "observed_rate": 0.9425287356321839,
+     "gap": 0.1317855371961496
+    },
+    {
+     "bin": 9,
+     "n": 459,
+     "mean_confidence": 0.9476746094729668,
+     "observed_rate": 0.9803921568627451,
+     "gap": 0.03271754738977828
+    }
+   ],
+   "mean_predicted": 0.4716076204940678,
+   "observed_rate": 0.5
+  },
+  "TGT_BCHE_HUMAN": {
+   "n": 1594,
+   "n_positive": 797,
+   "family": "enzyme",
+   "partition": "resubstitution (rows seen in training)",
+   "roc_auc": 0.9572754794091394,
+   "brier": 0.07363849528689129,
+   "ece": 0.04630459834460137,
+   "ece_ci95": {
+    "low": 0.03328713906619361,
+    "high": 0.061086591471038565,
+    "mean": 0.04792166573305091,
+    "n_valid_resamples": 200
+   },
+   "calibration_slope": 0.3086765685786341,
+   "calibration_intercept": 0.5789202718374765,
+   "reliability": [
+    {
+     "bin": 0,
+     "n": 626,
+     "mean_confidence": 0.0004144738966381133,
+     "observed_rate": 0.04153354632587859,
+     "gap": 0.041119072429240476
+    },
+    {
+     "bin": 1,
+     "n": 3,
+     "mean_confidence": 0.15530012567846183,
+     "observed_rate": 0.3333333333333333,
+     "gap": 0.1780332076548715
+    },
+    {
+     "bin": 2,
+     "n": 202,
+     "mean_confidence": 0.24973263771562557,
+     "observed_rate": 0.3118811881188119,
+     "gap": 0.062148550403186315
+    },
+    {
+     "bin": 3,
+     "n": 5,
+     "mean_confidence": 0.34911447269469364,
+     "observed_rate": 0.6,
+     "gap": 0.25088552730530633
+    },
+    {
+     "bin": 4,
+     "n": 8,
+     "mean_confidence": 0.44336278613884694,
+     "observed_rate": 0.25,
+     "gap": -0.19336278613884694
+    },
+    {
+     "bin": 5,
+     "n": 5,
+     "mean_confidence": 0.5412933012648089,
+     "observed_rate": 0.6,
+     "gap": 0.058706698735191076
+    },
+    {
+     "bin": 6,
+     "n": 12,
+     "mean_confidence": 0.6464723337126465,
+     "observed_rate": 0.6666666666666666,
+     "gap": 0.020194332954020178
+    },
+    {
+     "bin": 7,
+     "n": 272,
+     "mean_confidence": 0.7504254436004634,
+     "observed_rate": 0.8529411764705882,
+     "gap": 0.10251573287012483
+    },
+    {
+     "bin": 8,
+     "n": 16,
+     "mean_confidence": 0.8571269472973477,
+     "observed_rate": 1.0,
+     "gap": 0.14287305270265227
+    },
+    {
+     "bin": 9,
+     "n": 445,
+     "mean_confidence": 0.9988167191404582,
+     "observed_rate": 0.9955056179775281,
+     "gap": -0.003311101162930097
+    }
+   ],
+   "mean_predicted": 0.45748504068502804,
+   "observed_rate": 0.5
+  },
+  "TGT_CACNA2D1_HUMAN": {
+   "n": 1614,
+   "n_positive": 807,
+   "family": "ion_channel",
+   "partition": "resubstitution (rows seen in training)",
+   "roc_auc": 0.9806917169930396,
+   "brier": 0.056247470309316885,
+   "ece": 0.04637212780301278,
+   "ece_ci95": {
+    "low": 0.03605990510111205,
+    "high": 0.057802619008167994,
+    "mean": 0.04656984587116972,
+    "n_valid_resamples": 200
+   },
+   "calibration_slope": 0.3890482374442732,
+   "calibration_intercept": 0.010678671632574506,
+   "reliability": [
+    {
+     "bin": 0,
+     "n": 683,
+     "mean_confidence": 0.0014576245664648434,
+     "observed_rate": 0.014641288433382138,
+     "gap": 0.013183663866917295
+    },
+    {
+     "bin": 1,
+     "n": 20,
+     "mean_confidence": 0.14561318866695833,
+     "observed_rate": 0.3,
+     "gap": 0.15438681133304166
+    },
+    {
+     "bin": 2,
+     "n": 15,
+     "mean_confidence": 0.2490220297037998,
+     "observed_rate": 0.4666666666666667,
+     "gap": 0.21764463696286687
+    },
+    {
+     "bin": 3,
+     "n": 12,
+     "mean_confidence": 0.35241132031164685,
+     "observed_rate": 0.16666666666666666,
+     "gap": -0.1857446536449802
+    },
+    {
+     "bin": 4,
+     "n": 7,
+     "mean_confidence": 0.44214543388254796,
+     "observed_rate": 0.0,
+     "gap": -0.44214543388254796
+    },
+    {
+     "bin": 5,
+     "n": 10,
+     "mean_confidence": 0.5598194431243664,
+     "observed_rate": 0.1,
+     "gap": -0.4598194431243664
+    },
+    {
+     "bin": 6,
+     "n": 8,
+     "mean_confidence": 0.6610011267535182,
+     "observed_rate": 0.0,
+     "gap": -0.6610011267535182
+    },
+    {
+     "bin": 7,
+     "n": 8,
+     "mean_confidence": 0.7432435650141833,
+     "observed_rate": 0.375,
+     "gap": -0.3682435650141833
+    },
+    {
+     "bin": 8,
+     "n": 258,
+     "mean_confidence": 0.8746562899270276,
+     "observed_rate": 0.7170542635658915,
+     "gap": -0.15760202636113607
+    },
+    {
+     "bin": 9,
+     "n": 593,
+     "mean_confidence": 0.9988695827582154,
+     "observed_rate": 1.0,
+     "gap": 0.0011304172417846425
+    }
+   ],
+   "mean_predicted": 0.5265119225656069,
+   "observed_rate": 0.5
+  },
+  "TGT_CHRM2_HUMAN": {
+   "n": 1670,
+   "n_positive": 835,
+   "family": "gpcr",
+   "partition": "resubstitution (rows seen in training)",
+   "roc_auc": 0.9509476854673887,
+   "brier": 0.08516850860785359,
+   "ece": 0.07954221252169574,
+   "ece_ci95": {
+    "low": 0.07000675258673575,
+    "high": 0.09803087012558089,
+    "mean": 0.08216248080903943,
+    "n_valid_resamples": 200
+   },
+   "calibration_slope": 0.283438051560195,
+   "calibration_intercept": 1.1418598286404418,
+   "reliability": [
+    {
+     "bin": 0,
+     "n": 810,
+     "mean_confidence": 0.002696437249389179,
+     "observed_rate": 0.08518518518518518,
+     "gap": 0.082488747935796
+    },
+    {
+     "bin": 1,
+     "n": 46,
+     "mean_confidence": 0.1484558079737874,
+     "observed_rate": 0.391304347826087,
+     "gap": 0.24284853985229957
+    },
+    {
+     "bin": 2,
+     "n": 79,
+     "mean_confidence": 0.20680004232263305,
+     "observed_rate": 0.5822784810126582,
+     "gap": 0.3754784386900252
+    },
+    {
+     "bin": 3,
+     "n": 9,
+     "mean_confidence": 0.35684372314979895,
+     "observed_rate": 0.5555555555555556,
+     "gap": 0.19871183240575663
+    },
+    {
+     "bin": 4,
+     "n": 14,
+     "mean_confidence": 0.43544941561962575,
+     "observed_rate": 0.7857142857142857,
+     "gap": 0.35026487009465995
+    },
+    {
+     "bin": 5,
+     "n": 10,
+     "mean_confidence": 0.5719223797572867,
+     "observed_rate": 0.9,
+     "gap": 0.32807762024271336
+    },
+    {
+     "bin": 6,
+     "n": 20,
+     "mean_confidence": 0.6550413137579332,
+     "observed_rate": 0.65,
+     "gap": -0.005041313757933152
+    },
+    {
+     "bin": 7,
+     "n": 26,
+     "mean_confidence": 0.7493300126132928,
+     "observed_rate": 0.8076923076923077,
+     "gap": 0.058362295079014914
+    },
+    {
+     "bin": 8,
+     "n": 180,
+     "mean_confidence": 0.8720931592282878,
+     "observed_rate": 0.9444444444444444,
+     "gap": 0.07235128521615664
+    },
+    {
+     "bin": 9,
+     "n": 476,
+     "mean_confidence": 0.9948979231764579,
+     "observed_rate": 0.9936974789915967,
+     "gap": -0.0012004441848612046
+    }
+   ],
+   "mean_predicted": 0.4212628625766906,
+   "observed_rate": 0.5
+  },
+  "TGT_CHRM3_HUMAN": {
+   "n": 1772,
+   "n_positive": 886,
+   "family": "gpcr",
+   "partition": "resubstitution (rows seen in training)",
+   "roc_auc": 0.949502290457531,
+   "brier": 0.09448613525248374,
+   "ece": 0.07343745858701489,
+   "ece_ci95": {
+    "low": 0.060550494731042466,
+    "high": 0.08552967359163859,
+    "mean": 0.07268783482576258,
+    "n_valid_resamples": 200
+   },
+   "calibration_slope": 0.329156693471341,
+   "calibration_intercept": 0.3523179084707232,
+   "reliability": [
+    {
+     "bin": 0,
+     "n": 640,
+     "mean_confidence": 0.00782685207818122,
+     "observed_rate": 0.05625,
+     "gap": 0.04842314792181878
+    },
+    {
+     "bin": 1,
+     "n": 63,
+     "mean_confidence": 0.1404885135016899,
+     "observed_rate": 0.2222222222222222,
+     "gap": 0.08173370872053232
+    },
+    {
+     "bin": 2,
+     "n": 277,
+     "mean_confidence": 0.21026047344815998,
+     "observed_rate": 0.34296028880866425,
+     "gap": 0.13269981536050426
+    },
+    {
+     "bin": 3,
+     "n": 86,
+     "mean_confidence": 0.3293039457285306,
+     "observed_rate": 0.686046511627907,
+     "gap": 0.35674256589937636
+    },
+    {
+     "bin": 4,
+     "n": 2,
+     "mean_confidence": 0.4019507679259374,
+     "observed_rate": 1.0,
+     "gap": 0.5980492320740626
+    },
+    {
+     "bin": 5,
+     "n": 2,
+     "mean_confidence": 0.58908167119949,
+     "observed_rate": 0.5,
+     "gap": -0.08908167119948995
+    },
+    {
+     "bin": 6,
+     "n": 5,
+     "mean_confidence": 0.637216419647198,
+     "observed_rate": 0.8,
+     "gap": 0.16278358035280205
+    },
+    {
+     "bin": 7,
+     "n": 156,
+     "mean_confidence": 0.7505426195056903,
+     "observed_rate": 0.8782051282051282,
+     "gap": 0.12766250869943785
+    },
+    {
+     "bin": 8,
+     "n": 21,
+     "mean_confidence": 0.8553998312816418,
+     "observed_rate": 1.0,
+     "gap": 0.14460016871835824
+    },
+    {
+     "bin": 9,
+     "n": 520,
+     "mean_confidence": 0.9969486426271498,
+     "observed_rate": 0.9942307692307693,
+     "gap": -0.0027178733963805213
+    }
+   ],
+   "mean_predicted": 0.42835876884923435,
+   "observed_rate": 0.5
+  },
+  "TGT_CHRNA7_HUMAN": {
+   "n": 1336,
+   "n_positive": 668,
+   "family": "ion_channel",
+   "partition": "resubstitution (rows seen in training)",
+   "roc_auc": 0.9230319301516726,
+   "brier": 0.10881357382492461,
+   "ece": 0.09567267074167103,
+   "ece_ci95": {
+    "low": 0.07645822263144478,
+    "high": 0.11394492811491458,
+    "mean": 0.09602327519514495,
+    "n_valid_resamples": 200
+   },
+   "calibration_slope": 0.26165660457733153,
+   "calibration_intercept": 1.0069378240782765,
+   "reliability": [
+    {
+     "bin": 0,
+     "n": 546,
+     "mean_confidence": 0.00017919867974538952,
+     "observed_rate": 0.08974358974358974,
+     "gap": 0.08956439106384435
+    },
+    {
+     "bin": 1,
+     "n": 2,
+     "mean_confidence": 0.14181968240730652,
+     "observed_rate": 0.0,
+     "gap": -0.14181968240730652
+    },
+    {
+     "bin": 2,
+     "n": 102,
+     "mean_confidence": 0.20378360088881745,
+     "observed_rate": 0.3431372549019608,
+     "gap": 0.13935365401314334
+    },
+    {
+     "bin": 3,
+     "n": 15,
+     "mean_confidence": 0.35117076914574225,
+     "observed_rate": 0.4666666666666667,
+     "gap": 0.11549589752092443
+    },
+    {
+     "bin": 4,
+     "n": 4,
+     "mean_confidence": 0.47165907744692037,
+     "observed_rate": 0.75,
+     "gap": 0.27834092255307963
+    },
+    {
+     "bin": 5,
+     "n": 7,
+     "mean_confidence": 0.5536104679675375,
+     "observed_rate": 0.42857142857142855,
+     "gap": -0.125039039396109
+    },
+    {
+     "bin": 6,
+     "n": 12,
+     "mean_confidence": 0.6310180748108143,
+     "observed_rate": 0.16666666666666666,
+     "gap": -0.46435140814414766
+    },
+    {
+     "bin": 7,
+     "n": 12,
+     "mean_confidence": 0.7614744929451146,
+     "observed_rate": 0.5,
+     "gap": -0.2614744929451146
+    },
+    {
+     "bin": 8,
+     "n": 205,
+     "mean_confidence": 0.800347149304007,
+     "observed_rate": 0.6829268292682927,
+     "gap": -0.11742032003571423
+    },
+    {
+     "bin": 9,
+     "n": 431,
+     "mean_confidence": 0.9166666666666665,
+     "observed_rate": 0.9814385150812065,
+     "gap": 0.06477184841453998
+    }
+   ],
+   "mean_predicted": 0.45513569611608345,
+   "observed_rate": 0.5
+  },
+  "TGT_DRD3_HUMAN": {
+   "n": 1788,
+   "n_positive": 894,
+   "family": "gpcr",
+   "partition": "resubstitution (rows seen in training)",
+   "roc_auc": 0.9222976692741567,
+   "brier": 0.12837916621980203,
+   "ece": 0.13443582782423488,
+   "ece_ci95": {
+    "low": 0.12085815226896891,
+    "high": 0.14785760406205992,
+    "mean": 0.13351583823558916,
+    "n_valid_resamples": 200
+   },
+   "calibration_slope": 1.481865407268874,
+   "calibration_intercept": -0.4923041585386271,
+   "reliability": [
+    {
+     "bin": 0,
+     "n": 255,
+     "mean_confidence": 0.0033972213884722233,
+     "observed_rate": 0.0196078431372549,
+     "gap": 0.01621062174878268
+    },
+    {
+     "bin": 1,
+     "n": 16,
+     "mean_confidence": 0.1414939762429197,
+     "observed_rate": 0.0,
+     "gap": -0.1414939762429197
+    },
+    {
+     "bin": 2,
+     "n": 15,
+     "mean_confidence": 0.24979764552287284,
+     "observed_rate": 0.0,
+     "gap": -0.24979764552287284
+    },
+    {
+     "bin": 3,
+     "n": 494,
+     "mean_confidence": 0.3567245353889794,
+     "observed_rate": 0.1417004048582996,
+     "gap": -0.2150241305306798
+    },
+    {
+     "bin": 6,
+     "n": 259,
+     "mean_confidence": 0.7000000000000001,
+     "observed_rate": 0.5173745173745173,
+     "gap": -0.18262548262548273
+    },
+    {
+     "bin": 7,
+     "n": 454,
+     "mean_confidence": 0.7337882287262033,
+     "observed_rate": 0.8810572687224669,
+     "gap": 0.14726903999626362
+    },
+    {
+     "bin": 8,
+     "n": 96,
+     "mean_confidence": 0.8518888301579715,
+     "observed_rate": 0.9375,
+     "gap": 0.08561116984202854
+    },
+    {
+     "bin": 9,
+     "n": 199,
+     "mean_confidence": 0.9717289127850837,
+     "observed_rate": 0.9798994974874372,
+     "gap": 0.008170584702353545
+    }
+   ],
+   "mean_predicted": 0.5440124817785454,
+   "observed_rate": 0.5
+  },
+  "TGT_GPR55_HUMAN": {
+   "n": 1778,
+   "n_positive": 889,
+   "family": "gpcr",
+   "partition": "resubstitution (rows seen in training)",
+   "roc_auc": 0.8511535186335678,
+   "brier": 0.15995235776634437,
+   "ece": 0.08642868308884133,
+   "ece_ci95": {
+    "low": 0.06692272491081004,
+    "high": 0.10278127543746898,
+    "mean": 0.08796222222975153,
+    "n_valid_resamples": 200
+   },
+   "calibration_slope": 0.16650412280499075,
+   "calibration_intercept": 0.18835841669054998,
+   "reliability": [
+    {
+     "bin": 0,
+     "n": 550,
+     "mean_confidence": 0.0008155107099783555,
+     "observed_rate": 0.11636363636363636,
+     "gap": 0.115548125653658
+    },
+    {
+     "bin": 1,
+     "n": 11,
+     "mean_confidence": 0.14661451172232465,
+     "observed_rate": 0.18181818181818182,
+     "gap": 0.035203670095857176
+    },
+    {
+     "bin": 2,
+     "n": 7,
+     "mean_confidence": 0.25423581719868726,
+     "observed_rate": 0.2857142857142857,
+     "gap": 0.031478468515598435
+    },
+    {
+     "bin": 3,
+     "n": 11,
+     "mean_confidence": 0.3488179790978822,
+     "observed_rate": 0.09090909090909091,
+     "gap": -0.2579088881887913
+    },
+    {
+     "bin": 4,
+     "n": 8,
+     "mean_confidence": 0.43875137365208183,
+     "observed_rate": 0.125,
+     "gap": -0.31375137365208183
+    },
+    {
+     "bin": 5,
+     "n": 366,
+     "mean_confidence": 0.5028901865878361,
+     "observed_rate": 0.42349726775956287,
+     "gap": -0.07939291882827326
+    },
+    {
+     "bin": 6,
+     "n": 423,
+     "mean_confidence": 0.6361308300052685,
+     "observed_rate": 0.6926713947990544,
+     "gap": 0.056540564793785886
+    },
+    {
+     "bin": 7,
+     "n": 7,
+     "mean_confidence": 0.7531839186469692,
+     "observed_rate": 0.8571428571428571,
+     "gap": 0.10395893849588789
+    },
+    {
+     "bin": 8,
+     "n": 4,
+     "mean_confidence": 0.8531630657713997,
+     "observed_rate": 1.0,
+     "gap": 0.14683693422860034
+    },
+    {
+     "bin": 9,
+     "n": 391,
+     "mean_confidence": 0.9996792928572531,
+     "observed_rate": 0.9232736572890026,
+     "gap": -0.07640563556825053
+    }
+   ],
+   "mean_predicted": 0.485876626874744,
+   "observed_rate": 0.5
+  },
+  "TGT_GRIN2B_HUMAN": {
+   "n": 1602,
+   "n_positive": 801,
+   "family": "ion_channel",
+   "partition": "resubstitution (rows seen in training)",
+   "roc_auc": 0.9402751866035122,
+   "brier": 0.10119304480386412,
+   "ece": 0.11182204549630756,
+   "ece_ci95": {
+    "low": 0.09830819445058109,
+    "high": 0.12762273687333742,
+    "mean": 0.11247475801766499,
+    "n_valid_resamples": 200
+   },
+   "calibration_slope": 0.5279792142560188,
+   "calibration_intercept": 0.2744439210790173,
+   "reliability": [
+    {
+     "bin": 0,
+     "n": 448,
+     "mean_confidence": 0.00011391664934767909,
+     "observed_rate": 0.04017857142857143,
+     "gap": 0.04006465477922375
+    },
+    {
+     "bin": 1,
+     "n": 3,
+     "mean_confidence": 0.14296611224388356,
+     "observed_rate": 0.3333333333333333,
+     "gap": 0.19036722108944976
+    },
+    {
+     "bin": 2,
+     "n": 2,
+     "mean_confidence": 0.25079883727232355,
+     "observed_rate": 0.0,
+     "gap": -0.25079883727232355
+    },
+    {
+     "bin": 3,
+     "n": 1,
+     "mean_confidence": 0.34917847759463944,
+     "observed_rate": 0.0,
+     "gap": -0.34917847759463944
+    },
+    {
+     "bin": 4,
+     "n": 307,
+     "mean_confidence": 0.44737517964270485,
+     "observed_rate": 0.21172638436482086,
+     "gap": -0.235648795277884
+    },
+    {
+     "bin": 5,
+     "n": 155,
+     "mean_confidence": 0.5806224482392992,
+     "observed_rate": 0.4,
+     "gap": -0.18062244823929918
+    },
+    {
+     "bin": 6,
+     "n": 6,
+     "mean_confidence": 0.6690788092639175,
+     "observed_rate": 0.5,
+     "gap": -0.1690788092639175
+    },
+    {
+     "bin": 7,
+     "n": 9,
+     "mean_confidence": 0.7515083768316766,
+     "observed_rate": 0.7777777777777778,
+     "gap": 0.026269400946101196
+    },
+    {
+     "bin": 8,
+     "n": 671,
+     "mean_confidence": 0.8745506458463715,
+     "observed_rate": 0.9612518628912071,
+     "gap": 0.08670121704483558
+    }
+   ],
+   "mean_predicted": 0.5157758429370564,
+   "observed_rate": 0.5
+  },
+  "TGT_HCRTR1_HUMAN": {
+   "n": 1318,
+   "n_positive": 659,
+   "family": "gpcr",
+   "partition": "resubstitution (rows seen in training)",
+   "roc_auc": 0.8885053686438044,
+   "brier": 0.13074005559406304,
+   "ece": 0.09137723746344092,
+   "ece_ci95": {
+    "low": 0.07677673391402809,
+    "high": 0.1113289883867643,
+    "mean": 0.09310241210905172,
+    "n_valid_resamples": 200
+   },
+   "calibration_slope": 0.19187077300980945,
+   "calibration_intercept": -0.6176058933649046,
+   "reliability": [
+    {
+     "bin": 0,
+     "n": 280,
+     "mean_confidence": 0.0006897526980896365,
+     "observed_rate": 0.05,
+     "gap": 0.049310247301910366
+    },
+    {
+     "bin": 1,
+     "n": 1,
+     "mean_confidence": 0.1235600777451554,
+     "observed_rate": 1.0,
+     "gap": 0.8764399222548446
+    },
+    {
+     "bin": 2,
+     "n": 266,
+     "mean_confidence": 0.2559984102211367,
+     "observed_rate": 0.18421052631578946,
+     "gap": -0.07178788390534721
+    },
+    {
+     "bin": 3,
+     "n": 204,
+     "mean_confidence": 0.3301161142588088,
+     "observed_rate": 0.44607843137254904,
+     "gap": 0.11596231711374022
+    },
+    {
+     "bin": 9,
+     "n": 567,
+     "mean_confidence": 1.0,
+     "observed_rate": 0.8888888888888888,
+     "gap": -0.11111111111111116
+    }
+   ],
+   "mean_predicted": 0.5331987520947113,
+   "observed_rate": 0.5
+  },
+  "TGT_HCRTR2_HUMAN": {
+   "n": 1394,
+   "n_positive": 697,
+   "family": "gpcr",
+   "partition": "resubstitution (rows seen in training)",
+   "roc_auc": 0.8984055462126062,
+   "brier": 0.12840045327124597,
+   "ece": 0.1028025832969404,
+   "ece_ci95": {
+    "low": 0.08451267900222774,
+    "high": 0.12155507663221354,
+    "mean": 0.10311918516537139,
+    "n_valid_resamples": 200
+   },
+   "calibration_slope": 0.2445748012802122,
+   "calibration_intercept": -0.929444423526346,
+   "reliability": [
+    {
+     "bin": 0,
+     "n": 184,
+     "mean_confidence": 0.0053924644881102116,
+     "observed_rate": 0.021739130434782608,
+     "gap": 0.016346665946672397
+    },
+    {
+     "bin": 1,
+     "n": 125,
+     "mean_confidence": 0.14483435006102463,
+     "observed_rate": 0.096,
+     "gap": -0.04883435006102463
+    },
+    {
+     "bin": 2,
+     "n": 28,
+     "mean_confidence": 0.24330144349527646,
+     "observed_rate": 0.14285714285714285,
+     "gap": -0.10044430063813362
+    },
+    {
+     "bin": 3,
+     "n": 25,
+     "mean_confidence": 0.3541749554604066,
+     "observed_rate": 0.2,
+     "gap": -0.1541749554604066
+    },
+    {
+     "bin": 4,
+     "n": 409,
+     "mean_confidence": 0.4543350687186046,
+     "observed_rate": 0.28117359413202936,
+     "gap": -0.17316147458657521
+    },
+    {
+     "bin": 5,
+     "n": 49,
+     "mean_confidence": 0.5,
+     "observed_rate": 0.6530612244897959,
+     "gap": 0.15306122448979587
+    },
+    {
+     "bin": 6,
+     "n": 1,
+     "mean_confidence": 0.6360432098299331,
+     "observed_rate": 1.0,
+     "gap": 0.3639567901700669
+    },
+    {
+     "bin": 8,
+     "n": 1,
+     "mean_confidence": 0.8409066236618776,
+     "observed_rate": 0.0,
+     "gap": -0.8409066236618776
+    },
+    {
+     "bin": 9,
+     "n": 572,
+     "mean_confidence": 1.0,
+     "observed_rate": 0.916083916083916,
+     "gap": -0.08391608391608396
+    }
+   ],
+   "mean_predicted": 0.5872046732189522,
+   "observed_rate": 0.5
+  },
+  "TGT_HRH1_HUMAN": {
+   "n": 1744,
+   "n_positive": 872,
+   "family": "gpcr",
+   "partition": "resubstitution (rows seen in training)",
+   "roc_auc": 0.9241054519821563,
+   "brier": 0.11370664315854886,
+   "ece": 0.07761534708104166,
+   "ece_ci95": {
+    "low": 0.0627692904762015,
+    "high": 0.09454265925946209,
+    "mean": 0.0789844398938711,
+    "n_valid_resamples": 200
+   },
+   "calibration_slope": 0.27400503755464795,
+   "calibration_intercept": -0.5172669358432187,
+   "reliability": [
+    {
+     "bin": 0,
+     "n": 340,
+     "mean_confidence": 0.0012444081593891282,
+     "observed_rate": 0.03823529411764706,
+     "gap": 0.03699088595825793
+    },
+    {
+     "bin": 1,
+     "n": 13,
+     "mean_confidence": 0.16177164205456757,
+     "observed_rate": 0.23076923076923078,
+     "gap": 0.06899758871466322
+    },
+    {
+     "bin": 2,
+     "n": 10,
+     "mean_confidence": 0.22929491221512127,
+     "observed_rate": 0.2,
+     "gap": -0.02929491221512126
+    },
+    {
+     "bin": 3,
+     "n": 15,
+     "mean_confidence": 0.3557699598092766,
+     "observed_rate": 0.13333333333333333,
+     "gap": -0.22243662647594328
+    },
+    {
+     "bin": 4,
+     "n": 629,
+     "mean_confidence": 0.41114402393151467,
+     "observed_rate": 0.2702702702702703,
+     "gap": -0.14087375366124438
+    },
+    {
+     "bin": 5,
+     "n": 11,
+     "mean_confidence": 0.5386664926498093,
+     "observed_rate": 0.36363636363636365,
+     "gap": -0.1750301290134456
+    },
+    {
+     "bin": 6,
+     "n": 4,
+     "mean_confidence": 0.6471603156663039,
+     "observed_rate": 0.25,
+     "gap": -0.39716031566630394
+    },
+    {
+     "bin": 7,
+     "n": 11,
+     "mean_confidence": 0.7540667380369008,
+     "observed_rate": 0.7272727272727273,
+     "gap": -0.026794010764173537
+    },
+    {
+     "bin": 8,
+     "n": 109,
+     "mean_confidence": 0.808184554560788,
+     "observed_rate": 0.8348623853211009,
+     "gap": 0.026677830760312937
+    },
+    {
+     "bin": 9,
+     "n": 602,
+     "mean_confidence": 0.9982252749251364,
+     "observed_rate": 0.9601328903654485,
+     "gap": -0.038092384559687886
+    }
+   ],
+   "mean_predicted": 0.5588289325948348,
+   "observed_rate": 0.5
+  },
+  "TGT_HRH3_HUMAN": {
+   "n": 1474,
+   "n_positive": 737,
+   "family": "gpcr",
+   "partition": "resubstitution (rows seen in training)",
+   "roc_auc": 0.982082003943524,
+   "brier": 0.08223957229887492,
+   "ece": 0.08895830135719021,
+   "ece_ci95": {
+    "low": 0.07800323337957007,
+    "high": 0.10438729849276024,
+    "mean": 0.09012713326386013,
+    "n_valid_resamples": 200
+   },
+   "calibration_slope": 0.5434842587748133,
+   "calibration_intercept": 1.0140526705890314,
+   "reliability": [
+    {
+     "bin": 0,
+     "n": 583,
+     "mean_confidence": 0.0004949930997122321,
+     "observed_rate": 0.010291595197255575,
+     "gap": 0.009796602097543343
+    },
+    {
+     "bin": 1,
+     "n": 102,
+     "mean_confidence": 0.14371604956689066,
+     "observed_rate": 0.13725490196078433,
+     "gap": -0.006461147606106332
+    },
+    {
+     "bin": 2,
+     "n": 223,
+     "mean_confidence": 0.24929701007579672,
+     "observed_rate": 0.695067264573991,
+     "gap": 0.4457702544981943
+    },
+    {
+     "bin": 3,
+     "n": 4,
+     "mean_confidence": 0.38474452170580536,
+     "observed_rate": 1.0,
+     "gap": 0.6152554782941946
+    },
+    {
+     "bin": 4,
+     "n": 4,
+     "mean_confidence": 0.4431202711331571,
+     "observed_rate": 1.0,
+     "gap": 0.5568797288668429
+    },
+    {
+     "bin": 5,
+     "n": 6,
+     "mean_confidence": 0.5618010127910972,
+     "observed_rate": 1.0,
+     "gap": 0.4381989872089028
+    },
+    {
+     "bin": 6,
+     "n": 10,
+     "mean_confidence": 0.6423018318675842,
+     "observed_rate": 1.0,
+     "gap": 0.35769816813241584
+    },
+    {
+     "bin": 7,
+     "n": 65,
+     "mean_confidence": 0.7463700185540385,
+     "observed_rate": 0.9538461538461539,
+     "gap": 0.2074761352921154
+    },
+    {
+     "bin": 8,
+     "n": 3,
+     "mean_confidence": 0.8715705362462268,
+     "observed_rate": 1.0,
+     "gap": 0.12842946375377318
+    },
+    {
+     "bin": 9,
+     "n": 474,
+     "mean_confidence": 0.999116792722025,
+     "observed_rate": 0.9978902953586498,
+     "gap": -0.0012264973633752119
+    }
+   ],
+   "mean_predicted": 0.41272473365782036,
+   "observed_rate": 0.5
+  },
+  "TGT_HRH4_HUMAN": {
+   "n": 1212,
+   "n_positive": 606,
+   "family": "gpcr",
+   "partition": "resubstitution (rows seen in training)",
+   "roc_auc": 0.9670198455489114,
+   "brier": 0.048879507849194904,
+   "ece": 0.030479320549226765,
+   "ece_ci95": {
+    "low": 0.020274822055883154,
+    "high": 0.04311781393056878,
+    "mean": 0.03205881223068625,
+    "n_valid_resamples": 200
+   },
+   "calibration_slope": 0.974890504574621,
+   "calibration_intercept": 0.557670254855247,
+   "reliability": [
+    {
+     "bin": 0,
+     "n": 609,
+     "mean_confidence": 0.03206372959119073,
+     "observed_rate": 0.060755336617405585,
+     "gap": 0.028691607026214858
+    },
+    {
+     "bin": 1,
+     "n": 5,
+     "mean_confidence": 0.14133785561461523,
+     "observed_rate": 0.2,
+     "gap": 0.05866214438538478
+    },
+    {
+     "bin": 2,
+     "n": 2,
+     "mean_confidence": 0.23617529295945083,
+     "observed_rate": 0.5,
+     "gap": 0.26382470704054917
+    },
+    {
+     "bin": 3,
+     "n": 5,
+     "mean_confidence": 0.3510261227228645,
+     "observed_rate": 0.4,
+     "gap": 0.048973877277135536
+    },
+    {
+     "bin": 4,
+     "n": 1,
+     "mean_confidence": 0.41765737861992386,
+     "observed_rate": 1.0,
+     "gap": 0.5823426213800762
+    },
+    {
+     "bin": 5,
+     "n": 4,
+     "mean_confidence": 0.5246810063222115,
+     "observed_rate": 0.25,
+     "gap": -0.2746810063222115
+    },
+    {
+     "bin": 6,
+     "n": 3,
+     "mean_confidence": 0.6504692206042414,
+     "observed_rate": 0.3333333333333333,
+     "gap": -0.3171358872709081
+    },
+    {
+     "bin": 7,
+     "n": 74,
+     "mean_confidence": 0.7489145661864062,
+     "observed_rate": 0.8378378378378378,
+     "gap": 0.08892327165143166
+    },
+    {
+     "bin": 8,
+     "n": 1,
+     "mean_confidence": 0.8319790364738279,
+     "observed_rate": 0.0,
+     "gap": -0.8319790364738279
+    },
+    {
+     "bin": 9,
+     "n": 508,
+     "mean_confidence": 0.967800899887514,
+     "observed_rate": 0.984251968503937,
+     "gap": 0.01645106861642298
+    }
+   ],
+   "mean_predicted": 0.4742766377405016,
+   "observed_rate": 0.5
+  },
+  "TGT_HTR1D_HUMAN": {
+   "n": 1372,
+   "n_positive": 686,
+   "family": "gpcr",
+   "partition": "resubstitution (rows seen in training)",
+   "roc_auc": 0.9502726330015555,
+   "brier": 0.07446507647194502,
+   "ece": 0.04790173762926438,
+   "ece_ci95": {
+    "low": 0.04042262765188034,
+    "high": 0.06370795895190927,
+    "mean": 0.051229601305761444,
+    "n_valid_resamples": 200
+   },
+   "calibration_slope": 0.2295743666590673,
+   "calibration_intercept": 0.06444831890850952,
+   "reliability": [
+    {
+     "bin": 0,
+     "n": 588,
+     "mean_confidence": 0.0011702966679868322,
+     "observed_rate": 0.05952380952380952,
+     "gap": 0.05835351285582269
+    },
+    {
+     "bin": 1,
+     "n": 6,
+     "mean_confidence": 0.1310333562590624,
+     "observed_rate": 0.16666666666666666,
+     "gap": 0.03563331040760426
+    },
+    {
+     "bin": 2,
+     "n": 6,
+     "mean_confidence": 0.23215380518659767,
+     "observed_rate": 0.0,
+     "gap": -0.23215380518659767
+    },
+    {
+     "bin": 3,
+     "n": 2,
+     "mean_confidence": 0.3866397243701266,
+     "observed_rate": 0.0,
+     "gap": -0.3866397243701266
+    },
+    {
+     "bin": 4,
+     "n": 146,
+     "mean_confidence": 0.4029174027975224,
+     "observed_rate": 0.410958904109589,
+     "gap": 0.008041501312066601
+    },
+    {
+     "bin": 5,
+     "n": 8,
+     "mean_confidence": 0.5632681594485853,
+     "observed_rate": 0.75,
+     "gap": 0.18673184055141467
+    },
+    {
+     "bin": 6,
+     "n": 15,
+     "mean_confidence": 0.659405867553322,
+     "observed_rate": 0.8,
+     "gap": 0.14059413244667807
+    },
+    {
+     "bin": 7,
+     "n": 8,
+     "mean_confidence": 0.7595532514799201,
+     "observed_rate": 0.5,
+     "gap": -0.25955325147992014
+    },
+    {
+     "bin": 8,
+     "n": 14,
+     "mean_confidence": 0.8370303745326243,
+     "observed_rate": 0.7857142857142857,
+     "gap": -0.0513160888183386
+    },
+    {
+     "bin": 9,
+     "n": 579,
+     "mean_confidence": 0.9990632800826463,
+     "observed_rate": 0.9620034542314335,
+     "gap": -0.03705982585121281
+    }
+   ],
+   "mean_predicted": 0.4906094762235171,
+   "observed_rate": 0.5
+  },
+  "TGT_HTR2A_HUMAN": {
+   "n": 1650,
+   "n_positive": 825,
+   "family": "gpcr",
+   "partition": "resubstitution (rows seen in training)",
+   "roc_auc": 0.9275636363636364,
+   "brier": 0.0964956425360476,
+   "ece": 0.04833663409070793,
+   "ece_ci95": {
+    "low": 0.04241119450416753,
+    "high": 0.06402539198245405,
+    "mean": 0.0532095716116417,
+    "n_valid_resamples": 200
+   },
+   "calibration_slope": 0.22026065307538564,
+   "calibration_intercept": -0.42069063787855326,
+   "reliability": [
+    {
+     "bin": 0,
+     "n": 508,
+     "mean_confidence": 0.00038566979433342716,
+     "observed_rate": 0.045275590551181105,
+     "gap": 0.044889920756847675
+    },
+    {
+     "bin": 1,
+     "n": 5,
+     "mean_confidence": 0.16235276818891844,
+     "observed_rate": 0.0,
+     "gap": -0.16235276818891844
+    },
+    {
+     "bin": 2,
+     "n": 117,
+     "mean_confidence": 0.20506442126090277,
+     "observed_rate": 0.20512820512820512,
+     "gap": 6.378386730235275e-05
+    },
+    {
+     "bin": 3,
+     "n": 284,
+     "mean_confidence": 0.33358351758972793,
+     "observed_rate": 0.34507042253521125,
+     "gap": 0.011486904945483323
+    },
+    {
+     "bin": 4,
+     "n": 3,
+     "mean_confidence": 0.43189198822422403,
+     "observed_rate": 0.6666666666666666,
+     "gap": 0.2347746784424426
+    },
+    {
+     "bin": 5,
+     "n": 10,
+     "mean_confidence": 0.5563413614073758,
+     "observed_rate": 0.9,
+     "gap": 0.34365863859262424
+    },
+    {
+     "bin": 6,
+     "n": 5,
+     "mean_confidence": 0.6274879011355419,
+     "observed_rate": 0.6,
+     "gap": -0.027487901135541892
+    },
+    {
+     "bin": 7,
+     "n": 7,
+     "mean_confidence": 0.7561116456919122,
+     "observed_rate": 0.14285714285714285,
+     "gap": -0.6132545028347693
+    },
+    {
+     "bin": 8,
+     "n": 8,
+     "mean_confidence": 0.8471331783431886,
+     "observed_rate": 0.75,
+     "gap": -0.09713317834318858
+    },
+    {
+     "bin": 9,
+     "n": 703,
+     "mean_confidence": 0.9993195762073016,
+     "observed_rate": 0.9374110953058321,
+     "gap": -0.0619084809014695
+    }
+   ],
+   "mean_predicted": 0.5117127142328609,
+   "observed_rate": 0.5
+  },
+  "TGT_HTR2B_HUMAN": {
+   "n": 1588,
+   "n_positive": 794,
+   "family": "gpcr",
+   "partition": "resubstitution (rows seen in training)",
+   "roc_auc": 0.918922777252568,
+   "brier": 0.18489333216147372,
+   "ece": 0.22372324823408551,
+   "ece_ci95": {
+    "low": 0.20574433613802354,
+    "high": 0.24354635243434034,
+    "mean": 0.22337420170757227,
+    "n_valid_resamples": 200
+   },
+   "calibration_slope": 1.1578160086961946,
+   "calibration_intercept": -1.9507607089802865,
+   "reliability": [
+    {
+     "bin": 2,
+     "n": 218,
+     "mean_confidence": 0.2,
+     "observed_rate": 0.03211009174311927,
+     "gap": -0.16788990825688074
+    },
+    {
+     "bin": 3,
+     "n": 3,
+     "mean_confidence": 0.3450970299564602,
+     "observed_rate": 0.0,
+     "gap": -0.3450970299564602
+    },
+    {
+     "bin": 4,
+     "n": 1,
+     "mean_confidence": 0.46335277970874067,
+     "observed_rate": 0.0,
+     "gap": -0.46335277970874067
+    },
+    {
+     "bin": 5,
+     "n": 421,
+     "mean_confidence": 0.5398337974135753,
+     "observed_rate": 0.14251781472684086,
+     "gap": -0.3973159826867344
+    },
+    {
+     "bin": 6,
+     "n": 23,
+     "mean_confidence": 0.6488387505055065,
+     "observed_rate": 0.30434782608695654,
+     "gap": -0.34449092441855
+    },
+    {
+     "bin": 7,
+     "n": 19,
+     "mean_confidence": 0.7636768735389157,
+     "observed_rate": 0.15789473684210525,
+     "gap": -0.6057821366968104
+    },
+    {
+     "bin": 8,
+     "n": 137,
+     "mean_confidence": 0.8197663230479274,
+     "observed_rate": 0.32116788321167883,
+     "gap": -0.4985984398362486
+    },
+    {
+     "bin": 9,
+     "n": 766,
+     "mean_confidence": 0.9597424379877316,
+     "observed_rate": 0.8785900783289817,
+     "gap": -0.0811523596587499
+    }
+   ],
+   "mean_predicted": 0.7237232482340855,
+   "observed_rate": 0.5
+  },
+  "TGT_HTR6_HUMAN": {
+   "n": 1456,
+   "n_positive": 728,
+   "family": "gpcr",
+   "partition": "resubstitution (rows seen in training)",
+   "roc_auc": 0.942833179869581,
+   "brier": 0.09207431974849711,
+   "ece": 0.061459280183050705,
+   "ece_ci95": {
+    "low": 0.04778807289391736,
+    "high": 0.07492368405360814,
+    "mean": 0.06208248871176997,
+    "n_valid_resamples": 200
+   },
+   "calibration_slope": 1.0386434250861332,
+   "calibration_intercept": 0.6511008773158831,
+   "reliability": [
+    {
+     "bin": 0,
+     "n": 235,
+     "mean_confidence": 0.0007291593438755056,
+     "observed_rate": 0.00851063829787234,
+     "gap": 0.007781478953996835
+    },
+    {
+     "bin": 1,
+     "n": 260,
+     "mean_confidence": 0.11508525177536921,
+     "observed_rate": 0.09230769230769231,
+     "gap": -0.0227775594676769
+    },
+    {
+     "bin": 2,
+     "n": 385,
+     "mean_confidence": 0.20005338218395644,
+     "observed_rate": 0.35584415584415585,
+     "gap": 0.15579077366019942
+    },
+    {
+     "bin": 4,
+     "n": 2,
+     "mean_confidence": 0.4378400252215492,
+     "observed_rate": 1.0,
+     "gap": 0.5621599747784508
+    },
+    {
+     "bin": 5,
+     "n": 5,
+     "mean_confidence": 0.5491873439265749,
+     "observed_rate": 0.6,
+     "gap": 0.05081265607342511
+    },
+    {
+     "bin": 6,
+     "n": 6,
+     "mean_confidence": 0.6622093924638237,
+     "observed_rate": 1.0,
+     "gap": 0.3377906075361763
+    },
+    {
+     "bin": 7,
+     "n": 8,
+     "mean_confidence": 0.7385279192318285,
+     "observed_rate": 0.875,
+     "gap": 0.13647208076817152
+    },
+    {
+     "bin": 8,
+     "n": 12,
+     "mean_confidence": 0.8519669635398167,
+     "observed_rate": 1.0,
+     "gap": 0.1480330364601833
+    },
+    {
+     "bin": 9,
+     "n": 543,
+     "mean_confidence": 0.9567566277849887,
+     "observed_rate": 0.9852670349907919,
+     "gap": 0.028510407205803223
+    }
+   ],
+   "mean_predicted": 0.4466755624839768,
+   "observed_rate": 0.5
+  },
+  "TGT_HTR7_HUMAN": {
+   "n": 1542,
+   "n_positive": 771,
+   "family": "gpcr",
+   "partition": "resubstitution (rows seen in training)",
+   "roc_auc": 0.888520475539204,
+   "brier": 0.14773924339695255,
+   "ece": 0.08977080555734576,
+   "ece_ci95": {
+    "low": 0.07146161461501911,
+    "high": 0.10796194563686896,
+    "mean": 0.08968413175339186,
+    "n_valid_resamples": 200
+   },
+   "calibration_slope": 0.2619808374400245,
+   "calibration_intercept": 0.5496630978539325,
+   "reliability": [
+    {
+     "bin": 0,
+     "n": 424,
+     "mean_confidence": 0.0,
+     "observed_rate": 0.0660377358490566,
+     "gap": 0.0660377358490566
+    },
+    {
+     "bin": 3,
+     "n": 1,
+     "mean_confidence": 0.39896849897804076,
+     "observed_rate": 0.0,
+     "gap": -0.39896849897804076
+    },
+    {
+     "bin": 5,
+     "n": 549,
+     "mean_confidence": 0.5215163550037767,
+     "observed_rate": 0.43897996357012753,
+     "gap": -0.08253639143364916
+    },
+    {
+     "bin": 6,
+     "n": 17,
+     "mean_confidence": 0.6514702593212318,
+     "observed_rate": 0.5882352941176471,
+     "gap": -0.06323496520358474
+    },
+    {
+     "bin": 7,
+     "n": 551,
+     "mean_confidence": 0.7774226127678497,
+     "observed_rate": 0.8929219600725953,
+     "gap": 0.11549934730474554
+    }
+   ],
+   "mean_predicted": 0.4709119983395575,
+   "observed_rate": 0.5
+  },
+  "TGT_MTNR1A_HUMAN": {
+   "n": 1650,
+   "n_positive": 825,
+   "family": "gpcr",
+   "partition": "resubstitution (rows seen in training)",
+   "roc_auc": 0.9831037649219467,
+   "brier": 0.04453709951220865,
+   "ece": 0.05427305124895694,
+   "ece_ci95": {
+    "low": 0.04530544718799497,
+    "high": 0.06491421947528621,
+    "mean": 0.05504098113661158,
+    "n_valid_resamples": 200
+   },
+   "calibration_slope": 1.5326944742715294,
+   "calibration_intercept": -0.5957109801153911,
+   "reliability": [
+    {
+     "bin": 0,
+     "n": 674,
+     "mean_confidence": 0.05174584450210028,
+     "observed_rate": 0.010385756676557863,
+     "gap": -0.041360087825542416
+    },
+    {
+     "bin": 1,
+     "n": 7,
+     "mean_confidence": 0.15106002054880216,
+     "observed_rate": 0.14285714285714285,
+     "gap": -0.00820287769165931
+    },
+    {
+     "bin": 2,
+     "n": 4,
+     "mean_confidence": 0.2456361608872614,
+     "observed_rate": 0.25,
+     "gap": 0.0043638391127386045
+    },
+    {
+     "bin": 3,
+     "n": 113,
+     "mean_confidence": 0.3333333333333333,
+     "observed_rate": 0.168141592920354,
+     "gap": -0.16519174041297932
+    },
+    {
+     "bin": 4,
+     "n": 2,
+     "mean_confidence": 0.44979833891189636,
+     "observed_rate": 0.0,
+     "gap": -0.44979833891189636
+    },
+    {
+     "bin": 6,
+     "n": 2,
+     "mean_confidence": 0.640634232498841,
+     "observed_rate": 0.0,
+     "gap": -0.640634232498841
+    },
+    {
+     "bin": 7,
+     "n": 65,
+     "mean_confidence": 0.7501531508120199,
+     "observed_rate": 0.6307692307692307,
+     "gap": -0.1193839200427892
+    },
+    {
+     "bin": 9,
+     "n": 783,
+     "mean_confidence": 0.923382537351467,
+     "observed_rate": 0.9655172413793104,
+     "gap": 0.04213470402784336
+    }
+   ],
+   "mean_predicted": 0.5142622286910754,
+   "observed_rate": 0.5
+  },
+  "TGT_MTNR1B_HUMAN": {
+   "n": 1592,
+   "n_positive": 796,
+   "family": "gpcr",
+   "partition": "resubstitution (rows seen in training)",
+   "roc_auc": 0.9689220284841292,
+   "brier": 0.04857391811902713,
+   "ece": 0.03548152323494434,
+   "ece_ci95": {
+    "low": 0.027093638183495895,
+    "high": 0.04705620395880431,
+    "mean": 0.03649789669523284,
+    "n_valid_resamples": 200
+   },
+   "calibration_slope": 0.4631259535989174,
+   "calibration_intercept": 1.0268576794817947,
+   "reliability": [
+    {
+     "bin": 0,
+     "n": 680,
+     "mean_confidence": 0.00033642743225758805,
+     "observed_rate": 0.01764705882352941,
+     "gap": 0.017310631391271824
+    },
+    {
+     "bin": 1,
+     "n": 3,
+     "mean_confidence": 0.16470920151578247,
+     "observed_rate": 0.3333333333333333,
+     "gap": 0.16862413181755084
+    },
+    {
+     "bin": 2,
+     "n": 5,
+     "mean_confidence": 0.2642013585297245,
+     "observed_rate": 0.0,
+     "gap": -0.2642013585297245
+    },
+    {
+     "bin": 3,
+     "n": 124,
+     "mean_confidence": 0.3735151433794217,
+     "observed_rate": 0.3225806451612903,
+     "gap": -0.0509344982181314
+    },
+    {
+     "bin": 4,
+     "n": 3,
+     "mean_confidence": 0.4713855777991302,
+     "observed_rate": 0.6666666666666666,
+     "gap": 0.19528108886753642
+    },
+    {
+     "bin": 5,
+     "n": 1,
+     "mean_confidence": 0.5516291686212216,
+     "observed_rate": 1.0,
+     "gap": 0.4483708313787784
+    },
+    {
+     "bin": 8,
+     "n": 634,
+     "mean_confidence": 0.8888945598427506,
+     "observed_rate": 0.944794952681388,
+     "gap": 0.05590039283863746
+    },
+    {
+     "bin": 9,
+     "n": 142,
+     "mean_confidence": 0.9922708766257785,
+     "observed_rate": 0.9929577464788732,
+     "gap": 0.0006868698530947404
+    }
+   ],
+   "mean_predicted": 0.4741125528601523,
+   "observed_rate": 0.5
+  },
+  "TGT_NTRK1_HUMAN": {
+   "n": 1710,
+   "n_positive": 855,
+   "family": "kinase",
+   "partition": "resubstitution (rows seen in training)",
+   "roc_auc": 0.8845648233644541,
+   "brier": 0.15624859563508725,
+   "ece": 0.12410131689532448,
+   "ece_ci95": {
+    "low": 0.10751903309380391,
+    "high": 0.14113884914377325,
+    "mean": 0.12472586843716892,
+    "n_valid_resamples": 200
+   },
+   "calibration_slope": 0.4734506502288591,
+   "calibration_intercept": 0.156744159462706,
+   "reliability": [
+    {
+     "bin": 0,
+     "n": 325,
+     "mean_confidence": 0.006393622058903298,
+     "observed_rate": 0.055384615384615386,
+     "gap": 0.048990993325712086
+    },
+    {
+     "bin": 1,
+     "n": 27,
+     "mean_confidence": 0.15140689820581965,
+     "observed_rate": 0.07407407407407407,
+     "gap": -0.07733282413174558
+    },
+    {
+     "bin": 2,
+     "n": 19,
+     "mean_confidence": 0.25082504315221477,
+     "observed_rate": 0.2631578947368421,
+     "gap": 0.012332851584627325
+    },
+    {
+     "bin": 3,
+     "n": 22,
+     "mean_confidence": 0.3446102713705464,
+     "observed_rate": 0.2727272727272727,
+     "gap": -0.07188299864327369
+    },
+    {
+     "bin": 4,
+     "n": 215,
+     "mean_confidence": 0.42934327035311287,
+     "observed_rate": 0.2,
+     "gap": -0.22934327035311286
+    },
+    {
+     "bin": 5,
+     "n": 138,
+     "mean_confidence": 0.5181916489023164,
+     "observed_rate": 0.34057971014492755,
+     "gap": -0.17761193875738884
+    },
+    {
+     "bin": 6,
+     "n": 279,
+     "mean_confidence": 0.666489558885988,
+     "observed_rate": 0.4946236559139785,
+     "gap": -0.17186590297200954
+    },
+    {
+     "bin": 7,
+     "n": 412,
+     "mean_confidence": 0.7451029003526656,
+     "observed_rate": 0.8131067961165048,
+     "gap": 0.06800389576383925
+    },
+    {
+     "bin": 8,
+     "n": 273,
+     "mean_confidence": 0.7999999999999999,
+     "observed_rate": 0.9560439560439561,
+     "gap": 0.15604395604395616
+    }
+   ],
+   "mean_predicted": 0.5226112559998085,
+   "observed_rate": 0.5
+  },
+  "TGT_NTRK2_HUMAN": {
+   "n": 1802,
+   "n_positive": 901,
+   "family": "kinase",
+   "partition": "resubstitution (rows seen in training)",
+   "roc_auc": 0.844585064566316,
+   "brier": 0.16276787214807045,
+   "ece": 0.08243350190759637,
+   "ece_ci95": {
+    "low": 0.06583099382986918,
+    "high": 0.09941662900695641,
+    "mean": 0.08348164417794751,
+    "n_valid_resamples": 200
+   },
+   "calibration_slope": 0.1985364379679609,
+   "calibration_intercept": -0.10831176533341375,
+   "reliability": [
+    {
+     "bin": 0,
+     "n": 374,
+     "mean_confidence": 0.006750518480677241,
+     "observed_rate": 0.0481283422459893,
+     "gap": 0.041377823765312065
+    },
+    {
+     "bin": 1,
+     "n": 176,
+     "mean_confidence": 0.1609275880427511,
+     "observed_rate": 0.18181818181818182,
+     "gap": 0.020890593775430732
+    },
+    {
+     "bin": 2,
+     "n": 12,
+     "mean_confidence": 0.2515670438961979,
+     "observed_rate": 0.5,
+     "gap": 0.24843295610380212
+    },
+    {
+     "bin": 3,
+     "n": 10,
+     "mean_confidence": 0.35176520550825585,
+     "observed_rate": 0.2,
+     "gap": -0.15176520550825584
+    },
+    {
+     "bin": 4,
+     "n": 143,
+     "mean_confidence": 0.40413103519355736,
+     "observed_rate": 0.34965034965034963,
+     "gap": -0.05448068554320773
+    },
+    {
+     "bin": 5,
+     "n": 15,
+     "mean_confidence": 0.5538329356477362,
+     "observed_rate": 0.2,
+     "gap": -0.35383293564773616
+    },
+    {
+     "bin": 6,
+     "n": 9,
+     "mean_confidence": 0.6495467264560695,
+     "observed_rate": 0.1111111111111111,
+     "gap": -0.5384356153449583
+    },
+    {
+     "bin": 7,
+     "n": 645,
+     "mean_confidence": 0.749863639955505,
+     "observed_rate": 0.6604651162790698,
+     "gap": -0.0893985236764352
+    },
+    {
+     "bin": 8,
+     "n": 28,
+     "mean_confidence": 0.8480726350881603,
+     "observed_rate": 0.7857142857142857,
+     "gap": -0.06235834937387463
+    },
+    {
+     "bin": 9,
+     "n": 390,
+     "mean_confidence": 0.9962616363004856,
+     "observed_rate": 0.8743589743589744,
+     "gap": -0.12190266194151123
+    }
+   ],
+   "mean_predicted": 0.5578683009464996,
+   "observed_rate": 0.5
+  },
+  "TGT_OPRK1_HUMAN": {
+   "n": 1586,
+   "n_positive": 793,
+   "family": "gpcr",
+   "partition": "resubstitution (rows seen in training)",
+   "roc_auc": 0.9425283335109065,
+   "brier": 0.09894740826274645,
+   "ece": 0.11178906565877417,
+   "ece_ci95": {
+    "low": 0.0982674772251761,
+    "high": 0.1254703820548774,
+    "mean": 0.111225640021054,
+    "n_valid_resamples": 200
+   },
+   "calibration_slope": 0.28700942364901444,
+   "calibration_intercept": -1.3430257567860926,
+   "reliability": [
+    {
+     "bin": 0,
+     "n": 345,
+     "mean_confidence": 0.0011306255122029913,
+     "observed_rate": 0.005797101449275362,
+     "gap": 0.004666475937072371
+    },
+    {
+     "bin": 1,
+     "n": 4,
+     "mean_confidence": 0.14224560744960807,
+     "observed_rate": 0.0,
+     "gap": -0.14224560744960807
+    },
+    {
+     "bin": 2,
+     "n": 5,
+     "mean_confidence": 0.26383605691779144,
+     "observed_rate": 0.0,
+     "gap": -0.26383605691779144
+    },
+    {
+     "bin": 3,
+     "n": 241,
+     "mean_confidence": 0.33487189287429975,
+     "observed_rate": 0.0912863070539419,
+     "gap": -0.24358558582035783
+    },
+    {
+     "bin": 4,
+     "n": 12,
+     "mean_confidence": 0.4477608216472275,
+     "observed_rate": 0.16666666666666666,
+     "gap": -0.2810941549805609
+    },
+    {
+     "bin": 5,
+     "n": 234,
+     "mean_confidence": 0.5698029614378148,
+     "observed_rate": 0.3162393162393162,
+     "gap": -0.2535636451984986
+    },
+    {
+     "bin": 6,
+     "n": 1,
+     "mean_confidence": 0.6624704952323506,
+     "observed_rate": 1.0,
+     "gap": 0.3375295047676494
+    },
+    {
+     "bin": 8,
+     "n": 1,
+     "mean_confidence": 0.8918706329425898,
+     "observed_rate": 1.0,
+     "gap": 0.10812936705741016
+    },
+    {
+     "bin": 9,
+     "n": 743,
+     "mean_confidence": 0.9999226828147938,
+     "observed_rate": 0.9300134589502019,
+     "gap": -0.06990922386459186
+    }
+   ],
+   "mean_predicted": 0.6091968928086922,
+   "observed_rate": 0.5
+  },
+  "TGT_P2RX7_HUMAN": {
+   "n": 1720,
+   "n_positive": 860,
+   "family": "ion_channel",
+   "partition": "resubstitution (rows seen in training)",
+   "roc_auc": 0.9491853704705246,
+   "brier": 0.09109480882129455,
+   "ece": 0.05983872874356678,
+   "ece_ci95": {
+    "low": 0.047545737116362986,
+    "high": 0.0756284854652582,
+    "mean": 0.06165971261352869,
+    "n_valid_resamples": 200
+   },
+   "calibration_slope": 0.26773606391236304,
+   "calibration_intercept": 0.26950972751959834,
+   "reliability": [
+    {
+     "bin": 0,
+     "n": 641,
+     "mean_confidence": 0.0010110979901248533,
+     "observed_rate": 0.060842433697347896,
+     "gap": 0.05983133570722304
+    },
+    {
+     "bin": 1,
+     "n": 5,
+     "mean_confidence": 0.13725513800721298,
+     "observed_rate": 0.0,
+     "gap": -0.13725513800721298
+    },
+    {
+     "bin": 2,
+     "n": 148,
+     "mean_confidence": 0.25039673469782486,
+     "observed_rate": 0.19594594594594594,
+     "gap": -0.05445078875187892
+    },
+    {
+     "bin": 3,
+     "n": 5,
+     "mean_confidence": 0.3544505574339757,
+     "observed_rate": 0.2,
+     "gap": -0.15445055743397568
+    },
+    {
+     "bin": 4,
+     "n": 5,
+     "mean_confidence": 0.43725122117074733,
+     "observed_rate": 0.4,
+     "gap": -0.037251221170747306
+    },
+    {
+     "bin": 5,
+     "n": 3,
+     "mean_confidence": 0.5493640560680265,
+     "observed_rate": 0.3333333333333333,
+     "gap": -0.2160307227346932
+    },
+    {
+     "bin": 6,
+     "n": 8,
+     "mean_confidence": 0.6594353272426786,
+     "observed_rate": 0.375,
+     "gap": -0.2844353272426786
+    },
+    {
+     "bin": 7,
+     "n": 7,
+     "mean_confidence": 0.750908956401891,
+     "observed_rate": 0.0,
+     "gap": -0.750908956401891
+    },
+    {
+     "bin": 8,
+     "n": 445,
+     "mean_confidence": 0.850429693438839,
+     "observed_rate": 0.7460674157303371,
+     "gap": -0.10436227770850193
+    },
+    {
+     "bin": 9,
+     "n": 453,
+     "mean_confidence": 0.9994567883641832,
+     "observed_rate": 1.0,
+     "gap": 0.0005432116358168315
+    }
+   ],
+   "mean_predicted": 0.5149573786745493,
+   "observed_rate": 0.5
+  },
+  "TGT_PDE10A_HUMAN": {
+   "n": 1828,
+   "n_positive": 914,
+   "family": "enzyme",
+   "partition": "resubstitution (rows seen in training)",
+   "roc_auc": 0.9574968039109597,
+   "brier": 0.09456701053290147,
+   "ece": 0.08576838819751612,
+   "ece_ci95": {
+    "low": 0.07333630158890002,
+    "high": 0.10074751476301279,
+    "mean": 0.08693726133214844,
+    "n_valid_resamples": 200
+   },
+   "calibration_slope": 1.1791106076519746,
+   "calibration_intercept": -0.9581179998566938,
+   "reliability": [
+    {
+     "bin": 0,
+     "n": 321,
+     "mean_confidence": 0.00042517217809735894,
+     "observed_rate": 0.006230529595015576,
+     "gap": 0.0058053574169182175
+    },
+    {
+     "bin": 1,
+     "n": 3,
+     "mean_confidence": 0.14846858040154012,
+     "observed_rate": 0.3333333333333333,
+     "gap": 0.1848647529317932
+    },
+    {
+     "bin": 2,
+     "n": 474,
+     "mean_confidence": 0.2555246904993812,
+     "observed_rate": 0.10337552742616034,
+     "gap": -0.15214916307322085
+    },
+    {
+     "bin": 4,
+     "n": 2,
+     "mean_confidence": 0.4324062593851467,
+     "observed_rate": 0.5,
+     "gap": 0.06759374061485329
+    },
+    {
+     "bin": 5,
+     "n": 1,
+     "mean_confidence": 0.5616782103741522,
+     "observed_rate": 0.0,
+     "gap": -0.5616782103741522
+    },
+    {
+     "bin": 6,
+     "n": 37,
+     "mean_confidence": 0.6699513510642607,
+     "observed_rate": 0.40540540540540543,
+     "gap": -0.2645459456588553
+    },
+    {
+     "bin": 7,
+     "n": 17,
+     "mean_confidence": 0.7404042969795428,
+     "observed_rate": 0.35294117647058826,
+     "gap": -0.38746312050895454
+    },
+    {
+     "bin": 8,
+     "n": 240,
+     "mean_confidence": 0.8008377628115514,
+     "observed_rate": 0.5583333333333333,
+     "gap": -0.24250442947821804
+    },
+    {
+     "bin": 9,
+     "n": 733,
+     "mean_confidence": 0.9536496663924685,
+     "observed_rate": 0.9631650750341064,
+     "gap": 0.009515408641637912
+    }
+   ],
+   "mean_predicted": 0.5753437755003865,
+   "observed_rate": 0.5
+  },
+  "TGT_PDE4A_HUMAN": {
+   "n": 1666,
+   "n_positive": 833,
+   "family": "enzyme",
+   "partition": "resubstitution (rows seen in training)",
+   "roc_auc": 0.9248366813712279,
+   "brier": 0.10766931518029353,
+   "ece": 0.06508224046291253,
+   "ece_ci95": {
+    "low": 0.051571681198333885,
+    "high": 0.08152031471235496,
+    "mean": 0.06792754624594251,
+    "n_valid_resamples": 200
+   },
+   "calibration_slope": 0.24369724384897468,
+   "calibration_intercept": 0.7356462537301629,
+   "reliability": [
+    {
+     "bin": 0,
+     "n": 707,
+     "mean_confidence": 0.0018065321616640658,
+     "observed_rate": 0.0876944837340877,
+     "gap": 0.08588795157242363
+    },
+    {
+     "bin": 1,
+     "n": 23,
+     "mean_confidence": 0.14438331049104208,
+     "observed_rate": 0.30434782608695654,
+     "gap": 0.15996451559591446
+    },
+    {
+     "bin": 2,
+     "n": 19,
+     "mean_confidence": 0.24263215133860017,
+     "observed_rate": 0.3157894736842105,
+     "gap": 0.07315732234561034
+    },
+    {
+     "bin": 3,
+     "n": 16,
+     "mean_confidence": 0.3463541134743526,
+     "observed_rate": 0.3125,
+     "gap": -0.033854113474352576
+    },
+    {
+     "bin": 4,
+     "n": 20,
+     "mean_confidence": 0.4485379661133105,
+     "observed_rate": 0.4,
+     "gap": -0.04853796611331046
+    },
+    {
+     "bin": 5,
+     "n": 24,
+     "mean_confidence": 0.5378407954494825,
+     "observed_rate": 0.5833333333333334,
+     "gap": 0.04549253788385088
+    },
+    {
+     "bin": 6,
+     "n": 91,
+     "mean_confidence": 0.6674981973415582,
+     "observed_rate": 0.5494505494505495,
+     "gap": -0.11804764789100874
+    },
+    {
+     "bin": 7,
+     "n": 425,
+     "mean_confidence": 0.7459628865437523,
+     "observed_rate": 0.8070588235294117,
+     "gap": 0.061095936985659405
+    },
+    {
+     "bin": 8,
+     "n": 6,
+     "mean_confidence": 0.8678825937345981,
+     "observed_rate": 1.0,
+     "gap": 0.13211740626540192
+    },
+    {
+     "bin": 9,
+     "n": 335,
+     "mean_confidence": 0.9985970095659356,
+     "observed_rate": 0.991044776119403,
+     "gap": -0.0075522334465325525
+    }
+   ],
+   "mean_predicted": 0.45266657022199275,
+   "observed_rate": 0.5
+  },
+  "TGT_PDE4B_HUMAN": {
+   "n": 1778,
+   "n_positive": 889,
+   "family": "enzyme",
+   "partition": "resubstitution (rows seen in training)",
+   "roc_auc": 0.9446332566134521,
+   "brier": 0.08713755820586272,
+   "ece": 0.09738422332399597,
+   "ece_ci95": {
+    "low": 0.08756761676079274,
+    "high": 0.11167142230052406,
+    "mean": 0.09833183647179183,
+    "n_valid_resamples": 200
+   },
+   "calibration_slope": 0.322385047854725,
+   "calibration_intercept": 1.249021258159392,
+   "reliability": [
+    {
+     "bin": 0,
+     "n": 735,
+     "mean_confidence": 0.00038138260008778745,
+     "observed_rate": 0.06258503401360545,
+     "gap": 0.06220365141351766
+    },
+    {
+     "bin": 1,
+     "n": 2,
+     "mean_confidence": 0.14925684089790514,
+     "observed_rate": 0.0,
+     "gap": -0.14925684089790514
+    },
+    {
+     "bin": 2,
+     "n": 262,
+     "mean_confidence": 0.25043144485929186,
+     "observed_rate": 0.37404580152671757,
+     "gap": 0.1236143566674257
+    },
+    {
+     "bin": 3,
+     "n": 10,
+     "mean_confidence": 0.36075635833768793,
+     "observed_rate": 0.8,
+     "gap": 0.4392436416623121
+    },
+    {
+     "bin": 4,
+     "n": 10,
+     "mean_confidence": 0.45609861581708006,
+     "observed_rate": 0.9,
+     "gap": 0.44390138418291997
+    },
+    {
+     "bin": 5,
+     "n": 11,
+     "mean_confidence": 0.5554691902881306,
+     "observed_rate": 0.8181818181818182,
+     "gap": 0.26271262789368766
+    },
+    {
+     "bin": 6,
+     "n": 18,
+     "mean_confidence": 0.6513048266152256,
+     "observed_rate": 0.6666666666666666,
+     "gap": 0.015361840051441034
+    },
+    {
+     "bin": 7,
+     "n": 7,
+     "mean_confidence": 0.7446500420829931,
+     "observed_rate": 0.5714285714285714,
+     "gap": -0.17322147065442173
+    },
+    {
+     "bin": 8,
+     "n": 670,
+     "mean_confidence": 0.85031907361213,
+     "observed_rate": 0.9701492537313433,
+     "gap": 0.11983018011921331
+    },
+    {
+     "bin": 9,
+     "n": 53,
+     "mean_confidence": 0.976463832230088,
+     "observed_rate": 1.0,
+     "gap": 0.023536167769911964
+    }
+   ],
+   "mean_predicted": 0.40431551118261455,
+   "observed_rate": 0.5
+  },
+  "TGT_SCN1A_HUMAN": {
+   "n": 1710,
+   "n_positive": 855,
+   "family": "ion_channel",
+   "partition": "resubstitution (rows seen in training)",
+   "roc_auc": 0.9878280496563046,
+   "brier": 0.05537297230619215,
+   "ece": 0.07513424936502784,
+   "ece_ci95": {
+    "low": 0.06599475369741489,
+    "high": 0.08795382171613297,
+    "mean": 0.07661872689355832,
+    "n_valid_resamples": 200
+   },
+   "calibration_slope": 1.371084600336107,
+   "calibration_intercept": 1.154548792428224,
+   "reliability": [
+    {
+     "bin": 0,
+     "n": 671,
+     "mean_confidence": 0.00343696738802026,
+     "observed_rate": 0.004470938897168405,
+     "gap": 0.0010339715091481454
+    },
+    {
+     "bin": 1,
+     "n": 47,
+     "mean_confidence": 0.1436024083621072,
+     "observed_rate": 0.02127659574468085,
+     "gap": -0.12232581261742634
+    },
+    {
+     "bin": 2,
+     "n": 175,
+     "mean_confidence": 0.2515808170523386,
+     "observed_rate": 0.35428571428571426,
+     "gap": 0.10270489723337567
+    },
+    {
+     "bin": 3,
+     "n": 26,
+     "mean_confidence": 0.341388964353067,
+     "observed_rate": 0.7692307692307693,
+     "gap": 0.4278418048777023
+    },
+    {
+     "bin": 4,
+     "n": 37,
+     "mean_confidence": 0.44228510574515995,
+     "observed_rate": 0.7837837837837838,
+     "gap": 0.3414986780386238
+    },
+    {
+     "bin": 5,
+     "n": 24,
+     "mean_confidence": 0.5500505473242968,
+     "observed_rate": 0.875,
+     "gap": 0.3249494526757032
+    },
+    {
+     "bin": 6,
+     "n": 140,
+     "mean_confidence": 0.6636007943639535,
+     "observed_rate": 0.95,
+     "gap": 0.2863992056360465
+    },
+    {
+     "bin": 7,
+     "n": 5,
+     "mean_confidence": 0.7626790995989549,
+     "observed_rate": 0.8,
+     "gap": 0.03732090040104519
+    },
+    {
+     "bin": 8,
+     "n": 8,
+     "mean_confidence": 0.8474862999922825,
+     "observed_rate": 0.875,
+     "gap": 0.027513700007717468
+    },
+    {
+     "bin": 9,
+     "n": 577,
+     "mean_confidence": 0.9410704097866209,
+     "observed_rate": 0.9965337954939342,
+     "gap": 0.05546338570731324
+    }
+   ],
+   "mean_predicted": 0.4315900935507839,
+   "observed_rate": 0.5
+  },
+  "TGT_SCN8A_HUMAN": {
+   "n": 1166,
+   "n_positive": 583,
+   "family": "ion_channel",
+   "partition": "resubstitution (rows seen in training)",
+   "roc_auc": 0.9728970340316985,
+   "brier": 0.05936019450155822,
+   "ece": 0.05738965929516271,
+   "ece_ci95": {
+    "low": 0.047250678310357994,
+    "high": 0.07266850544369706,
+    "mean": 0.06006571197531249,
+    "n_valid_resamples": 200
+   },
+   "calibration_slope": 0.29312487179175933,
+   "calibration_intercept": -0.5097424896897736,
+   "reliability": [
+    {
+     "bin": 0,
+     "n": 474,
+     "mean_confidence": 0.0020049746615923214,
+     "observed_rate": 0.03375527426160337,
+     "gap": 0.03175029960001105
+    },
+    {
+     "bin": 1,
+     "n": 14,
+     "mean_confidence": 0.15859336941598579,
+     "observed_rate": 0.14285714285714285,
+     "gap": -0.015736226558842936
+    },
+    {
+     "bin": 2,
+     "n": 17,
+     "mean_confidence": 0.2631095260603109,
+     "observed_rate": 0.29411764705882354,
+     "gap": 0.031008120998512634
+    },
+    {
+     "bin": 3,
+     "n": 15,
+     "mean_confidence": 0.35233916957333306,
+     "observed_rate": 0.2,
+     "gap": -0.15233916957333304
+    },
+    {
+     "bin": 4,
+     "n": 5,
+     "mean_confidence": 0.44653293109814535,
+     "observed_rate": 0.0,
+     "gap": -0.44653293109814535
+    },
+    {
+     "bin": 5,
+     "n": 45,
+     "mean_confidence": 0.5477447124118597,
+     "observed_rate": 0.1111111111111111,
+     "gap": -0.43663360130074863
+    },
+    {
+     "bin": 6,
+     "n": 24,
+     "mean_confidence": 0.6496674446508782,
+     "observed_rate": 0.5833333333333334,
+     "gap": -0.06633411131754485
+    },
+    {
+     "bin": 7,
+     "n": 20,
+     "mean_confidence": 0.7407204879273449,
+     "observed_rate": 0.35,
+     "gap": -0.39072048792734493
+    },
+    {
+     "bin": 8,
+     "n": 19,
+     "mean_confidence": 0.8566558497451124,
+     "observed_rate": 0.47368421052631576,
+     "gap": -0.3829716392187967
+    },
+    {
+     "bin": 9,
+     "n": 533,
+     "mean_confidence": 0.9986305847392241,
+     "observed_rate": 0.9793621013133208,
+     "gap": -0.01926848342590326
+    }
+   ],
+   "mean_predicted": 0.5306713401401371,
+   "observed_rate": 0.5
+  },
+  "TGT_SLC5A7_HUMAN": {
+   "n": 1916,
+   "n_positive": 958,
+   "family": "transporter",
+   "partition": "resubstitution (rows seen in training)",
+   "roc_auc": 0.7655579212085023,
+   "brier": 0.2045507457015712,
+   "ece": 0.08144457139644312,
+   "ece_ci95": {
+    "low": 0.06523666892961033,
+    "high": 0.10209687176678073,
+    "mean": 0.08277194190809341,
+    "n_valid_resamples": 200
+   },
+   "calibration_slope": 0.317772981061719,
+   "calibration_intercept": -0.2289583525216284,
+   "reliability": [
+    {
+     "bin": 0,
+     "n": 12,
+     "mean_confidence": 0.0489117111025772,
+     "observed_rate": 0.08333333333333333,
+     "gap": 0.03442162223075613
+    },
+    {
+     "bin": 1,
+     "n": 261,
+     "mean_confidence": 0.14321955936550038,
+     "observed_rate": 0.16091954022988506,
+     "gap": 0.01769998086438468
+    },
+    {
+     "bin": 2,
+     "n": 8,
+     "mean_confidence": 0.23290446584695187,
+     "observed_rate": 0.5,
+     "gap": 0.2670955341530481
+    },
+    {
+     "bin": 3,
+     "n": 125,
+     "mean_confidence": 0.33263173343606683,
+     "observed_rate": 0.248,
+     "gap": -0.08463173343606684
+    },
+    {
+     "bin": 4,
+     "n": 5,
+     "mean_confidence": 0.44650200083350855,
+     "observed_rate": 0.6,
+     "gap": 0.15349799916649143
+    },
+    {
+     "bin": 5,
+     "n": 751,
+     "mean_confidence": 0.5530776267509129,
+     "observed_rate": 0.40745672436750996,
+     "gap": -0.14562090238340292
+    },
+    {
+     "bin": 7,
+     "n": 571,
+     "mean_confidence": 0.7275403372341908,
+     "observed_rate": 0.7092819614711033,
+     "gap": -0.01825837576308742
+    },
+    {
+     "bin": 8,
+     "n": 5,
+     "mean_confidence": 0.851001375202431,
+     "observed_rate": 1.0,
+     "gap": 0.14899862479756898
+    },
+    {
+     "bin": 9,
+     "n": 178,
+     "mean_confidence": 1.0,
+     "observed_rate": 0.9044943820224719,
+     "gap": -0.0955056179775281
+    }
+   ],
+   "mean_predicted": 0.5723819389690755,
+   "observed_rate": 0.5
+  },
+  "TGT_SLC6A2_HUMAN": {
+   "n": 1336,
+   "n_positive": 668,
+   "family": "transporter",
+   "partition": "resubstitution (rows seen in training)",
+   "roc_auc": 0.9667498834665997,
+   "brier": 0.07899741008654597,
+   "ece": 0.07509394144821058,
+   "ece_ci95": {
+    "low": 0.062133047930304275,
+    "high": 0.0900326770896555,
+    "mean": 0.07584336389923811,
+    "n_valid_resamples": 200
+   },
+   "calibration_slope": 0.2945677605002159,
+   "calibration_intercept": -0.46668225278439357,
+   "reliability": [
+    {
+     "bin": 0,
+     "n": 504,
+     "mean_confidence": 0.0009199302131096464,
+     "observed_rate": 0.023809523809523808,
+     "gap": 0.02288959359641416
+    },
+    {
+     "bin": 1,
+     "n": 4,
+     "mean_confidence": 0.1527975232485449,
+     "observed_rate": 0.0,
+     "gap": -0.1527975232485449
+    },
+    {
+     "bin": 2,
+     "n": 4,
+     "mean_confidence": 0.24469815072707954,
+     "observed_rate": 0.25,
+     "gap": 0.005301849272920461
+    },
+    {
+     "bin": 3,
+     "n": 5,
+     "mean_confidence": 0.3235652498402436,
+     "observed_rate": 0.0,
+     "gap": -0.3235652498402436
+    },
+    {
+     "bin": 4,
+     "n": 7,
+     "mean_confidence": 0.44717338736430473,
+     "observed_rate": 0.0,
+     "gap": -0.44717338736430473
+    },
+    {
+     "bin": 5,
+     "n": 10,
+     "mean_confidence": 0.5480690081081677,
+     "observed_rate": 0.2,
+     "gap": -0.3480690081081677
+    },
+    {
+     "bin": 6,
+     "n": 118,
+     "mean_confidence": 0.626529251439083,
+     "observed_rate": 0.3220338983050847,
+     "gap": -0.3044953531339983
+    },
+    {
+     "bin": 7,
+     "n": 5,
+     "mean_confidence": 0.7415546173739764,
+     "observed_rate": 0.0,
+     "gap": -0.7415546173739764
+    },
+    {
+     "bin": 8,
+     "n": 131,
+     "mean_confidence": 0.8190060939970691,
+     "observed_rate": 0.5801526717557252,
+     "gap": -0.23885342224134398
+    },
+    {
+     "bin": 9,
+     "n": 548,
+     "mean_confidence": 1.0,
+     "observed_rate": 0.9835766423357665,
+     "gap": -0.01642335766423353
+    }
+   ],
+   "mean_predicted": 0.5577922010744315,
+   "observed_rate": 0.5
+  },
+  "TGT_SLC6A9_HUMAN": {
+   "n": 1790,
+   "n_positive": 895,
+   "family": "transporter",
+   "partition": "resubstitution (rows seen in training)",
+   "roc_auc": 0.9476158671701881,
+   "brier": 0.06246975872161436,
+   "ece": 0.0581368643699956,
+   "ece_ci95": {
+    "low": 0.048688892662596635,
+    "high": 0.0695965567928469,
+    "mean": 0.05887209157594473,
+    "n_valid_resamples": 200
+   },
+   "calibration_slope": 0.21146934864046169,
+   "calibration_intercept": 0.03393526766521669,
+   "reliability": [
+    {
+     "bin": 0,
+     "n": 862,
+     "mean_confidence": 0.0013586141182424527,
+     "observed_rate": 0.06380510440835267,
+     "gap": 0.06244649029011022
+    },
+    {
+     "bin": 1,
+     "n": 18,
+     "mean_confidence": 0.15273262563630347,
+     "observed_rate": 0.16666666666666666,
+     "gap": 0.013934041030363192
+    },
+    {
+     "bin": 2,
+     "n": 56,
+     "mean_confidence": 0.24594386026659024,
+     "observed_rate": 0.4107142857142857,
+     "gap": 0.16477042544769546
+    },
+    {
+     "bin": 4,
+     "n": 1,
+     "mean_confidence": 0.4956127284783775,
+     "observed_rate": 1.0,
+     "gap": 0.5043872715216224
+    },
+    {
+     "bin": 7,
+     "n": 1,
+     "mean_confidence": 0.7462312429219882,
+     "observed_rate": 1.0,
+     "gap": 0.25376875707801183
+    },
+    {
+     "bin": 9,
+     "n": 852,
+     "mean_confidence": 1.0,
+     "observed_rate": 0.9530516431924883,
+     "gap": -0.04694835680751175
+    }
+   ],
+   "mean_predicted": 0.48655587306017195,
+   "observed_rate": 0.5
+  },
+  "TGT_TAAR1_HUMAN": {
+   "n": 1164,
+   "n_positive": 582,
+   "family": "gpcr",
+   "partition": "resubstitution (rows seen in training)",
+   "roc_auc": 0.9041358155902741,
+   "brier": 0.12600832052566055,
+   "ece": 0.07785748608068954,
+   "ece_ci95": {
+    "low": 0.06481620747413608,
+    "high": 0.10147124218880352,
+    "mean": 0.08179010401593943,
+    "n_valid_resamples": 200
+   },
+   "calibration_slope": 0.26259271584318283,
+   "calibration_intercept": -0.6851318558464139,
+   "reliability": [
+    {
+     "bin": 0,
+     "n": 163,
+     "mean_confidence": 0.006880516123158023,
+     "observed_rate": 0.03680981595092025,
+     "gap": 0.029929299827762226
+    },
+    {
+     "bin": 1,
+     "n": 29,
+     "mean_confidence": 0.14379417369347164,
+     "observed_rate": 0.13793103448275862,
+     "gap": -0.00586313921071302
+    },
+    {
+     "bin": 2,
+     "n": 22,
+     "mean_confidence": 0.2495708861768773,
+     "observed_rate": 0.045454545454545456,
+     "gap": -0.20411634072233187
+    },
+    {
+     "bin": 3,
+     "n": 271,
+     "mean_confidence": 0.37431659354317026,
+     "observed_rate": 0.18450184501845018,
+     "gap": -0.18981474852472008
+    },
+    {
+     "bin": 4,
+     "n": 182,
+     "mean_confidence": 0.4403944192156689,
+     "observed_rate": 0.4065934065934066,
+     "gap": -0.033801012622262316
+    },
+    {
+     "bin": 6,
+     "n": 88,
+     "mean_confidence": 0.6665931355112579,
+     "observed_rate": 0.6818181818181818,
+     "gap": 0.015225046306923895
+    },
+    {
+     "bin": 8,
+     "n": 1,
+     "mean_confidence": 0.8443378294647804,
+     "observed_rate": 1.0,
+     "gap": 0.15566217053521958
+    },
+    {
+     "bin": 9,
+     "n": 408,
+     "mean_confidence": 1.0,
+     "observed_rate": 0.946078431372549,
+     "gap": -0.05392156862745101
+    }
+   ],
+   "mean_predicted": 0.5669056955008446,
+   "observed_rate": 0.5
+  }
+ },
+ "by_family": {
+  "enzyme": {
+   "n_targets": 5,
+   "n_rows": 8270,
+   "mean_ece": 0.06835031618113313,
+   "max_ece": 0.09738422332399597,
+   "mean_slope": 0.46356872064768373,
+   "n_overconfident": 4
+  },
+  "gpcr": {
+   "n_targets": 24,
+   "n_rows": 37388,
+   "mean_ece": 0.07808558167128628,
+   "max_ece": 0.22372324823408551,
+   "mean_slope": 0.5775093429574736,
+   "n_overconfident": 17
+  },
+  "ion_channel": {
+   "n_targets": 6,
+   "n_rows": 9148,
+   "mean_ece": 0.07437158024079145,
+   "max_ece": 0.11182204549630756,
+   "mean_slope": 0.5184382653863088,
+   "n_overconfident": 5
+  },
+  "kinase": {
+   "n_targets": 2,
+   "n_rows": 3512,
+   "mean_ece": 0.10326740940146042,
+   "max_ece": 0.12410131689532448,
+   "mean_slope": 0.33599354409841,
+   "n_overconfident": 2
+  },
+  "transporter": {
+   "n_targets": 3,
+   "n_rows": 5042,
+   "mean_ece": 0.07155845907154977,
+   "max_ece": 0.08144457139644312,
+   "mean_slope": 0.2746033634007989,
+   "n_overconfident": 3
+  }
+ },
+ "external_policy": "The PDSP external set is an observed development diagnostic and is NOT used to fit any calibrator here. Recalibrating against it would convert an external test into a training set."
+}

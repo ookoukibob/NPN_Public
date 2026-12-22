@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "adjudication_status": {
+      "type": "string"
+    },
+    "case_id": {
+      "pattern": "^ERQ-[0-9]{2}$",
+      "type": "string"
+    },
+    "expected_activity_set_method": {
+      "type": "string"
+    },
+    "expected_exact_molecule_ids": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "expected_exclusion_rule": {
+      "type": "string"
+    },
+    "expected_provenance": {
+      "type": "string"
+    },
+    "expected_resolution_state": {
+      "type": "string"
+    },
+    "expected_state_allowed": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "query": {
+      "properties": {
+        "format": {
+          "type": "string"
+        },
+        "structure": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "structure",
+        "format"
+      ],
+      "type": "object"
+    },
+    "topic": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "case_id",
+    "topic",
+    "query",
+    "expected_resolution_state",
+    "expected_state_allowed",
+    "expected_exact_molecule_ids",
+    "expected_activity_set_method"
+  ],
+  "title": "NPN Evidence Retrieval Benchmark v1 Query Case",
+  "type": "object"
+}
