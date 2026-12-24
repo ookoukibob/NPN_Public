@@ -62,22 +62,22 @@ __all__ = [
 #: 1.1.0 adds four explicit semantic axes (source_action_type, target_family,
 #: assay_modality, functional_effect) for Phase 3.9.1 G-02/G-03; the historical
 #: 1.0.0 layout remains readable and its pointer still verifies.
-SCHEMA_VERSION: Final[str] = "cns-candidate-1.1.0"
+SCHEMA_VERSION: Final[str] = "cns-candidate-2.0.0"
 
 #: Meaning of the values. 1.0.0 was the implicit Phase 3.8.6 semantics (qualifier from the old emitter
 #: vocabulary, literal placeholder kept). 1.1.0 is: absent relation -> `unspecified` (never `=`); the two
 #: artifact-prone text fields drop the serialisation literal; quarantined rows carry the same qualifier
 #: vocabulary as accepted rows. 1.2.0 separates assay modality, functional effect, target family and source
 #: action type from mechanism, and makes mechanism class/assay-aware (G-02/G-03).
-SEMANTIC_CONTRACT_VERSION: Final[str] = "cns-semantics-1.3.0"
+SEMANTIC_CONTRACT_VERSION: Final[str] = "cns-semantics-2.0.0"
 
 #: Implementation of the normalisation / transformation rules.
-TRANSFORMATION_VERSION: Final[str] = "cns-transform-1.3.0"
+TRANSFORMATION_VERSION: Final[str] = "cns-transform-2.0.0"
 
-#: Historical versions remain readable (the frozen 2026-12-15 candidate keeps verifying).
-SUPPORTED_SCHEMA_VERSIONS: Final[frozenset[str]] = frozenset({"cns-candidate-1.0.0", SCHEMA_VERSION})
-SUPPORTED_SEMANTIC_VERSIONS: Final[frozenset[str]] = frozenset({"cns-semantics-1.1.0", "cns-semantics-1.2.0", SEMANTIC_CONTRACT_VERSION})
-SUPPORTED_TRANSFORMATION_VERSIONS: Final[frozenset[str]] = frozenset({"cns-transform-1.1.0", "cns-transform-1.2.0", TRANSFORMATION_VERSION})
+#: Historical versions remain readable (frozen historical candidates keep verifying).
+SUPPORTED_SCHEMA_VERSIONS: Final[frozenset[str]] = frozenset({"cns-candidate-1.0.0", "cns-candidate-1.1.0", SCHEMA_VERSION})
+SUPPORTED_SEMANTIC_VERSIONS: Final[frozenset[str]] = frozenset({"cns-semantics-1.1.0", "cns-semantics-1.2.0", "cns-semantics-1.3.0", SEMANTIC_CONTRACT_VERSION})
+SUPPORTED_TRANSFORMATION_VERSIONS: Final[frozenset[str]] = frozenset({"cns-transform-1.1.0", "cns-transform-1.2.0", "cns-transform-1.3.0", TRANSFORMATION_VERSION})
 
 #: Closed vocabulary. A value outside this set is not silently a valid category.
 QUALIFIER_DOMAIN: Final[frozenset[str]] = frozenset({"=", "<", ">", "<=", ">=", "~", "unspecified"})
@@ -101,8 +101,17 @@ _REQUIRED_COLUMNS_1_0_0: Final[tuple[str, ...]] = (
 _REQUIRED_COLUMNS_1_1_0: Final[tuple[str, ...]] = _REQUIRED_COLUMNS_1_0_0 + (
     "source_action_type", "target_family", "assay_modality", "functional_effect",
 )
-#: Current required columns (new schema).
-REQUIRED_COLUMNS: Final[tuple[str, ...]] = _REQUIRED_COLUMNS_1_1_0
+#: Current required columns (schema 2.0.0: canonical target namespace and raw provenance).
+_REQUIRED_COLUMNS_2_0_0: Final[tuple[str, ...]] = _REQUIRED_COLUMNS_1_1_0 + (
+    "target_chembl_id", "target_identity_status", "target_identity_rule",
+    "technique_basis", "endpoint_raw", "raw_activity_json",
+)
+REQUIRED_COLUMNS: Final[tuple[str, ...]] = _REQUIRED_COLUMNS_2_0_0
+
+#: Target identity status vocabulary for schema 2.0.0+.
+TARGET_IDENTITY_STATUS_DOMAIN: Final[frozenset[str]] = frozenset(
+    {"RESOLVED", "UNRESOLVED", "AMBIGUOUS", "REJECTED"}
+)
 
 #: A candidate that carries one of these has made a decision this project has not made.
 FORBIDDEN_COLUMNS: Final[tuple[str, ...]] = ("label",)
@@ -160,9 +169,12 @@ def validate_frame_contract(frame: Any, manifest: dict[str, Any]) -> list[str]:
     cols = [str(c) for c in frame.columns]
 
     schema_version = manifest.get("schema_version")
-    required = (_REQUIRED_COLUMNS_1_0_0
-                if schema_version == "cns-candidate-1.0.0"
-                else REQUIRED_COLUMNS)
+    if schema_version == "cns-candidate-1.0.0":
+        required = _REQUIRED_COLUMNS_1_0_0
+    elif schema_version == "cns-candidate-1.1.0":
+        required = _REQUIRED_COLUMNS_1_1_0
+    else:
+        required = REQUIRED_COLUMNS
     for c in required:
         if c not in cols:
             problems.append(f"required column missing: {c}")
@@ -182,6 +194,36 @@ def validate_frame_contract(frame: Any, manifest: dict[str, Any]) -> list[str]:
         bad = sorted(set(map(str, frame["disposition"].dropna().unique())) - DISPOSITION_DOMAIN)
         if bad:
             problems.append(f"disposition values outside the closed domain: {bad[:5]}")
+
+    if schema_version == SCHEMA_VERSION:
+        if "target_identity_status" in cols:
+            bad = sorted(set(map(str, frame["target_identity_status"].dropna().unique()))
+                         - TARGET_IDENTITY_STATUS_DOMAIN)
+            if bad:
+                problems.append(f"target_identity_status values outside the closed domain: {bad[:5]}")
+        if "target_id" in cols:
+            nonnull = frame["target_id"].dropna().astype(str)
+            chembl_like = sorted(set(nonnull[nonnull.str.upper().str.match(r"^CHEMBL\d+$")].unique()))
+            if chembl_like:
+                problems.append(
+                    "target_id contains ChEMBL identifiers in a canonical schema: "
+                    f"{chembl_like[:5]} (use target_chembl_id)"
+                )
+        if "target_id" in cols and "target_identity_status" in cols:
+            ids = frame["target_id"]
+            status = frame["target_identity_status"].astype(str)
+            unresolved_with_id = frame[ids.notna() & (status != "RESOLVED")]
+            resolved_without_id = frame[ids.isna() & (status == "RESOLVED")]
+            if len(unresolved_with_id):
+                problems.append(
+                    "unresolved/ambiguous/rejected target_identity_status rows carry a target_id: "
+                    f"{len(unresolved_with_id)} rows"
+                )
+            if len(resolved_without_id):
+                problems.append(
+                    "RESOLVED rows are missing target_id: "
+                    f"{len(resolved_without_id)} rows"
+                )
 
     pop = manifest.get("population") or {}
     if pop.get("rows_total") is not None and pop["rows_total"] != len(frame):

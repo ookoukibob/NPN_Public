@@ -31,6 +31,19 @@ NeuropharmacologyNext (NPN) is an experimental software project for exploring CN
 
 The repository also contains project configuration and CI workflows at the root and under `.github/`.
 
+## Governance and data semantics
+
+Candidate datasets and their verification contract are documented in
+[docs/governance/DATA_SEMANTICS_AND_QUALIFICATION.md](docs/governance/DATA_SEMANTICS_AND_QUALIFICATION.md).
+Verify a candidate artifact with an explicit dataset id, for example:
+
+```bash
+python scripts/verify_candidate_artifact.py --dataset-id cns_chembl_candidate_20261215
+```
+
+The verifier checks the full chain Parquet -> pointer -> manifest -> version declaration
+and fails closed on any mismatch.
+
 ## Licensing
 
 Original NPN software is licensed under Apache-2.0. Some vendored source and data files have separate licenses and attribution requirements; see [NOTICE](NOTICE), [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), and [DATA_LICENSES.md](DATA_LICENSES.md).

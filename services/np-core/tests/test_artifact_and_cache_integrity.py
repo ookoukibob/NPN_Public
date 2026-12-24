@@ -59,7 +59,7 @@ class TestPersistedArtifactExists:
     def test_verify_script_passes(self):
         import subprocess
         r = subprocess.run(
-            [sys.executable, str(ROOT / "scripts" / "verify_candidate_artifact.py")],
+            [sys.executable, str(ROOT / "scripts" / "verify_candidate_artifact.py"), "--dataset-id", CANON],
             capture_output=True, text=True, encoding="utf-8", errors="replace",
             cwd=ROOT, timeout=300, check=False)
         assert r.returncode == 0, r.stdout[-300:] + r.stderr[-300:]
@@ -82,7 +82,7 @@ class TestArtifactVerifierFailsClosed:
         import subprocess
         r = subprocess.run(
             [sys.executable, str(ROOT / "scripts" / "verify_candidate_artifact.py"),
-             "--root", str(tmp_path)],
+             "--dataset-id", CANON, "--root", str(tmp_path)],
             capture_output=True, text=True, encoding="utf-8", errors="replace",
             cwd=ROOT, timeout=300, check=False)
         assert r.returncode != 0
@@ -97,7 +97,7 @@ class TestArtifactVerifierFailsClosed:
         import subprocess
         r = subprocess.run(
             [sys.executable, str(ROOT / "scripts" / "verify_candidate_artifact.py"),
-             "--root", str(tmp_path)],
+             "--dataset-id", CANON, "--root", str(tmp_path)],
             capture_output=True, text=True, encoding="utf-8", errors="replace",
             cwd=ROOT, timeout=300, check=False)
         assert r.returncode != 0
@@ -230,7 +230,7 @@ class TestVersionAxesAreSeparate:
 
     def test_the_semantic_version_is_not_the_old_1_0_0_default(self):
         assert ver.SEMANTIC_CONTRACT_VERSION != "cns-candidate-1.0.0"
-        assert ver.SEMANTIC_CONTRACT_VERSION == "cns-semantics-1.3.0"
+        assert ver.SEMANTIC_CONTRACT_VERSION == "cns-semantics-2.0.0"
 
     def test_an_unsupported_semantic_version_is_rejected(self):
         m = {
@@ -267,6 +267,9 @@ class TestFrameContractValidation:
             "disposition": ["CANDIDATE_ELIGIBLE_FOR_FURTHER_REVIEW"],
             "source_action_type": [None], "target_family": ["gpcr"],
             "assay_modality": ["binding"], "functional_effect": [None],
+            "target_chembl_id": ["CHEMBL214"], "target_identity_status": ["RESOLVED"],
+            "target_identity_rule": ["registry_exact_unique"], "technique_basis": ["test"],
+            "endpoint_raw": ["Ki"], "raw_activity_json": ["{}"],
         })
 
     def test_a_valid_frame_passes(self):

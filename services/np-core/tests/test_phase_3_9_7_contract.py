@@ -1,0 +1,501 @@
+"""Phase 3.9.7 contract tests: technique, endpoint, target namespace, quarantine, chain.
+
+Every test pins one semantic decision introduced by Phase 3.9.7. Synthetic
+fixtures are minimal and test-shaped; snapshot-backed assertions use the frozen
+cache when present.
+"""
+from __future__ import annotations
+
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+import pandas as pd
+import pytest
+
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT / "services" / "np-core"))
+
+from np_core.bench import candidate_reconstruction as cr  # noqa: E402
+from np_core.bench import compatibility as compat  # noqa: E402
+from np_core.bench import versioning as ver  # noqa: E402
+from np_core.data import technique as tech  # noqa: E402
+from np_core.data.chembl import activity_to_evidence, evidence_to_frame  # noqa: E402
+from np_core.evidence.model import AssayTechnique  # noqa: E402
+from np_core.targets.identity import (  # noqa: E402
+    TargetIdentityStatus,
+    resolve_target_identity,
+)
+from np_core.targets.registry import TargetRecord  # noqa: E402
+
+
+def _activity(**overrides):
+    base = {
+        "activity_id": 900001,
+        "assay_chembl_id": "CHEMBL_ASSAY",
+        "assay_description": "generic binding assay with no method phrase",
+        "assay_type": "B",
+        "target_chembl_id": "CHEMBL214",
+        "target_organism": "Homo sapiens",
+        "standard_type": "Ki",
+        "standard_value": "10.0",
+        "standard_units": "nM",
+        "standard_relation": "=",
+        "document_chembl_id": "CHEMBL_DOC",
+        "canonical_smiles": "CCO",
+        "action_type": None,
+        "bao_label": "single protein format",
+        "activity_comment": None,
+        "data_validity_comment": None,
+        "assay_variant_mutation": None,
+        "record_id": 1,
+        "src_id": 1,
+        "target_pref_name": "Test target",
+        "molecule_chembl_id": "CHEMBL_MOL",
+    }
+    base.update(overrides)
+    return base
+
+
+class TestTechniqueIsEvidenceFirst:
+    def test_generic_binding_assay_is_unknown_not_filter_binding(self):
+        d = tech.classify_technique(_activity(assay_type="B", assay_description="Binding assay"))
+        assert d.technique is AssayTechnique.UNKNOWN
+        assert "no_explicit_method" in d.basis
+        ev, reason = activity_to_evidence(_activity(), target_id="TGT_X", compound_key="K")
+        assert reason == ""
+        assert ev.assay.technique is AssayTechnique.UNKNOWN
+        assert ev.assay.technique_basis
+
+    def test_generic_functional_assay_is_unknown_not_phenotypic(self):
+        d = tech.classify_technique(
+            _activity(assay_type="F", assay_description="Functional assay, no keyword")
+        )
+        assert d.technique is AssayTechnique.UNKNOWN
+
+    @pytest.mark.parametrize(
+        "description,expected",
+        [
+            ("Radioligand binding assay at 5-HT1A", AssayTechnique.RADIOLIGAND_BINDING),
+            ("Filter binding assay", AssayTechnique.FILTER_BINDING),
+            ("Scintillation proximity assay", AssayTechnique.SPA_BINDING),
+            ("FRET binding assay", AssayTechnique.FRET_BINDING),
+            ("CAMP accumulation assay", AssayTechnique.FUNCTIONAL_CAMP),
+            ("Calcium mobilization assay", AssayTechnique.FUNCTIONAL_CALCIUM),
+            ("Beta-arrestin recruitment", AssayTechnique.FUNCTIONAL_ARRESTIN),
+            ("GTPgammaS binding", AssayTechnique.FUNCTIONAL_GTP_GAMMA_S),
+            ("Whole-cell patch clamp electrophysiology", AssayTechnique.ELECTROPHYSIOLOGY),
+            ("Transporter uptake assay", AssayTechnique.TRANSPORTER_UPTAKE),
+            ("Transporter release assay", AssayTechnique.TRANSPORTER_RELEASE),
+        ],
+    )
+    def test_explicit_method_phrases_are_classified(self, description, expected):
+        assert tech.classify_technique(_activity(assay_description=description)).technique is expected
+
+    def test_negated_method_phrase_is_not_claimed(self):
+        d = tech.classify_technique(
+            _activity(assay_description="assay not using radioligand displacement")
+        )
+        assert d.technique is AssayTechnique.UNKNOWN
+
+    def test_assay_type_alone_never_names_a_technique(self):
+        for assay_type in ("B", "F", "A", "T", "P", "U", "", None):
+            d = tech.classify_technique(_activity(assay_type=assay_type, assay_description=""))
+            assert d.technique is AssayTechnique.UNKNOWN
+
+
+class TestEndpointContract:
+    def test_acquisition_default_is_not_widened(self):
+        assert tech.ACQUISITION_DEFAULT_ENDPOINTS == ("Ki", "Kd", "IC50", "EC50")
+
+    def test_parser_capability_is_wider_than_acquisition(self):
+        supported = set(tech.parser_supported_endpoints())
+        assert set(tech.ACQUISITION_DEFAULT_ENDPOINTS) <= supported
+        assert {"AC50", "Potency", "Emax", "% inhibition", "% activation"} <= supported
+        assert tech.CANDIDATE_STAGE_ENDPOINT_FILTER == "none"
+
+
+class _FakeRegistry:
+    def __init__(self, records):
+        self.records = records
+
+
+def _record(target_id="TGT_HTR1A_HUMAN", chembl_target_id="CHEMBL214", family="gpcr"):
+    return TargetRecord(
+        target_id=target_id, gene_symbol="HTR1A", protein_name="5-HT1A",
+        family=family, subfamily="serotonin", organism="Homo sapiens", taxid=9606,
+        chembl_target_id=chembl_target_id,
+    )
+
+
+class TestTargetNamespace:
+    def test_unique_match_returns_internal_target_id(self):
+        reg = _FakeRegistry([_record()])
+        ident = resolve_target_identity("CHEMBL214", reg)
+        assert ident.status is TargetIdentityStatus.RESOLVED
+        assert ident.target_id == "TGT_HTR1A_HUMAN"
+        assert ident.target_chembl_id == "CHEMBL214"
+
+    def test_no_match_is_unresolved_and_never_keeps_chembl_as_target_id(self):
+        ident = resolve_target_identity("CHEMBL999999", _FakeRegistry([_record()]))
+        assert ident.status is TargetIdentityStatus.UNRESOLVED
+        assert ident.target_id is None
+        assert ident.target_chembl_id == "CHEMBL999999"
+
+    def test_duplicate_registry_entries_are_ambiguous_not_first_hit(self):
+        reg = _FakeRegistry([
+            _record("TGT_A", "CHEMBL214"),
+            _record("TGT_B", "CHEMBL214", family="gpcr"),
+        ])
+        ident = resolve_target_identity("CHEMBL214", reg)
+        assert ident.status is TargetIdentityStatus.AMBIGUOUS
+        assert ident.target_id is None
+        assert ident.candidates == ("TGT_A", "TGT_B")
+
+    @pytest.mark.parametrize("value", [None, "", "not-a-chembl-id", "CHEMBL", "CHEMBLABC"])
+    def test_missing_or_malformed_is_rejected(self, value):
+        ident = resolve_target_identity(value, _FakeRegistry([_record()]))
+        assert ident.status is TargetIdentityStatus.REJECTED
+        assert ident.target_id is None
+
+    def test_converter_never_promotes_chembl_target_id_into_target_id(self):
+        ev, reason = activity_to_evidence(
+            _activity(target_chembl_id="CHEMBL214"),
+            target_id="CHEMBL214", compound_key="K",
+        )
+        assert reason == ""
+        assert ev.target_id is None
+        assert ev.target_chembl_id == "CHEMBL214"
+        assert ev.target_identity_status == "UNRESOLVED"
+
+    def test_historical_schema_adapter_preserves_legacy_id(self):
+        frame = pd.DataFrame({
+            "target_id": ["CHEMBL214"], "target_family": ["gpcr"],
+            "activity_id": ["1"],
+        })
+        adapted, info = compat.adapt_candidate_frame(frame, schema_version="cns-candidate-1.1.0")
+        assert info["adapter"] == "legacy-chembl-target-id-to-canonical"
+        assert adapted.loc[0, "target_chembl_id"] == "CHEMBL214"
+        assert pd.isna(adapted.loc[0, "target_id"]) or adapted.loc[0, "target_id"] is None
+        assert adapted.loc[0, "target_identity_status"] == "UNRESOLVED"
+
+    def test_canonical_schema_passthrough_does_not_rewrite(self):
+        frame = pd.DataFrame({
+            "target_id": ["TGT_HTR1A_HUMAN"], "target_chembl_id": ["CHEMBL214"],
+            "target_identity_status": ["RESOLVED"],
+        })
+        adapted, info = compat.adapt_candidate_frame(frame, schema_version="cns-candidate-2.0.0")
+        assert info["adapter"] == "canonical-passthrough"
+        assert adapted.loc[0, "target_id"] == "TGT_HTR1A_HUMAN"
+
+    def test_versions_move_and_historical_supported(self):
+        assert ver.SCHEMA_VERSION == "cns-candidate-2.0.0"
+        assert ver.SEMANTIC_CONTRACT_VERSION == "cns-semantics-2.0.0"
+        assert ver.TRANSFORMATION_VERSION == "cns-transform-2.0.0"
+        for v in ("1.0.0", "1.1.0"):
+            assert f"cns-candidate-{v}" in ver.SUPPORTED_SCHEMA_VERSIONS
+        for v in ("1.1.0", "1.2.0", "1.3.0"):
+            assert f"cns-semantics-{v}" in ver.SUPPORTED_SEMANTIC_VERSIONS
+            assert f"cns-transform-{v}" in ver.SUPPORTED_TRANSFORMATION_VERSIONS
+
+
+class TestQuarantinePreservesProvenance:
+    def test_quarantined_row_carries_full_raw_activity_json(self):
+        payload = _activity(
+            activity_id=777, standard_value=None, standard_text_value="Not Active",
+            activity_comment="Not Determined", bao_endpoint="BAO_0000188",
+            src_id=42, record_id=99, data_validity_comment="Potential missing data",
+            target_chembl_id="CHEMBL214",
+        )
+        row = cr._row_from_dropped(payload, "no_value")
+        assert json.loads(row["raw_activity_json"]) == payload
+        assert row["measurement_present"] is False
+        assert row["disposition"] == "QUARANTINED_UNRESOLVED_SEMANTICS"
+        assert row["endpoint_raw"] == "Ki"
+        # endpoint is the parsed endpoint label (the label is known even though the
+        # measurement value is not); unit is null because no measurement was formed.
+        assert row["endpoint"] == "ki"
+        assert row["units_raw"] == "nM"
+        assert row["unit"] is None
+        assert row["value"] is None
+        assert row["standard_text_value"] == "Not Active"
+        assert row["standard_text_value_normalized"] == "Not Active"
+        assert row["text_value"] is None
+        assert row["source_record_id_secondary"] == "99"
+        assert row["bao_endpoint"] == "BAO_0000188"
+        assert row["src_id"] == "42"
+        assert row["activity_comment_raw"] == "Not Determined"
+        assert row["activity_comment"] == "Not Determined"
+        assert row["target_chembl_id"] == "CHEMBL214"
+        assert row["target_id"] is None
+        assert row["target_identity_status"] == "UNRESOLVED"
+
+    def test_quarantine_row_has_same_required_fields_as_accepted_row(self):
+        payload = _activity(activity_id=778, standard_value=None)
+        dropped_row = cr._row_from_dropped(payload, "no_value")
+        ev, reason = activity_to_evidence(
+            _activity(activity_id=779), target_id="TGT_X", compound_key="K"
+        )
+        assert reason == ""
+        accepted = evidence_to_frame([ev]).to_dict("records")[0]
+        # candidate-level columns set by build_candidate_frame
+        accepted["measurement_present"] = True
+        accepted["disposition"] = "CANDIDATE_ELIGIBLE_FOR_FURTHER_REVIEW"
+        accepted["drop_reason"] = None
+        for col in ver.REQUIRED_COLUMNS:
+            assert col in dropped_row, f"quarantined row lacks required column {col}"
+            assert col in accepted, f"accepted row lacks required column {col}"
+
+    def test_quarantined_text_values_are_not_destroyed(self):
+        payload = _activity(
+            activity_id=780, standard_value=None, standard_text_value="Not active",
+            text_value="Not Active", activity_comment="nan",
+        )
+        row = cr._row_from_dropped(payload, "no_value")
+        assert row["standard_text_value"] == "Not active"
+        assert row["text_value"] == "Not Active"
+        assert row["activity_comment_raw"] == "nan"
+        assert row["activity_comment"] is None
+
+
+def _endpoint_contract(observed=("Ki",)):
+    return {
+        "technique_classifier_version": tech.TECHNIQUE_CLASSIFIER_VERSION,
+        "source_acquisition_filter": {
+            "standard_types": list(tech.ACQUISITION_DEFAULT_ENDPOINTS),
+            "source_parameter": "standard_type__in",
+            "applied_at": "source_acquisition",
+        },
+        "candidate_stage_endpoint_filter": {"mode": "none"},
+        "parser_supported_endpoints": {"endpoints": tech.parser_supported_endpoints()},
+        "source_coverage_limitations": {
+            "observed_cached_standard_types": list(observed),
+            "not_acquired_in_this_snapshot": sorted(
+                set(tech.parser_supported_endpoints())
+                - set(tech.ACQUISITION_DEFAULT_ENDPOINTS)
+            ),
+        },
+    }
+
+
+CLEAN_BUILDER = {
+    "commit": "a" * 40,
+    "verifiable": True,
+    "tree_dirty": False,
+    "dirty_paths": [],
+    "platform": "test",
+    "python": "3.12",
+    "note": "test builder",
+}
+
+
+def _minimal_frame():
+    data = {col: [None] for col in ver.REQUIRED_COLUMNS}
+    data.update({
+        "source_record_id": ["1"],
+        "activity_id": ["1"],
+        "compound_key": ["K"],
+        "target_id": ["TGT_HTR1A_HUMAN"],
+        "target_chembl_id": ["CHEMBL214"],
+        "target_identity_status": ["RESOLVED"],
+        "target_identity_rule": ["registry_exact_unique"],
+        "endpoint": ["ki"],
+        "endpoint_raw": ["Ki"],
+        "value": [10.0],
+        "unit": ["nM"],
+        "qualifier": ["="],
+        "disposition": ["CANDIDATE_ELIGIBLE_FOR_FURTHER_REVIEW"],
+        "measurement_present": [True],
+        "technique": ["unknown"],
+        "technique_basis": ["no_explicit_method_phrase_in_assay_description"],
+        "assay_type": ["B"],
+        "assay_description": ["generic assay"],
+        "assay_chembl_id": ["CHEMBL_ASSAY"],
+        "document_chembl_id": ["CHEMBL_DOC"],
+        "target_organism": ["Homo sapiens"],
+        "raw_activity_json": ['{"activity_id":1,"standard_type":"Ki"}'],
+    })
+    return pd.DataFrame(data)
+
+
+def _write(tmp_path, dataset_id="cns_chembl_candidate_vnext_test", frame=None, **overrides):
+    frame = _minimal_frame() if frame is None else frame
+    kwargs = dict(
+        dataset_id=dataset_id,
+        staging_root=tmp_path / dataset_id,
+        source_snapshot={"kind": "test", "cache_id": "chembl-snapshot-20261201T075425Z"},
+        extraction={"version": "test", "endpoint_filter": "none"},
+        summary={"rows_total": len(frame)},
+        builder_identity=dict(CLEAN_BUILDER),
+        endpoint_contract=_endpoint_contract(),
+    )
+    kwargs.update(overrides)
+    return cr.write_candidate(frame, **kwargs)
+
+
+def _run_cli(*args):
+    return subprocess.run(
+        [sys.executable, str(ROOT / "scripts" / "verify_candidate_artifact.py"), *args],
+        capture_output=True, text=True, encoding="utf-8", errors="replace",
+        cwd=ROOT, timeout=120, check=False,
+    )
+
+
+class TestUnifiedArtifactVerification:
+    def test_valid_chain_passes_component_and_cli(self, tmp_path):
+        ds = "cns_chembl_candidate_vnext_test"
+        _write(tmp_path, ds)
+        assert cr.verify_candidate(ds, tmp_path) == []
+        r = _run_cli("--dataset-id", ds, "--root", str(tmp_path))
+        assert r.returncode == 0, r.stdout + r.stderr
+        assert "VERIFICATION PASSED" in r.stdout
+        assert "dataset      :" in r.stdout
+        assert "manifest     :" in r.stdout
+        assert "declaration  :" in r.stdout
+        assert "artifact     :" in r.stdout
+        assert "versions:" in r.stdout
+        assert "endpoint contract:" in r.stdout
+
+    def test_cli_requires_explicit_dataset_id(self, tmp_path):
+        r = _run_cli("--root", str(tmp_path))
+        assert r.returncode != 0
+        assert "required" in (r.stderr + r.stdout).lower()
+
+    def test_missing_pointer_fails(self, tmp_path):
+        ds = "cns_chembl_candidate_vnext_test"
+        _write(tmp_path, ds)
+        (tmp_path / ds / "pointer.json").unlink()
+        problems = cr.verify_candidate(ds, tmp_path)
+        assert any("pointer missing" in p for p in problems)
+
+    def test_missing_manifest_fails(self, tmp_path):
+        ds = "cns_chembl_candidate_vnext_test"
+        _write(tmp_path, ds)
+        (tmp_path / ds / f"{ds}.manifest.json").unlink()
+        problems = cr.verify_candidate(ds, tmp_path)
+        assert any("manifest missing" in p for p in problems)
+
+    def test_missing_declaration_fails(self, tmp_path):
+        ds = "cns_chembl_candidate_vnext_test"
+        _write(tmp_path, ds)
+        (tmp_path / ds / "version_declaration.json").unlink()
+        problems = cr.verify_candidate(ds, tmp_path)
+        assert any("version_declaration missing" in p for p in problems)
+
+    def test_missing_artifact_fails(self, tmp_path):
+        ds = "cns_chembl_candidate_vnext_test"
+        _write(tmp_path, ds)
+        (tmp_path / ds / f"{ds}.activities.parquet").unlink()
+        r = _run_cli("--dataset-id", ds, "--root", str(tmp_path))
+        assert r.returncode != 0
+        assert "ARTIFACT MISSING" in r.stdout
+
+    def test_corrupted_artifact_fails(self, tmp_path):
+        ds = "cns_chembl_candidate_vnext_test"
+        _write(tmp_path, ds)
+        p = tmp_path / ds / f"{ds}.activities.parquet"
+        b = bytearray(p.read_bytes())
+        b[0] ^= 0xFF
+        p.write_bytes(bytes(b))
+        r = _run_cli("--dataset-id", ds, "--root", str(tmp_path))
+        assert r.returncode != 0
+        out = (r.stdout + r.stderr).lower()
+        assert "sha256 mismatch" in out or "parquet" in out
+
+    def test_pointer_manifest_sha_mismatch_fails(self, tmp_path):
+        ds = "cns_chembl_candidate_vnext_test"
+        _write(tmp_path, ds)
+        p = tmp_path / ds / "pointer.json"
+        data = json.loads(p.read_text(encoding="utf-8"))
+        data["manifest_sha256"] = "0" * 64
+        p.write_text(json.dumps(data), encoding="utf-8")
+        problems = cr.verify_candidate(ds, tmp_path)
+        assert any("pointer manifest_sha256" in x for x in problems)
+
+    def test_declaration_manifest_sha_mismatch_fails(self, tmp_path):
+        ds = "cns_chembl_candidate_vnext_test"
+        _write(tmp_path, ds)
+        p = tmp_path / ds / "version_declaration.json"
+        data = json.loads(p.read_text(encoding="utf-8"))
+        data["manifest_sha256"] = "1" * 64
+        p.write_text(json.dumps(data), encoding="utf-8")
+        problems = cr.verify_candidate(ds, tmp_path)
+        assert any("version_declaration manifest_sha256" in x for x in problems)
+
+    def test_pointer_version_mismatch_fails(self, tmp_path):
+        ds = "cns_chembl_candidate_vnext_test"
+        _write(tmp_path, ds)
+        p = tmp_path / ds / "pointer.json"
+        data = json.loads(p.read_text(encoding="utf-8"))
+        data["semantic_contract_version"] = "cns-semantics-1.3.0"
+        p.write_text(json.dumps(data), encoding="utf-8")
+        problems = cr.verify_candidate(ds, tmp_path)
+        assert any("pointer semantic_contract_version" in x for x in problems)
+
+    def test_pointer_dataset_id_mismatch_fails(self, tmp_path):
+        ds = "cns_chembl_candidate_vnext_test"
+        _write(tmp_path, ds)
+        p = tmp_path / ds / "pointer.json"
+        data = json.loads(p.read_text(encoding="utf-8"))
+        data["dataset_id"] = "other_dataset"
+        p.write_text(json.dumps(data), encoding="utf-8")
+        problems = cr.verify_candidate(ds, tmp_path)
+        assert any("pointer dataset_id" in x for x in problems)
+
+    def test_manifest_content_sha_mismatch_fails(self, tmp_path):
+        ds = "cns_chembl_candidate_vnext_test"
+        _write(tmp_path, ds)
+        p = tmp_path / ds / f"{ds}.manifest.json"
+        data = json.loads(p.read_text(encoding="utf-8"))
+        data["content_sha256"] = "2" * 64
+        p.write_text(json.dumps(data), encoding="utf-8")
+        problems = cr.verify_candidate(ds, tmp_path)
+        assert any("content digest mismatch" in x for x in problems)
+
+    def test_canonical_target_id_with_chembl_value_fails(self, tmp_path):
+        ds = "cns_chembl_candidate_vnext_test"
+        frame = _minimal_frame()
+        frame["target_id"] = ["CHEMBL214"]
+        _write(tmp_path, ds, frame=frame)
+        problems = cr.verify_candidate(ds, tmp_path)
+        assert any("target_id contains ChEMBL" in x for x in problems)
+
+    def test_unresolved_status_with_target_id_fails(self, tmp_path):
+        ds = "cns_chembl_candidate_vnext_test"
+        frame = _minimal_frame()
+        frame["target_identity_status"] = ["UNRESOLVED"]
+        _write(tmp_path, ds, frame=frame)
+        problems = cr.verify_candidate(ds, tmp_path)
+        assert any("unresolved/ambiguous/rejected" in x for x in problems)
+
+    def test_endpoint_contract_missing_key_fails(self, tmp_path):
+        ds = "cns_chembl_candidate_vnext_test"
+        contract = _endpoint_contract()
+        del contract["source_coverage_limitations"]
+        _write(tmp_path, ds, endpoint_contract=contract)
+        problems = cr.verify_candidate(ds, tmp_path)
+        assert any("endpoint_contract lacks required key" in x for x in problems)
+
+    def test_endpoint_contract_widened_acquisition_fails(self, tmp_path):
+        ds = "cns_chembl_candidate_vnext_test"
+        contract = _endpoint_contract()
+        contract["source_acquisition_filter"]["standard_types"] = ["Ki", "Kd", "IC50", "EC50", "AC50"]
+        _write(tmp_path, ds, endpoint_contract=contract)
+        problems = cr.verify_candidate(ds, tmp_path)
+        assert any("source_acquisition_filter.standard_types" in x for x in problems)
+
+    def test_endpoint_observed_mismatch_fails(self, tmp_path):
+        ds = "cns_chembl_candidate_vnext_test"
+        contract = _endpoint_contract(observed=("Ki", "Kd"))
+        _write(tmp_path, ds, endpoint_contract=contract)
+        problems = cr.verify_candidate(ds, tmp_path)
+        assert any("observed_cached_standard_types" in x for x in problems)
+
+    def test_label_column_fails(self, tmp_path):
+        ds = "cns_chembl_candidate_vnext_test"
+        frame = _minimal_frame()
+        frame["label"] = [1]
+        _write(tmp_path, ds, frame=frame)
+        problems = cr.verify_candidate(ds, tmp_path)
+        assert any("label" in x for x in problems)
