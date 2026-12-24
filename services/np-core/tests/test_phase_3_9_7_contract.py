@@ -499,3 +499,78 @@ class TestUnifiedArtifactVerification:
         _write(tmp_path, ds, frame=frame)
         problems = cr.verify_candidate(ds, tmp_path)
         assert any("label" in x for x in problems)
+
+
+class TestVNextCandidateArtifact:
+    DATASET = "cns_chembl_candidate_vnext_20261225"
+
+    @pytest.fixture(scope="class")
+    def artifact_dir(self):
+        d = ROOT / "data" / "candidates" / self.DATASET
+        if not (d / f"{self.DATASET}.activities.parquet").exists():
+            pytest.skip("vNext candidate artifact not present in this checkout")
+        return d
+
+    def test_vnext_chain_verifies(self, artifact_dir):
+        problems = cr.verify_candidate(self.DATASET, ROOT / "data" / "candidates")
+        assert problems == []
+
+    def test_vnext_manifest_declares_canonical_versions_and_endpoint_contract(self, artifact_dir):
+        manifest = json.loads(
+            (artifact_dir / f"{self.DATASET}.manifest.json").read_text(encoding="utf-8")
+        )
+        assert manifest["schema_version"] == "cns-candidate-2.0.0"
+        assert manifest["semantic_contract_version"] == "cns-semantics-2.0.0"
+        assert manifest["transformation_version"] == "cns-transform-2.0.0"
+        assert manifest["dataset_status"] == "CANDIDATE_NOT_QUALIFIED_FOR_TRAINING"
+        ec = manifest["endpoint_contract"]
+        assert ec["source_acquisition_filter"]["standard_types"] == ["Ki", "Kd", "IC50", "EC50"]
+        assert ec["candidate_stage_endpoint_filter"]["mode"] == "none"
+        assert "AC50" in ec["parser_supported_endpoints"]["endpoints"]
+        assert ec["source_coverage_limitations"]["observed_cached_standard_types"] == [
+            "EC50", "IC50", "Kd", "Ki"
+        ]
+        assert "AC50" in ec["source_coverage_limitations"]["not_acquired_in_this_snapshot"]
+
+    def test_vnext_rows_use_canonical_target_namespace(self, artifact_dir):
+        frame = pd.read_parquet(artifact_dir / f"{self.DATASET}.activities.parquet",
+                                columns=["target_id", "target_chembl_id", "target_identity_status"])
+        assert len(frame) == 548827
+        assert set(frame["target_identity_status"]) == {"RESOLVED"}
+        assert frame["target_id"].str.startswith("TGT_").all()
+        assert frame["target_chembl_id"].str.startswith("CHEMBL").all()
+        assert not frame["target_id"].str.match(r"^CHEMBL\d+$").any()
+
+    def test_vnext_quarantine_preserves_raw_and_has_no_measurement(self, artifact_dir):
+        frame = pd.read_parquet(
+            artifact_dir / f"{self.DATASET}.activities.parquet",
+            columns=["measurement_present", "raw_activity_json", "endpoint_raw", "unit",
+                     "value", "standard_text_value", "text_value", "src_id", "record_id"
+                     if False else "source_record_id_secondary"],
+        )
+        q = frame[~frame["measurement_present"].astype(bool)]
+        assert len(q) == 80275
+        assert q["raw_activity_json"].notna().all()
+        assert q["unit"].isna().all()
+        assert q["value"].isna().all()
+        # raw source fields are still present on quarantined rows
+        assert q["endpoint_raw"].notna().all()
+        assert q["source_record_id_secondary"].notna().any()
+        # spot-check raw JSON can be parsed and contains the original standard_type
+        sample = json.loads(q.iloc[0]["raw_activity_json"])
+        assert {"activity_id", "standard_type", "target_chembl_id"} <= set(sample)
+
+    def test_vnext_technique_uses_unknown_for_generic_assays(self, artifact_dir):
+        frame = pd.read_parquet(
+            artifact_dir / f"{self.DATASET}.activities.parquet",
+            columns=["assay_type", "technique", "technique_basis"],
+        )
+        generic_binding = frame[(frame["assay_type"] == "B") & frame["technique"].isna()]
+        assert generic_binding.empty
+        counts = frame["technique"].value_counts().to_dict()
+        assert counts["unknown"] > 0
+        # historical over-inference: filter_binding was 316,289; with evidence-first
+        # classification explicit filter-binding descriptions only remain
+        assert counts.get("filter_binding", 0) < 1000
+        assert counts.get("phenotypic", 0) == 0
+        assert frame["technique_basis"].notna().all()
