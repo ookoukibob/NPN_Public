@@ -1,6 +1,6 @@
 {
   "builder": {
-    "commit": "17d05189dcd882a750fa22af32d3147ac549ec47",
+    "commit": "4efc792e764399c857a25b778792d36b233df29a",
     "dirty_paths": [],
     "eol_only_paths": [
       "M services/np-core/sql/migrations/0001_curated_evidence.sql"
@@ -102,7 +102,7 @@
     "value_reconstructed_nm"
   ],
   "content_sha256": "95fe957db9e34d86676a188108bcd96bb43ecb54e9dc1573c8ebebf44454533e",
-  "created_at": "2026-12-24T21:31:44+00:00",
+  "created_at": "2026-12-24T21:44:48+00:00",
   "dataset_id": "cns_chembl_candidate_vnext_20261225",
   "dataset_status": "CANDIDATE_NOT_QUALIFIED_FOR_TRAINING",
   "dataset_version": "cns-candidate-2.0.0",

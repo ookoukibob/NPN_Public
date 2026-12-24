@@ -5,7 +5,7 @@
     "semantic_contract_version": "evidence-first technique (UNKNOWN without explicit method); canonical target identity status; endpoint acquisition/capability contract; quarantine preserves all raw source fields",
     "transformation_version": "implementation that produced these values (Phase 3.9.7)"
   },
-  "manifest_sha256": "04e85e8f28183f8701159b37958b34f794f3c4ddc439324f6b24a9c8560f3957",
+  "manifest_sha256": "3375de3b0639a9b021bba107b4808c9fa1ada152dc8bb47c3a2e01c03e4584eb",
   "note": "Versioned candidate built by scripts/build_candidate_dataset.py at the recorded builder commit; historical candidate artifacts remain byte-unchanged.",
   "schema_version": "cns-candidate-2.0.0",
   "semantic_contract_version": "cns-semantics-2.0.0",
