@@ -206,6 +206,23 @@ def main() -> int:
             records.clear()
             dropped.clear()
             yield frame, summary
+        # mutate the contract in place so it contains the exact observed coverage
+        # when the manifest sidecar is serialised after consuming the generator.
+        endpoint_contract["candidate_stage_endpoint_filter"]["retained_endpoints"] = sorted(
+            k for k in raw_endpoint_counts if k
+        )
+        endpoint_contract["source_coverage_limitations"]["observed_cached_standard_types"] = sorted(
+            k for k in raw_endpoint_counts if k
+        )
+        endpoint_contract["source_coverage_limitations"]["observed_cached_standard_type_counts"] = {
+            k: int(v) for k, v in sorted(raw_endpoint_counts.items())
+        }
+        endpoint_contract["source_coverage_limitations"]["target_directory_entries"] = len(file_targets)
+        endpoint_contract["target_identity_status_counts"] = dict(sorted(Counter(
+            ident.status.value for ident in identity_cache.values()
+        ).items()))
+        observed_endpoints[:] = sorted(k for k in raw_endpoint_counts if k)
+        identity_status_counts.update(Counter(ident.status.value for ident in identity_cache.values()))
 
     # wrap generator to accumulate counts before writing
     chunk_reports: list[dict] = []
@@ -221,12 +238,10 @@ def main() -> int:
     # write candidate streaming (no full frame in memory)
     staging = Path(args.staging_root) / args.dataset_id
 
-    observed_endpoints = sorted(k for k in raw_endpoint_counts if k)
     parser_list = parser_supported_endpoints()
     not_acquired = sorted(set(parser_list) - set(ACQUISITION_DEFAULT_ENDPOINTS))
-    identity_status_counts = Counter(
-        ident.status.value for ident in identity_cache.values()
-    )
+    observed_endpoints: list = []
+    identity_status_counts: Counter = Counter()
     endpoint_contract = {
         "technique_classifier_version": TECHNIQUE_CLASSIFIER_VERSION,
         "source_acquisition_filter": {
