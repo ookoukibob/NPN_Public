@@ -622,9 +622,13 @@ def _coerce_chunk_for_arrow(frame: pd.DataFrame, columns: list[str]) -> pd.DataF
         elif col == "potential_duplicate":
             out[col] = pd.to_numeric(out[col], errors="coerce")
         else:
-            out[col] = out[col].map(
-                lambda v: None if (v is None or (isinstance(v, float) and v != v)) else str(v)
-            )
+            vals = []
+            for v in out[col].tolist():
+                if v is None or (isinstance(v, float) and v != v) or v is pd.NA:
+                    vals.append(None)
+                else:
+                    vals.append(str(v))
+            out[col] = pd.Series(vals, index=out.index, dtype=object)
     return out
 
 
@@ -690,7 +694,7 @@ def write_candidate_from_chunks(
             arrays = []
             for col in columns:
                 try:
-                    arrays.append(pa.array(coerced[col].tolist(), type=schema.field(col).type))
+                    arrays.append(pa.array(coerced[col].tolist(), type=schema.field(col).type, from_pandas=True))
                 except Exception as exc:  # noqa: BLE001
                     vals = coerced[col].tolist()
                     bad = next((v for v in vals if v is not None and not isinstance(v, (str, bool, int, float))), "?")
