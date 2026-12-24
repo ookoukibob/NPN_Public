@@ -16,7 +16,7 @@ carry it.
 WHAT THIS MODULE IS NOT
 
 It does not decide what an inactivity annotation means pharmacologically. That question is unresolved
-(`docs/governance/DATA_SEMANTICS_AND_QUALIFICATION.md` §7). This module decides only whether an object is
+(`docs/governance/DATA_SEMANTICS_AND_QUALIFICATION.md` §11). This module decides only whether an object is
 *entitled to be used* — which is a provenance and qualification question, not a pharmacological one.
 """
 
