@@ -223,6 +223,7 @@ def main() -> int:
         ).items()))
         observed_endpoints[:] = sorted(k for k in raw_endpoint_counts if k)
         identity_status_counts.update(Counter(ident.status.value for ident in identity_cache.values()))
+        extraction["target_registry"]["identity_status_counts"] = dict(sorted(identity_status_counts.items()))
 
     # wrap generator to accumulate counts before writing
     chunk_reports: list[dict] = []
