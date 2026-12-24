@@ -1,7 +1,7 @@
 {
   "audit_name": "quarantine_field_preservation",
   "audit_version": "npn-candidate-vnext-1.0.0",
-  "candidate_manifest_sha256": "b0baf5c009b8c39d84ab9e5f6d7a5bd5663fec3e385ff1c2d6d471f39b9d0367",
+  "candidate_manifest_sha256": "04e85e8f28183f8701159b37958b34f794f3c4ddc439324f6b24a9c8560f3957",
   "dataset_id": "cns_chembl_candidate_vnext_20261225",
   "field_summary": {
     "fields_covered": 47,
@@ -622,7 +622,7 @@
       "unexplained_loss": 0
     }
   ],
-  "generated_at": "2026-12-24T20:50:32+00:00",
+  "generated_at": "2026-12-24T21:34:39+00:00",
   "historical_comparison": {
     "available": true,
     "columns": 49,
