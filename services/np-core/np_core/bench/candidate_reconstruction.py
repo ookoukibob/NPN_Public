@@ -687,10 +687,14 @@ def write_candidate_from_chunks(
                     f"chunk column mismatch: missing={missing[:5]} extra={extra[:5]}"
                 )
             coerced = _coerce_chunk_for_arrow(frame, columns)
-            arrays = [
-                pa.array(coerced[col].tolist(), type=schema.field(col).type)
-                for col in columns
-            ]
+            arrays = []
+            for col in columns:
+                try:
+                    arrays.append(pa.array(coerced[col].tolist(), type=schema.field(col).type))
+                except Exception as exc:  # noqa: BLE001
+                    vals = coerced[col].tolist()
+                    bad = next((v for v in vals if v is not None and not isinstance(v, (str, bool, int, float))), "?")
+                    raise TypeError(f"arrow conversion failed for column {col!r} type {schema.field(col).type}: {exc}; sample={type(bad).__name__}:{bad!r}") from exc
             table = pa.Table.from_arrays(arrays, schema=schema)
             writer.write_table(table)
             totals["rows_total"] += int(chunk_summary.get("rows_total", len(frame)))
