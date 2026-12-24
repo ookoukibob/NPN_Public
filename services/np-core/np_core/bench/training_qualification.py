@@ -17,7 +17,7 @@ content match that provenance, are the required semantic fields present, and do 
 unresolved or contradictory annotation.
 
 It does **not** decide what an inactivity annotation means pharmacologically. That is unresolved
-(`docs/governance/DATA_SEMANTICS_AND_QUALIFICATION.md` §7). Accordingly this gate does not turn such a row
+(`docs/governance/DATA_SEMANTICS_AND_QUALIFICATION.md` §11). Accordingly this gate does not turn such a row
 into a negative label — it marks the label **unresolved** (`pd.NA`), which is neither positive nor negative,
 and preserves the source annotation in the frame.
 
