@@ -243,6 +243,9 @@ class AssayContext:
     """
 
     technique: AssayTechnique = AssayTechnique.UNKNOWN
+    #: Which source evidence justified ``technique``. When the source carries no
+    #: explicit method statement, technique is UNKNOWN and this records why.
+    technique_basis: str | None = None
     assay_type_raw: str | None = None          #: verbatim source assay type
     assay_description: str | None = None
     #: The organism declared for the **ChEMBL target**, verbatim from `target_organism`.
@@ -278,6 +281,7 @@ class AssayContext:
     def to_dict(self) -> dict[str, Any]:
         return {
             "technique": self.technique.value,
+            "technique_basis": self.technique_basis,
             "assay_type_raw": self.assay_type_raw,
             "assay_description": self.assay_description,
             "target_organism": self.target_organism,
@@ -342,6 +346,8 @@ class ExperimentalEvidence:
     #: separate text-only evidence type. See phase-03.3.9-v2-build-report.md.
     standard_text_value: str | None = None
     text_value: str | None = None
+    standard_text_value_normalized: str | None = None
+    text_value_normalized: str | None = None
 
     #: The source's duplicate flag. Always present in this payload, never consulted by v1.
     potential_duplicate: int | None = None
@@ -379,6 +385,56 @@ class ExperimentalEvidence:
     #: Source-supported functional effect for functional assays only. `None` on binding/
     #: unknown assays; `"unknown"` when a functional assay lacks a usable source action.
     functional_effect: str | None = None
+
+    # --- Phase 3.9.7: canonical target namespace and raw/normalized provenance -----------
+    #: ChEMBL target identifier, kept separate from the NPN internal ``target_id``.
+    target_chembl_id: str | None = None
+    #: RESOLVED / UNRESOLVED / AMBIGUOUS / REJECTED. None only for legacy direct construction.
+    target_identity_status: str | None = None
+    #: The deterministic rule that produced ``target_identity_status``.
+    target_identity_rule: str | None = None
+    #: Raw source endpoint label (standard_type) before endpoint normalization.
+    endpoint_raw: str | None = None
+    #: Raw source ``type`` label (used for pA2 / apparent overrides and log labels).
+    type_raw: str | None = None
+    #: Raw source text fields. Normalized columns are emitted beside these.
+    activity_comment_raw: str | None = None
+    data_validity_comment_raw: str | None = None
+    assay_description_raw: str | None = None
+    #: Source molecule identifiers, kept separately from the derived compound_key.
+    molecule_chembl_id: str | None = None
+    parent_molecule_chembl_id: str | None = None
+    # --- Phase 3.9.7: full raw source scalar fields ---------------------------------
+    #: Raw source action_type as serialized text (dict/list values included), beside
+    #: the unwrapped `source_action_type`.
+    action_type_raw: str | None = None
+    activity_properties_json: str | None = None
+    bao_format: str | None = None
+    canonical_smiles: str | None = None
+    data_validity_description: str | None = None
+    document_journal: str | None = None
+    document_year: str | None = None
+    ligand_efficiency_json: str | None = None
+    modality_raw: str | None = None
+    molecule_pref_name: str | None = None
+    qudt_units: str | None = None
+    standard_flag: str | None = None
+    standard_upper_value: str | None = None
+    target_pref_name: str | None = None
+    target_tax_id: str | None = None
+    toid: str | None = None
+    source_units_raw: str | None = None
+    uo_units: str | None = None
+    upper_value: str | None = None
+    source_value_raw: str | None = None
+    standard_relation_raw: str | None = None
+    relation_source_raw: str | None = None
+    relation_field: str | None = None
+    pchembl_value_raw: str | None = None
+    #: Canonical JSON serialisation of the raw source activity dict, byte-preserving
+    #: the source field values as parsed from the frozen cache. Included so a
+    #: quarantined row (measurement_present=False) retains every source field.
+    raw_activity_json: str | None = None
 
     @property
     def mechanism_scope(self) -> str:
@@ -474,6 +530,8 @@ class ExperimentalEvidence:
             # Phase 3.3.9 additions
             "standard_text_value": self.standard_text_value,
             "text_value": self.text_value,
+            "standard_text_value_normalized": self.standard_text_value_normalized,
+            "text_value_normalized": self.text_value_normalized,
             "potential_duplicate": self.potential_duplicate,
             "assay_chembl_id": self.assay_chembl_id,
             "document_chembl_id": self.document_chembl_id,
@@ -487,6 +545,43 @@ class ExperimentalEvidence:
             "assay_modality": self.assay_modality,
             "functional_effect": self.functional_effect,
             "mechanism_scope": self.mechanism_scope,
+            "target_chembl_id": self.target_chembl_id,
+            "target_identity_status": self.target_identity_status,
+            "target_identity_rule": self.target_identity_rule,
+            "endpoint_raw": self.endpoint_raw,
+            "type_raw": self.type_raw,
+            "activity_comment_raw": self.activity_comment_raw,
+            "data_validity_comment_raw": self.data_validity_comment_raw,
+            "assay_description_raw": self.assay_description_raw,
+            "molecule_chembl_id": self.molecule_chembl_id,
+            "parent_molecule_chembl_id": self.parent_molecule_chembl_id,
+            "action_type_raw": self.action_type_raw,
+            "activity_properties_json": self.activity_properties_json,
+            "bao_format": self.bao_format,
+            "canonical_smiles": self.canonical_smiles,
+            "data_validity_description": self.data_validity_description,
+            "document_journal": self.document_journal,
+            "document_year": self.document_year,
+            "ligand_efficiency_json": self.ligand_efficiency_json,
+            "modality_raw": self.modality_raw,
+            "molecule_pref_name": self.molecule_pref_name,
+            "qudt_units": self.qudt_units,
+            "standard_flag": self.standard_flag,
+            "standard_upper_value": self.standard_upper_value,
+            "target_pref_name": self.target_pref_name,
+            "target_tax_id": self.target_tax_id,
+            "toid": self.toid,
+            "source_units_raw": self.source_units_raw,
+            "uo_units": self.uo_units,
+            "upper_value": self.upper_value,
+            "source_value_raw": self.source_value_raw,
+            "standard_relation_raw": self.standard_relation_raw,
+            "relation_source_raw": self.relation_source_raw,
+            "relation_field": self.relation_field,
+            "pchembl_value_raw": self.pchembl_value_raw,
+            "units_raw_source": self.source_units_raw,
+            "raw_activity_json": self.raw_activity_json,
+            "record_id": self.source_record_id_secondary,
         }
 
 

@@ -57,7 +57,10 @@ tmp_body.json
 
 # Phase 3.2 withheld-value audit records: they contain the scores the response boundary exists
 # to keep out of circulation (see np_core/models/policy.py). Local operator artefacts only.
-data/audit/
+data/audit/*
+# Phase 3.9.7 public quarantine/provenance audit (no withheld scores; tracked exception).
+!data/audit/candidate_vnext/
+!data/audit/candidate_vnext/**
 
 # Experiment outputs: local-only training artifacts.
 data/experiments/

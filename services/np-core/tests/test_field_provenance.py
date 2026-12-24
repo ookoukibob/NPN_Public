@@ -19,7 +19,10 @@ sys.path.insert(0, str(ROOT / "services" / "np-core"))
 from np_core.data.chembl import evidence_to_frame, ingest_target  # noqa: E402
 from np_core.evidence import field_provenance as FP  # noqa: E402
 
-PAGES = ROOT / "data" / "experiments" / "phase-03.3.10" / "chembl_snapshot" / "pages"
+PAGES = ROOT / "data" / "cache" / "chembl_activities"
+
+
+pytestmark = pytest.mark.skipif(not PAGES.exists(), reason="frozen ChEMBL cache not present")
 
 
 @pytest.fixture(scope="module")
@@ -131,7 +134,7 @@ def test_mutually_exclusive_claim_is_true_in_the_source():
     """The premise the test above relies on must be checked against raw data, not assumed."""
     import json
 
-    pages = ROOT / "data" / "experiments" / "phase-03.3.10" / "chembl_snapshot" / "pages"
+    pages = ROOT / "data" / "cache" / "chembl_activities"
     both = 0
     text_only = 0
     checked = 0
@@ -158,7 +161,7 @@ def test_assay_variant_accession_survives_the_full_projection():
     """
     import json
 
-    pages = ROOT / "data" / "experiments" / "phase-03.3.10" / "chembl_snapshot" / "pages"
+    pages = ROOT / "data" / "cache" / "chembl_activities"
     # Find a target that actually carries an accession so the test is not vacuous.
     target_id = None
     expected = None
