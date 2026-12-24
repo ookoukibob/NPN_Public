@@ -17,7 +17,7 @@ WHAT IT DOES NOT DO
 
 It does not assign labels. It does not decide what an inactivity annotation means. It records a
 **disposition** per row and leaves the semantic question open — which is the whole point, because
-`docs/governance/DATA_SEMANTICS_AND_QUALIFICATION.md` §11 lists ten questions a pharmacologist has not
+`docs/governance/DATA_SEMANTICS_AND_QUALIFICATION.md` §7 lists ten questions a pharmacologist has not
 answered.
 
 It writes to a staging path with a new dataset id. It never touches an existing artifact.
@@ -481,7 +481,7 @@ def _write_candidate_sidecars(
         "notes": [
             "This is a CANDIDATE. It is not qualified for model training.",
             "No training-outcome column is produced: the pharmacological meaning of an inactivity "
-            "annotation is unresolved (see docs/governance/DATA_SEMANTICS_AND_QUALIFICATION.md section 11).",
+            "annotation is unresolved (see docs/governance/DATA_SEMANTICS_AND_QUALIFICATION.md section 7).",
             "Rows whose measurement was quarantined are preserved with measurement_present=False and "
             "the same raw provenance columns as accepted rows; quarantine is a classification, not a "
             "discard.",
