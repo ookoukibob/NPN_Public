@@ -1,0 +1,106 @@
+{
+  "acquisition_default": [
+    "Ki",
+    "Kd",
+    "IC50",
+    "EC50"
+  ],
+  "candidate_stage_filter": "none",
+  "dataset_id": "cns_chembl_candidate_vnext_20261225",
+  "manifest_endpoint_contract": {
+    "candidate_stage_endpoint_filter": {
+      "mode": "none",
+      "note": "No additional endpoint filter is applied at candidate stage; every parser-accepted record in the verified cache is retained, including quarantined rows.",
+      "retained_endpoints": [
+        "EC50",
+        "IC50",
+        "Kd",
+        "Ki"
+      ]
+    },
+    "parser_supported_endpoints": {
+      "endpoints": [
+        "% activation",
+        "% inhibition",
+        "AC50",
+        "EC50",
+        "Emax",
+        "IC50",
+        "Kd",
+        "Kd app",
+        "Ki",
+        "Potency",
+        "T1/2",
+        "koff",
+        "kon"
+      ],
+      "note": "Parser capability only; it does not assert acquisition coverage.",
+      "source_map": "np_core.data.chembl.STANDARD_TYPE_MAP"
+    },
+    "source_acquisition_filter": {
+      "applied_at": "source_acquisition",
+      "note": "The frozen cache was fetched with these four standard types. This is the acquisition scope, not a claim that the parser supports only these endpoints.",
+      "source_parameter": "standard_type__in",
+      "standard_types": [
+        "Ki",
+        "Kd",
+        "IC50",
+        "EC50"
+      ]
+    },
+    "source_coverage_limitations": {
+      "cache_files": 634,
+      "files_used": 634,
+      "limitation_note": "Only Ki/Kd/IC50/EC50 were fetched into the frozen cache. Records carrying other parser-supported endpoint names are not present in this source coverage and are not counted as absent pharmacology.",
+      "not_acquired_in_this_snapshot": [
+        "% activation",
+        "% inhibition",
+        "AC50",
+        "Emax",
+        "Kd app",
+        "Potency",
+        "T1/2",
+        "koff",
+        "kon"
+      ],
+      "observed_cached_standard_type_counts": {
+        "EC50": 65258,
+        "IC50": 240722,
+        "Kd": 5745,
+        "Ki": 237102
+      },
+      "observed_cached_standard_types": [
+        "EC50",
+        "IC50",
+        "Kd",
+        "Ki"
+      ],
+      "target_directory_entries": 139
+    },
+    "target_identity_status_counts": {
+      "RESOLVED": 137
+    },
+    "technique_classifier_version": "npn-technique-evidence-1.0.0"
+  },
+  "observed_endpoint_raw_counts": {
+    "EC50": 65258,
+    "IC50": 240722,
+    "Kd": 5745,
+    "Ki": 237102
+  },
+  "parser_supported": [
+    "% activation",
+    "% inhibition",
+    "AC50",
+    "EC50",
+    "Emax",
+    "IC50",
+    "Kd",
+    "Kd app",
+    "Ki",
+    "Potency",
+    "T1/2",
+    "koff",
+    "kon"
+  ]
+}
