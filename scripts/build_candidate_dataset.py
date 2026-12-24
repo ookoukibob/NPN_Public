@@ -73,7 +73,7 @@ def main() -> int:
         _executing_identity,
         build_candidate_frame,
         verify_candidate,
-        write_candidate,
+        write_candidate_from_chunks,
     )
     from np_core.bench.versioning import TRANSFORMATION_VERSION
     from np_core.data.chembl import activity_to_evidence, evidence_to_frame
@@ -125,49 +125,101 @@ def main() -> int:
     per_target_dropped: dict[str, int] = {}
     raw_endpoint_counts: Counter[str] = Counter()
     file_targets: set[str] = set()
+    chunk_frames: list = []
+    chunks_meta: list[dict] = []
+    pending_rows = 0
 
-    for f in files:
-        payload = json.loads(f.read_text(encoding="utf-8"))
-        file_target = f.stem.split("_")[2] if len(f.stem.split("_")) > 2 else None
-        if file_target:
-            file_targets.add(file_target.upper())
-        for a in payload.get("activities", []):
-            raw_endpoint_counts[str(a.get("standard_type") or "")] += 1
-            raw_target = a.get("target_chembl_id") or file_target
-            ident = identity_for(raw_target)
-            key = str(a.get("molecule_chembl_id")
-                      or a.get("parent_molecule_chembl_id")
-                      or a.get("activity_id"))
-            ev, reason = activity_to_evidence(
-                a,
-                target_id=ident.target_id if ident.resolved else None,
-                compound_key=key,
-                target_family=ident.family,
-                target_chembl_id=ident.target_chembl_id,
-                target_identity_status=ident.status.value,
-                target_identity_rule=ident.rule,
+    def flush_chunk(force: bool = False) -> None:
+        nonlocal records, dropped, chunk_frames, chunks_meta, pending_rows
+        if not records and not dropped:
+            return
+        frame, summary = build_candidate_frame(
+            records,
+            dropped=dropped,
+            emitter=evidence_to_frame,
+            dropped_target_families={k: i.family for k, i in identity_cache.items() if k},
+            dropped_identities={k: v for k, v in identity_cache.items() if k},
+        )
+        chunk_frames.append((frame, summary))
+        chunks_meta.append(summary)
+        pending_rows += summary["rows_total"]
+        records = []
+        dropped = []
+        if force or pending_rows >= 40_000:
+            # yield chunk frames one at a time through an iterator stored on the function
+            pass
+
+    # stream cache files into chunks; write incrementally via generator
+    CHUNK_SIZE_FILES = 24
+
+    def chunk_iter():
+        nonlocal records, dropped, pending_rows
+        records = []
+        dropped = []
+        file_count = 0
+        for f in files:
+            payload = json.loads(f.read_text(encoding="utf-8"))
+            file_target = f.stem.split("_")[2] if len(f.stem.split("_")) > 2 else None
+            if file_target:
+                file_targets.add(file_target.upper())
+            for a in payload.get("activities", []):
+                raw_endpoint_counts[str(a.get("standard_type") or "")] += 1
+                raw_target = a.get("target_chembl_id") or file_target
+                ident = identity_for(raw_target)
+                key = str(a.get("molecule_chembl_id")
+                          or a.get("parent_molecule_chembl_id")
+                          or a.get("activity_id"))
+                ev, reason = activity_to_evidence(
+                    a,
+                    target_id=ident.target_id if ident.resolved else None,
+                    compound_key=key,
+                    target_family=ident.family,
+                    target_chembl_id=ident.target_chembl_id,
+                    target_identity_status=ident.status.value,
+                    target_identity_rule=ident.rule,
+                )
+                if ev is None:
+                    dropped.append((a, reason))
+                    per_target_dropped[str(raw_target)] = per_target_dropped.get(str(raw_target), 0) + 1
+                else:
+                    records.append(ev)
+            file_count += 1
+            if file_count % CHUNK_SIZE_FILES == 0:
+                frame, summary = build_candidate_frame(
+                    records,
+                    dropped=dropped,
+                    emitter=evidence_to_frame,
+                    dropped_target_families={k: i.family for k, i in identity_cache.items() if k},
+                    dropped_identities={k: v for k, v in identity_cache.items() if k},
+                )
+                records.clear()
+                dropped.clear()
+                yield frame, summary
+        if records or dropped:
+            frame, summary = build_candidate_frame(
+                records,
+                dropped=dropped,
+                emitter=evidence_to_frame,
+                dropped_target_families={k: i.family for k, i in identity_cache.items() if k},
+                dropped_identities={k: v for k, v in identity_cache.items() if k},
             )
-            if ev is None:
-                dropped.append((a, reason))
-                per_target_dropped[str(raw_target)] = per_target_dropped.get(str(raw_target), 0) + 1
-            else:
-                records.append(ev)
+            records.clear()
+            dropped.clear()
+            yield frame, summary
 
-    print(f"records accepted: {len(records):,}   payloads quarantined: {len(dropped):,}")
-    if dropped:
-        by_reason: dict[str, int] = {}
-        for _p, r in dropped:
-            by_reason[r] = by_reason.get(r, 0) + 1
-        print(f"quarantine reasons: {dict(sorted(by_reason.items(), key=lambda kv: -kv[1]))}")
+    # wrap generator to accumulate counts before writing
+    chunk_reports: list[dict] = []
 
-    dropped_identities = {k: v for k, v in identity_cache.items() if k}
-    frame, summary = build_candidate_frame(
-        records,
-        dropped=dropped,
-        emitter=evidence_to_frame,
-        dropped_target_families={k: i.family for k, i in dropped_identities.items()},
-        dropped_identities=dropped_identities,
-    )
+    def counted_chunks():
+        for frame, summary in chunk_iter():
+            chunk_reports.append(summary)
+            print(f"  chunk rows={summary['rows_total']:,} accepted={summary['rows_with_measurement']:,} "
+                  f"quarantined={summary['rows_without_measurement']:,}", flush=True)
+            yield frame, summary
+
+    # We need records/dropped totals before printing; compute during iteration.
+    # write candidate streaming (no full frame in memory)
+    staging = Path(args.staging_root) / args.dataset_id
 
     observed_endpoints = sorted(k for k in raw_endpoint_counts if k)
     parser_list = parser_supported_endpoints()
@@ -215,7 +267,6 @@ def main() -> int:
         "target_identity_status_counts": dict(sorted(identity_status_counts.items())),
     }
 
-    staging = Path(args.staging_root) / args.dataset_id
     source_snapshot = {
         "kind": "frozen-chembl-cache",
         "cache_id": SOURCE_SNAPSHOT_ID,
@@ -259,13 +310,12 @@ def main() -> int:
     }
 
     builder_identity = _executing_identity()
-    written = write_candidate(
-        frame,
+    written = write_candidate_from_chunks(
+        counted_chunks(),
         dataset_id=args.dataset_id,
         staging_root=staging,
         source_snapshot=source_snapshot,
         extraction=extraction,
-        summary=summary,
         builder_identity=builder_identity,
         artifact_rel_path=args.artifact_rel_path,
         source_snapshot_id=SOURCE_SNAPSHOT_ID,
@@ -295,6 +345,7 @@ def main() -> int:
     print(f"  manifest : {_rel(written['manifest'])}")
     print(f"  pointer  : {_rel(written['pointer'])}")
     print(f"  declaration: {_rel(written['version_declaration'])}")
+    summary = written['manifest_body']['population']
     print(f"  sha256   : {written['manifest_body']['content_sha256']}")
     print(f"  rows     : {summary['rows_total']:,}")
     print(f"    with measurement   : {summary['rows_with_measurement']:,}")
@@ -302,6 +353,9 @@ def main() -> int:
     print("  dispositions:")
     for k, v in sorted(summary["disposition_counts"].items()):
         print(f"    {k:42} {v:>8,}")
+    total_accepted = summary['rows_with_measurement']
+    total_quarantined = summary['rows_without_measurement']
+    print(f"records accepted: {total_accepted:,}   payloads quarantined: {total_quarantined:,}")
     print(f"  identity status: {dict(sorted(identity_status_counts.items()))}")
     print(f"  observed endpoints: {observed_endpoints}")
 

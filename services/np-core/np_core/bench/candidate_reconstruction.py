@@ -440,40 +440,28 @@ def _artifact_filename(dataset_id: str) -> str:
     return f"{dataset_id}.activities.parquet"
 
 
-def write_candidate(
-    frame: pd.DataFrame,
+def _write_candidate_sidecars(
     *,
     dataset_id: str,
     staging_root: Path,
+    parquet: Path,
+    columns: list[str],
+    summary: dict[str, Any],
     source_snapshot: dict[str, Any],
     extraction: dict[str, Any],
-    summary: dict[str, Any],
-    builder_identity: dict[str, Any] | None = None,
-    artifact_rel_path: str | None = None,
-    source_snapshot_id: str | None = None,
-    version_evidence: dict[str, Any] | None = None,
-    endpoint_contract: dict[str, Any] | None = None,
+    builder_identity: dict[str, Any] | None,
+    artifact_rel_path: str | None,
+    source_snapshot_id: str | None,
+    version_evidence: dict[str, Any] | None,
+    endpoint_contract: dict[str, Any] | None,
 ) -> dict[str, Any]:
-    """Write the candidate parquet, manifest, pointer and version declaration.
-
-    Refuses to overwrite anything.  The full artifact chain is written together so
-    every verification path can check Parquet -> pointer -> manifest -> version
-    declaration without reconstructing missing links.
-    """
-    staging_root.mkdir(parents=True, exist_ok=True)
-    parquet = staging_root / _artifact_filename(dataset_id)
     manifest_path = staging_root / f"{dataset_id}.manifest.json"
     pointer_path = staging_root / "pointer.json"
     declaration_path = staging_root / "version_declaration.json"
-
-    if any(p.exists() for p in (parquet, manifest_path, pointer_path, declaration_path)):
+    if any(p.exists() for p in (manifest_path, pointer_path, declaration_path)):
         raise SystemExit(
-            f"refusing to overwrite candidate artifacts at {staging_root}: a new dataset id is required"
+            f"refusing to overwrite candidate metadata at {staging_root}: a new dataset id is required"
         )
-
-    tmp = parquet.with_suffix(".parquet.tmp")
-    frame.to_parquet(tmp, index=False, compression="zstd")
-    tmp.replace(parquet)
 
     manifest = {
         "dataset_id": dataset_id,
@@ -488,12 +476,12 @@ def write_candidate(
         "extraction": extraction,
         "builder": builder_identity if builder_identity is not None else _executing_identity(),
         "population": summary,
-        "column_count": int(len(frame.columns)),
-        "columns": sorted(map(str, frame.columns)),
+        "column_count": int(len(columns)),
+        "columns": sorted(map(str, columns)),
         "notes": [
             "This is a CANDIDATE. It is not qualified for model training.",
-            "No label column is produced: the pharmacological meaning of an inactivity annotation is "
-            "unresolved (see docs/governance/DATA_SEMANTICS_AND_QUALIFICATION.md section 7).",
+            "No training-outcome column is produced: the pharmacological meaning of an inactivity "
+            "annotation is unresolved (see docs/governance/DATA_SEMANTICS_AND_QUALIFICATION.md section 7).",
             "Rows whose measurement was quarantined are preserved with measurement_present=False and "
             "the same raw provenance columns as accepted rows; quarantine is a classification, not a "
             "discard.",
@@ -514,12 +502,12 @@ def write_candidate(
         "artifact_path": artifact_rel_path or _expected_artifact_rel(dataset_id),
         "artifact_sha256": manifest["content_sha256"],
         "builder_commit": (manifest.get("builder") or {}).get("commit"),
-        "columns": len(frame.columns),
+        "columns": int(len(columns)),
         "dataset_id": dataset_id,
         "dataset_status": manifest["dataset_status"],
         "manifest_sha256": manifest_sha,
         "retrieval": "The artifact is a versioned file at `artifact_path` (or within the local staging root if untracked); verify with scripts/verify_candidate_artifact.py --dataset-id <dataset_id> --root <root>. No network retrieval is required. Do not substitute an artifact from another dataset id.",
-        "rows": int(len(frame)),
+        "rows": int(summary.get("rows_total") or 0),
         "schema": manifest["schema_version"],
         "semantic_contract_version": manifest["semantic_contract_version"],
         "source_snapshot_id": source_snapshot_id or str((source_snapshot or {}).get("cache_id") or "chembl-snapshot-20261201T075425Z"),
@@ -556,6 +544,193 @@ def write_candidate(
         "pointer_body": pointer,
         "version_declaration_body": declaration,
     }
+
+
+def write_candidate(
+    frame: pd.DataFrame,
+    *,
+    dataset_id: str,
+    staging_root: Path,
+    source_snapshot: dict[str, Any],
+    extraction: dict[str, Any],
+    summary: dict[str, Any],
+    builder_identity: dict[str, Any] | None = None,
+    artifact_rel_path: str | None = None,
+    source_snapshot_id: str | None = None,
+    version_evidence: dict[str, Any] | None = None,
+    endpoint_contract: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Write the candidate parquet, manifest, pointer and version declaration.
+
+    Refuses to overwrite anything.  The full artifact chain is written together so
+    every verification path can check Parquet -> pointer -> manifest -> version
+    declaration without reconstructing missing links.
+    """
+    staging_root.mkdir(parents=True, exist_ok=True)
+    parquet = staging_root / _artifact_filename(dataset_id)
+    manifest_path = staging_root / f"{dataset_id}.manifest.json"
+    pointer_path = staging_root / "pointer.json"
+    declaration_path = staging_root / "version_declaration.json"
+
+    if any(p.exists() for p in (parquet, manifest_path, pointer_path, declaration_path)):
+        raise SystemExit(
+            f"refusing to overwrite candidate artifacts at {staging_root}: a new dataset id is required"
+        )
+
+    tmp = parquet.with_suffix(".parquet.tmp")
+    frame.to_parquet(tmp, index=False, compression="zstd")
+    tmp.replace(parquet)
+    return _write_candidate_sidecars(
+        dataset_id=dataset_id,
+        staging_root=staging_root,
+        parquet=parquet,
+        columns=sorted(map(str, frame.columns)),
+        summary=summary,
+        source_snapshot=source_snapshot,
+        extraction=extraction,
+        builder_identity=builder_identity,
+        artifact_rel_path=artifact_rel_path,
+        source_snapshot_id=source_snapshot_id,
+        version_evidence=version_evidence,
+        endpoint_contract=endpoint_contract,
+    )
+
+
+def _arrow_schema(columns: list[str]):
+    import pyarrow as pa
+
+    fields = []
+    for col in columns:
+        if col in ("value", "pchembl_value"):
+            fields.append(pa.field(col, pa.float64()))
+        elif col == "potential_duplicate":
+            fields.append(pa.field(col, pa.int64()))
+        elif col == "measurement_present":
+            fields.append(pa.field(col, pa.bool_()))
+        else:
+            fields.append(pa.field(col, pa.large_string()))
+    return pa.schema(fields)
+
+
+def _coerce_chunk_for_arrow(frame: pd.DataFrame, columns: list[str]) -> pd.DataFrame:
+    out = frame.reindex(columns=columns)
+    for col in columns:
+        if col in ("measurement_present",):
+            out[col] = out[col].astype(bool)
+        elif col in ("value", "pchembl_value"):
+            out[col] = pd.to_numeric(out[col], errors="coerce").astype("float64")
+        elif col == "potential_duplicate":
+            out[col] = pd.to_numeric(out[col], errors="coerce")
+        else:
+            out[col] = out[col].map(
+                lambda v: None if (v is None or (isinstance(v, float) and v != v)) else str(v)
+            )
+    return out
+
+
+def write_candidate_from_chunks(
+    chunks: Any,
+    *,
+    dataset_id: str,
+    staging_root: Path,
+    source_snapshot: dict[str, Any],
+    extraction: dict[str, Any],
+    builder_identity: dict[str, Any] | None = None,
+    artifact_rel_path: str | None = None,
+    source_snapshot_id: str | None = None,
+    version_evidence: dict[str, Any] | None = None,
+    endpoint_contract: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Stream candidate chunks to one parquet and write the full metadata chain.
+
+    Each chunk is ``(frame, summary)``.  Streaming avoids holding hundreds of
+    thousands of full raw-JSON rows and their pandas copies in memory at once while
+    still producing one canonical artifact.
+    """
+    import pyarrow as pa
+    import pyarrow.parquet as pq
+
+    staging_root.mkdir(parents=True, exist_ok=True)
+    parquet = staging_root / _artifact_filename(dataset_id)
+    manifest_path = staging_root / f"{dataset_id}.manifest.json"
+    pointer_path = staging_root / "pointer.json"
+    declaration_path = staging_root / "version_declaration.json"
+    if any(p.exists() for p in (parquet, manifest_path, pointer_path, declaration_path)):
+        raise SystemExit(
+            f"refusing to overwrite candidate artifacts at {staging_root}: a new dataset id is required"
+        )
+
+    tmp = parquet.with_suffix(".parquet.tmp")
+    writer = None
+    columns: list[str] | None = None
+    schema = None
+    totals = {
+        "rows_total": 0,
+        "rows_with_measurement": 0,
+        "rows_without_measurement": 0,
+        "disposition_counts": {},
+        "semantic_coverage": {},
+    }
+    try:
+        for frame, chunk_summary in chunks:
+            if frame.empty:
+                continue
+            chunk_cols = sorted(map(str, frame.columns))
+            if columns is None:
+                columns = chunk_cols
+                schema = _arrow_schema(columns)
+                writer = pq.ParquetWriter(tmp, schema, compression="zstd")
+            elif chunk_cols != columns:
+                missing = sorted(set(columns) - set(chunk_cols))
+                extra = sorted(set(chunk_cols) - set(columns))
+                raise ValueError(
+                    f"chunk column mismatch: missing={missing[:5]} extra={extra[:5]}"
+                )
+            coerced = _coerce_chunk_for_arrow(frame, columns)
+            arrays = [
+                pa.array(coerced[col].tolist(), type=schema.field(col).type)
+                for col in columns
+            ]
+            table = pa.Table.from_arrays(arrays, schema=schema)
+            writer.write_table(table)
+            totals["rows_total"] += int(chunk_summary.get("rows_total", len(frame)))
+            totals["rows_with_measurement"] += int(chunk_summary.get("rows_with_measurement", 0))
+            totals["rows_without_measurement"] += int(chunk_summary.get("rows_without_measurement", 0))
+            for k, v in (chunk_summary.get("disposition_counts") or {}).items():
+                totals["disposition_counts"][k] = totals["disposition_counts"].get(k, 0) + int(v)
+            for k, v in (chunk_summary.get("semantic_coverage") or {}).items():
+                totals["semantic_coverage"][k] = totals["semantic_coverage"].get(k, 0) + int(v)
+    finally:
+        if writer is not None:
+            writer.close()
+
+    if columns is None:
+        raise SystemExit("refusing to write an empty candidate frame")
+    tmp.replace(parquet)
+    summary = {
+        "schema_version": CANDIDATE_SCHEMA_VERSION,
+        "rows_total": totals["rows_total"],
+        "rows_with_measurement": totals["rows_with_measurement"],
+        "rows_without_measurement": totals["rows_without_measurement"],
+        "disposition_counts": dict(sorted(totals["disposition_counts"].items())),
+        "columns": len(columns),
+        "dtype_coercions": {},
+        "semantic_coverage": totals["semantic_coverage"],
+    }
+    return _write_candidate_sidecars(
+        dataset_id=dataset_id,
+        staging_root=staging_root,
+        parquet=parquet,
+        columns=columns,
+        summary=summary,
+        source_snapshot=source_snapshot,
+        extraction=extraction,
+        builder_identity=builder_identity,
+        artifact_rel_path=artifact_rel_path,
+        source_snapshot_id=source_snapshot_id,
+        version_evidence=version_evidence,
+        endpoint_contract=endpoint_contract,
+    )
 
 
 def _resolve_candidate_dir(dataset_id: str, root: Path) -> Path:
