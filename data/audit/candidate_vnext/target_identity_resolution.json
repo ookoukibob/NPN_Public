@@ -1,0 +1,1659 @@
+{
+  "ambiguous": 0,
+  "dataset_id": "cns_chembl_candidate_vnext_20261225",
+  "distinct_chembl_targets_in_candidate": 137,
+  "registry_targets": 147,
+  "registry_version": "cns-targets-v1",
+  "rejected": 0,
+  "resolved": 137,
+  "rows": [
+    {
+      "candidate_rows": 1129,
+      "candidates": [
+        "TGT_GPR55_HUMAN"
+      ],
+      "detail": null,
+      "family": "gpcr",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL1075322",
+      "target_id": "TGT_GPR55_HUMAN"
+    },
+    {
+      "candidate_rows": 195,
+      "candidates": [
+        "TGT_HTR1F_HUMAN"
+      ],
+      "detail": null,
+      "family": "gpcr",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL1805",
+      "target_id": "TGT_HTR1F_HUMAN"
+    },
+    {
+      "candidate_rows": 4840,
+      "candidates": [
+        "TGT_CHRM4_HUMAN"
+      ],
+      "detail": null,
+      "family": "gpcr",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL1821",
+      "target_id": "TGT_CHRM4_HUMAN"
+    },
+    {
+      "candidate_rows": 5254,
+      "candidates": [
+        "TGT_HTR2B_HUMAN"
+      ],
+      "detail": null,
+      "family": "gpcr",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL1833",
+      "target_id": "TGT_HTR2B_HUMAN"
+    },
+    {
+      "candidate_rows": 4,
+      "candidates": [
+        "TGT_SLC18A1_HUMAN"
+      ],
+      "detail": null,
+      "family": "transporter",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL1838",
+      "target_id": "TGT_SLC18A1_HUMAN"
+    },
+    {
+      "candidate_rows": 19,
+      "candidates": [
+        "TGT_DDC_HUMAN"
+      ],
+      "detail": null,
+      "family": "enzyme",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL1843",
+      "target_id": "TGT_DDC_HUMAN"
+    },
+    {
+      "candidate_rows": 1117,
+      "candidates": [
+        "TGT_SCN1A_HUMAN"
+      ],
+      "detail": null,
+      "family": "ion_channel",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL1845",
+      "target_id": "TGT_SCN1A_HUMAN"
+    },
+    {
+      "candidate_rows": 904,
+      "candidates": [
+        "TGT_DRD5_HUMAN"
+      ],
+      "detail": null,
+      "family": "gpcr",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL1850",
+      "target_id": "TGT_DRD5_HUMAN"
+    },
+    {
+      "candidate_rows": 2116,
+      "candidates": [
+        "TGT_CACNA1H_HUMAN"
+      ],
+      "detail": null,
+      "family": "ion_channel",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL1859",
+      "target_id": "TGT_CACNA1H_HUMAN"
+    },
+    {
+      "candidate_rows": 3366,
+      "candidates": [
+        "TGT_ADRA2A_HUMAN"
+      ],
+      "detail": null,
+      "family": "gpcr",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL1867",
+      "target_id": "TGT_ADRA2A_HUMAN"
+    },
+    {
+      "candidate_rows": 81,
+      "candidates": [
+        "TGT_CHRNA4_HUMAN"
+      ],
+      "detail": null,
+      "family": "ion_channel",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL1882",
+      "target_id": "TGT_CHRNA4_HUMAN"
+    },
+    {
+      "candidate_rows": 1,
+      "candidates": [
+        "TGT_CHRNB2_HUMAN"
+      ],
+      "detail": null,
+      "family": "ion_channel",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL1883",
+      "target_id": "TGT_CHRNB2_HUMAN"
+    },
+    {
+      "candidate_rows": 317,
+      "candidates": [
+        "TGT_SLC18A2_HUMAN"
+      ],
+      "detail": null,
+      "family": "transporter",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL1893",
+      "target_id": "TGT_SLC18A2_HUMAN"
+    },
+    {
+      "candidate_rows": 1823,
+      "candidates": [
+        "TGT_HTR1B_HUMAN"
+      ],
+      "detail": null,
+      "family": "gpcr",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL1898",
+      "target_id": "TGT_HTR1B_HUMAN"
+    },
+    {
+      "candidate_rows": 1764,
+      "candidates": [
+        "TGT_HTR3A_HUMAN"
+      ],
+      "detail": null,
+      "family": "ion_channel",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL1899",
+      "target_id": "TGT_HTR3A_HUMAN"
+    },
+    {
+      "candidate_rows": 220,
+      "candidates": [
+        "TGT_SLC6A1_HUMAN"
+      ],
+      "detail": null,
+      "family": "transporter",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL1903",
+      "target_id": "TGT_SLC6A1_HUMAN"
+    },
+    {
+      "candidate_rows": 2365,
+      "candidates": [
+        "TGT_GRIN2B_HUMAN"
+      ],
+      "detail": null,
+      "family": "ion_channel",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL1904",
+      "target_id": "TGT_GRIN2B_HUMAN"
+    },
+    {
+      "candidate_rows": 6143,
+      "candidates": [
+        "TGT_BCHE_HUMAN"
+      ],
+      "detail": null,
+      "family": "enzyme",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL1914",
+      "target_id": "TGT_BCHE_HUMAN"
+    },
+    {
+      "candidate_rows": 1,
+      "candidates": [
+        "TGT_KCNJ3_HUMAN"
+      ],
+      "detail": null,
+      "family": "ion_channel",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL1914277",
+      "target_id": "TGT_KCNJ3_HUMAN"
+    },
+    {
+      "candidate_rows": 3002,
+      "candidates": [
+        "TGT_ADRA2C_HUMAN"
+      ],
+      "detail": null,
+      "family": "gpcr",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL1916",
+      "target_id": "TGT_ADRA2C_HUMAN"
+    },
+    {
+      "candidate_rows": 286,
+      "candidates": [
+        "TGT_GRIK1_HUMAN"
+      ],
+      "detail": null,
+      "family": "ion_channel",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL1918",
+      "target_id": "TGT_GRIK1_HUMAN"
+    },
+    {
+      "candidate_rows": 1383,
+      "candidates": [
+        "TGT_CACNA2D1_HUMAN"
+      ],
+      "detail": null,
+      "family": "ion_channel",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL1919",
+      "target_id": "TGT_CACNA2D1_HUMAN"
+    },
+    {
+      "candidate_rows": 1,
+      "candidates": [
+        "TGT_GABRB2_HUMAN"
+      ],
+      "detail": null,
+      "family": "ion_channel",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL1920",
+      "target_id": "TGT_GABRB2_HUMAN"
+    },
+    {
+      "candidate_rows": 664,
+      "candidates": [
+        "TGT_CACNA1C_HUMAN"
+      ],
+      "detail": null,
+      "family": "ion_channel",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL1940",
+      "target_id": "TGT_CACNA1C_HUMAN"
+    },
+    {
+      "candidate_rows": 2861,
+      "candidates": [
+        "TGT_HRH2_HUMAN"
+      ],
+      "detail": null,
+      "family": "gpcr",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL1941",
+      "target_id": "TGT_HRH2_HUMAN"
+    },
+    {
+      "candidate_rows": 2697,
+      "candidates": [
+        "TGT_ADRA2B_HUMAN"
+      ],
+      "detail": null,
+      "family": "gpcr",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL1942",
+      "target_id": "TGT_ADRA2B_HUMAN"
+    },
+    {
+      "candidate_rows": 1746,
+      "candidates": [
+        "TGT_MTNR1A_HUMAN"
+      ],
+      "detail": null,
+      "family": "gpcr",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL1945",
+      "target_id": "TGT_MTNR1A_HUMAN"
+    },
+    {
+      "candidate_rows": 1528,
+      "candidates": [
+        "TGT_MTNR1B_HUMAN"
+      ],
+      "detail": null,
+      "family": "gpcr",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL1946",
+      "target_id": "TGT_MTNR1B_HUMAN"
+    },
+    {
+      "candidate_rows": 9797,
+      "candidates": [
+        "TGT_MAOA_HUMAN"
+      ],
+      "detail": null,
+      "family": "enzyme",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL1951",
+      "target_id": "TGT_MAOA_HUMAN"
+    },
+    {
+      "candidate_rows": 421,
+      "candidates": [
+        "TGT_GABRA1_HUMAN"
+      ],
+      "detail": null,
+      "family": "ion_channel",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL1962",
+      "target_id": "TGT_GABRA1_HUMAN"
+    },
+    {
+      "candidate_rows": 5,
+      "candidates": [
+        "TGT_TH_HUMAN"
+      ],
+      "detail": null,
+      "family": "enzyme",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL1969",
+      "target_id": "TGT_TH_HUMAN"
+    },
+    {
+      "candidate_rows": 162,
+      "candidates": [
+        "TGT_GRIN2A_HUMAN"
+      ],
+      "detail": null,
+      "family": "ion_channel",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL1972",
+      "target_id": "TGT_GRIN2A_HUMAN"
+    },
+    {
+      "candidate_rows": 2035,
+      "candidates": [
+        "TGT_HTR1D_HUMAN"
+      ],
+      "detail": null,
+      "family": "gpcr",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL1983",
+      "target_id": "TGT_HTR1D_HUMAN"
+    },
+    {
+      "candidate_rows": 462,
+      "candidates": [
+        "TGT_GRIA1_HUMAN"
+      ],
+      "detail": null,
+      "family": "ion_channel",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL2009",
+      "target_id": "TGT_GRIA1_HUMAN"
+    },
+    {
+      "candidate_rows": 3994,
+      "candidates": [
+        "TGT_OPRL1_HUMAN"
+      ],
+      "detail": null,
+      "family": "gpcr",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL2014",
+      "target_id": "TGT_OPRL1_HUMAN"
+    },
+    {
+      "candidate_rows": 184,
+      "candidates": [
+        "TGT_GRIN1_HUMAN"
+      ],
+      "detail": null,
+      "family": "ion_channel",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL2015",
+      "target_id": "TGT_GRIN1_HUMAN"
+    },
+    {
+      "candidate_rows": 236,
+      "candidates": [
+        "TGT_COMT_HUMAN"
+      ],
+      "detail": null,
+      "family": "enzyme",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL2023",
+      "target_id": "TGT_COMT_HUMAN"
+    },
+    {
+      "candidate_rows": 9287,
+      "candidates": [
+        "TGT_NR3C1_HUMAN"
+      ],
+      "detail": null,
+      "family": "nuclear_receptor",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL2034",
+      "target_id": "TGT_NR3C1_HUMAN"
+    },
+    {
+      "candidate_rows": 3703,
+      "candidates": [
+        "TGT_CHRM5_HUMAN"
+      ],
+      "detail": null,
+      "family": "gpcr",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL2035",
+      "target_id": "TGT_CHRM5_HUMAN"
+    },
+    {
+      "candidate_rows": 10024,
+      "candidates": [
+        "TGT_MAOB_HUMAN"
+      ],
+      "detail": null,
+      "family": "enzyme",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL2039",
+      "target_id": "TGT_MAOB_HUMAN"
+    },
+    {
+      "candidate_rows": 4802,
+      "candidates": [
+        "TGT_DRD1_HUMAN"
+      ],
+      "detail": null,
+      "family": "gpcr",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL2056",
+      "target_id": "TGT_DRD1_HUMAN"
+    },
+    {
+      "candidate_rows": 10989,
+      "candidates": [
+        "TGT_ESR1_HUMAN"
+      ],
+      "detail": null,
+      "family": "nuclear_receptor",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL206",
+      "target_id": "TGT_ESR1_HUMAN"
+    },
+    {
+      "candidate_rows": 9,
+      "candidates": [
+        "TGT_GABBR1_HUMAN"
+      ],
+      "detail": null,
+      "family": "gpcr",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL2064",
+      "target_id": "TGT_GABBR1_HUMAN"
+    },
+    {
+      "candidate_rows": 5686,
+      "candidates": [
+        "TGT_ADRB2_HUMAN"
+      ],
+      "detail": null,
+      "family": "gpcr",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL210",
+      "target_id": "TGT_ADRB2_HUMAN"
+    },
+    {
+      "candidate_rows": 5253,
+      "candidates": [
+        "TGT_CHRM2_HUMAN"
+      ],
+      "detail": null,
+      "family": "gpcr",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL211",
+      "target_id": "TGT_CHRM2_HUMAN"
+    },
+    {
+      "candidate_rows": 4176,
+      "candidates": [
+        "TGT_ADRB1_HUMAN"
+      ],
+      "detail": null,
+      "family": "gpcr",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL213",
+      "target_id": "TGT_ADRB1_HUMAN"
+    },
+    {
+      "candidate_rows": 9201,
+      "candidates": [
+        "TGT_HTR1A_HUMAN"
+      ],
+      "detail": null,
+      "family": "gpcr",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL214",
+      "target_id": "TGT_HTR1A_HUMAN"
+    },
+    {
+      "candidate_rows": 6226,
+      "candidates": [
+        "TGT_CHRM1_HUMAN"
+      ],
+      "detail": null,
+      "family": "gpcr",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL216",
+      "target_id": "TGT_CHRM1_HUMAN"
+    },
+    {
+      "candidate_rows": 19662,
+      "candidates": [
+        "TGT_DRD2_HUMAN"
+      ],
+      "detail": null,
+      "family": "gpcr",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL217",
+      "target_id": "TGT_DRD2_HUMAN"
+    },
+    {
+      "candidate_rows": 15358,
+      "candidates": [
+        "TGT_CNR1_HUMAN"
+      ],
+      "detail": null,
+      "family": "gpcr",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL218",
+      "target_id": "TGT_CNR1_HUMAN"
+    },
+    {
+      "candidate_rows": 336,
+      "candidates": [
+        "TGT_HTR1E_HUMAN"
+      ],
+      "detail": null,
+      "family": "gpcr",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL2182",
+      "target_id": "TGT_HTR1E_HUMAN"
+    },
+    {
+      "candidate_rows": 6846,
+      "candidates": [
+        "TGT_DRD4_HUMAN"
+      ],
+      "detail": null,
+      "family": "gpcr",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL219",
+      "target_id": "TGT_DRD4_HUMAN"
+    },
+    {
+      "candidate_rows": 12408,
+      "candidates": [
+        "TGT_ACHE_HUMAN"
+      ],
+      "detail": null,
+      "family": "enzyme",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL220",
+      "target_id": "TGT_ACHE_HUMAN"
+    },
+    {
+      "candidate_rows": 7288,
+      "candidates": [
+        "TGT_SLC6A2_HUMAN"
+      ],
+      "detail": null,
+      "family": "transporter",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL222",
+      "target_id": "TGT_SLC6A2_HUMAN"
+    },
+    {
+      "candidate_rows": 3661,
+      "candidates": [
+        "TGT_ADRA1D_HUMAN"
+      ],
+      "detail": null,
+      "family": "gpcr",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL223",
+      "target_id": "TGT_ADRA1D_HUMAN"
+    },
+    {
+      "candidate_rows": 11773,
+      "candidates": [
+        "TGT_HTR2A_HUMAN"
+      ],
+      "detail": null,
+      "family": "gpcr",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL224",
+      "target_id": "TGT_HTR2A_HUMAN"
+    },
+    {
+      "candidate_rows": 8301,
+      "candidates": [
+        "TGT_HTR2C_HUMAN"
+      ],
+      "detail": null,
+      "family": "gpcr",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL225",
+      "target_id": "TGT_HTR2C_HUMAN"
+    },
+    {
+      "candidate_rows": 9787,
+      "candidates": [
+        "TGT_ADORA1_HUMAN"
+      ],
+      "detail": null,
+      "family": "gpcr",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL226",
+      "target_id": "TGT_ADORA1_HUMAN"
+    },
+    {
+      "candidate_rows": 9993,
+      "candidates": [
+        "TGT_SLC6A4_HUMAN"
+      ],
+      "detail": null,
+      "family": "transporter",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL228",
+      "target_id": "TGT_SLC6A4_HUMAN"
+    },
+    {
+      "candidate_rows": 2848,
+      "candidates": [
+        "TGT_ADRA1A_HUMAN"
+      ],
+      "detail": null,
+      "family": "gpcr",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL229",
+      "target_id": "TGT_ADRA1A_HUMAN"
+    },
+    {
+      "candidate_rows": 183,
+      "candidates": [
+        "TGT_KCNA1_HUMAN"
+      ],
+      "detail": null,
+      "family": "ion_channel",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL2309",
+      "target_id": "TGT_KCNA1_HUMAN"
+    },
+    {
+      "candidate_rows": 4552,
+      "candidates": [
+        "TGT_HRH1_HUMAN"
+      ],
+      "detail": null,
+      "family": "gpcr",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL231",
+      "target_id": "TGT_HRH1_HUMAN"
+    },
+    {
+      "candidate_rows": 2336,
+      "candidates": [
+        "TGT_ADRA1B_HUMAN"
+      ],
+      "detail": null,
+      "family": "gpcr",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL232",
+      "target_id": "TGT_ADRA1B_HUMAN"
+    },
+    {
+      "candidate_rows": 16240,
+      "candidates": [
+        "TGT_OPRM1_HUMAN"
+      ],
+      "detail": null,
+      "family": "gpcr",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL233",
+      "target_id": "TGT_OPRM1_HUMAN"
+    },
+    {
+      "candidate_rows": 2061,
+      "candidates": [
+        "TGT_SLC6A9_HUMAN"
+      ],
+      "detail": null,
+      "family": "transporter",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL2337",
+      "target_id": "TGT_SLC6A9_HUMAN"
+    },
+    {
+      "candidate_rows": 11976,
+      "candidates": [
+        "TGT_DRD3_HUMAN"
+      ],
+      "detail": null,
+      "family": "gpcr",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL234",
+      "target_id": "TGT_DRD3_HUMAN"
+    },
+    {
+      "candidate_rows": 11057,
+      "candidates": [
+        "TGT_OPRD1_HUMAN"
+      ],
+      "detail": null,
+      "family": "gpcr",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL236",
+      "target_id": "TGT_OPRD1_HUMAN"
+    },
+    {
+      "candidate_rows": 13456,
+      "candidates": [
+        "TGT_OPRK1_HUMAN"
+      ],
+      "detail": null,
+      "family": "gpcr",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL237",
+      "target_id": "TGT_OPRK1_HUMAN"
+    },
+    {
+      "candidate_rows": 7557,
+      "candidates": [
+        "TGT_SLC6A3_HUMAN"
+      ],
+      "detail": null,
+      "family": "transporter",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL238",
+      "target_id": "TGT_SLC6A3_HUMAN"
+    },
+    {
+      "candidate_rows": 23119,
+      "candidates": [
+        "TGT_KCNH2_HUMAN"
+      ],
+      "detail": null,
+      "family": "ion_channel",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL240",
+      "target_id": "TGT_KCNH2_HUMAN"
+    },
+    {
+      "candidate_rows": 1,
+      "candidates": [
+        "TGT_KCNJ6_HUMAN"
+      ],
+      "detail": null,
+      "family": "ion_channel",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL2406895",
+      "target_id": "TGT_KCNJ6_HUMAN"
+    },
+    {
+      "candidate_rows": 5993,
+      "candidates": [
+        "TGT_CHRM3_HUMAN"
+      ],
+      "detail": null,
+      "family": "gpcr",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL245",
+      "target_id": "TGT_CHRM3_HUMAN"
+    },
+    {
+      "candidate_rows": 3842,
+      "candidates": [
+        "TGT_ADRB3_HUMAN"
+      ],
+      "detail": null,
+      "family": "gpcr",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL246",
+      "target_id": "TGT_ADRB3_HUMAN"
+    },
+    {
+      "candidate_rows": 130,
+      "candidates": [
+        "TGT_KCNQ2_HUMAN"
+      ],
+      "detail": null,
+      "family": "ion_channel",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL2476",
+      "target_id": "TGT_KCNQ2_HUMAN"
+    },
+    {
+      "candidate_rows": 2558,
+      "candidates": [
+        "TGT_CHRNA7_HUMAN"
+      ],
+      "detail": null,
+      "family": "ion_channel",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL2492",
+      "target_id": "TGT_CHRNA7_HUMAN"
+    },
+    {
+      "candidate_rows": 12644,
+      "candidates": [
+        "TGT_ADORA2A_HUMAN"
+      ],
+      "detail": null,
+      "family": "gpcr",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL251",
+      "target_id": "TGT_ADORA2A_HUMAN"
+    },
+    {
+      "candidate_rows": 14181,
+      "candidates": [
+        "TGT_CNR2_HUMAN"
+      ],
+      "detail": null,
+      "family": "gpcr",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL253",
+      "target_id": "TGT_CNR2_HUMAN"
+    },
+    {
+      "candidate_rows": 1273,
+      "candidates": [
+        "TGT_PDE4A_HUMAN"
+      ],
+      "detail": null,
+      "family": "enzyme",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL254",
+      "target_id": "TGT_PDE4A_HUMAN"
+    },
+    {
+      "candidate_rows": 6096,
+      "candidates": [
+        "TGT_ADORA2B_HUMAN"
+      ],
+      "detail": null,
+      "family": "gpcr",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL255",
+      "target_id": "TGT_ADORA2B_HUMAN"
+    },
+    {
+      "candidate_rows": 10524,
+      "candidates": [
+        "TGT_ADORA3_HUMAN"
+      ],
+      "detail": null,
+      "family": "gpcr",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL256",
+      "target_id": "TGT_ADORA3_HUMAN"
+    },
+    {
+      "candidate_rows": 10370,
+      "candidates": [
+        "TGT_GSK3B_HUMAN"
+      ],
+      "detail": null,
+      "family": "kinase",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL262",
+      "target_id": "TGT_GSK3B_HUMAN"
+    },
+    {
+      "candidate_rows": 6960,
+      "candidates": [
+        "TGT_HRH3_HUMAN"
+      ],
+      "detail": null,
+      "family": "gpcr",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL264",
+      "target_id": "TGT_HRH3_HUMAN"
+    },
+    {
+      "candidate_rows": 5,
+      "candidates": [
+        "TGT_KCNQ3_HUMAN"
+      ],
+      "detail": null,
+      "family": "ion_channel",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL2684",
+      "target_id": "TGT_KCNQ3_HUMAN"
+    },
+    {
+      "candidate_rows": 420,
+      "candidates": [
+        "TGT_SLC1A1_HUMAN"
+      ],
+      "detail": null,
+      "family": "transporter",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL2721",
+      "target_id": "TGT_SLC1A1_HUMAN"
+    },
+    {
+      "candidate_rows": 2338,
+      "candidates": [
+        "TGT_GRM4_HUMAN"
+      ],
+      "detail": null,
+      "family": "gpcr",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL2736",
+      "target_id": "TGT_GRM4_HUMAN"
+    },
+    {
+      "candidate_rows": 3863,
+      "candidates": [
+        "TGT_PDE4B_HUMAN"
+      ],
+      "detail": null,
+      "family": "enzyme",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL275",
+      "target_id": "TGT_PDE4B_HUMAN"
+    },
+    {
+      "candidate_rows": 12099,
+      "candidates": [
+        "TGT_NTRK1_HUMAN"
+      ],
+      "detail": null,
+      "family": "kinase",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL2815",
+      "target_id": "TGT_NTRK1_HUMAN"
+    },
+    {
+      "candidate_rows": 6508,
+      "candidates": [
+        "TGT_SIGMAR1_HUMAN"
+      ],
+      "detail": null,
+      "family": "other",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL287",
+      "target_id": "TGT_SIGMAR1_HUMAN"
+    },
+    {
+      "candidate_rows": 3858,
+      "candidates": [
+        "TGT_PDE4D_HUMAN"
+      ],
+      "detail": null,
+      "family": "enzyme",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL288",
+      "target_id": "TGT_PDE4D_HUMAN"
+    },
+    {
+      "candidate_rows": 504,
+      "candidates": [
+        "TGT_GRM3_HUMAN"
+      ],
+      "detail": null,
+      "family": "gpcr",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL2888",
+      "target_id": "TGT_GRM3_HUMAN"
+    },
+    {
+      "candidate_rows": 651,
+      "candidates": [
+        "TGT_SLC6A5_HUMAN"
+      ],
+      "detail": null,
+      "family": "transporter",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL3060",
+      "target_id": "TGT_SLC6A5_HUMAN"
+    },
+    {
+      "candidate_rows": 51,
+      "candidates": [
+        "TGT_CHRNA3_HUMAN"
+      ],
+      "detail": null,
+      "family": "ion_channel",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL3068",
+      "target_id": "TGT_CHRNA3_HUMAN"
+    },
+    {
+      "candidate_rows": 510,
+      "candidates": [
+        "TGT_SLC1A3_HUMAN"
+      ],
+      "detail": null,
+      "family": "transporter",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL3085",
+      "target_id": "TGT_SLC1A3_HUMAN"
+    },
+    {
+      "candidate_rows": 4741,
+      "candidates": [
+        "TGT_HTR7_HUMAN"
+      ],
+      "detail": null,
+      "family": "gpcr",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL3155",
+      "target_id": "TGT_HTR7_HUMAN"
+    },
+    {
+      "candidate_rows": 5338,
+      "candidates": [
+        "TGT_GRM5_HUMAN"
+      ],
+      "detail": null,
+      "family": "gpcr",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL3227",
+      "target_id": "TGT_GRM5_HUMAN"
+    },
+    {
+      "candidate_rows": 261,
+      "candidates": [
+        "TGT_GRM8_HUMAN"
+      ],
+      "detail": null,
+      "family": "gpcr",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL3228",
+      "target_id": "TGT_GRM8_HUMAN"
+    },
+    {
+      "candidate_rows": 8096,
+      "candidates": [
+        "TGT_HTR6_HUMAN"
+      ],
+      "detail": null,
+      "family": "gpcr",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL3371",
+      "target_id": "TGT_HTR6_HUMAN"
+    },
+    {
+      "candidate_rows": 902,
+      "candidates": [
+        "TGT_HTR5A_HUMAN"
+      ],
+      "detail": null,
+      "family": "gpcr",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL3426",
+      "target_id": "TGT_HTR5A_HUMAN"
+    },
+    {
+      "candidate_rows": 204,
+      "candidates": [
+        "TGT_GRIK2_HUMAN"
+      ],
+      "detail": null,
+      "family": "ion_channel",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL3683",
+      "target_id": "TGT_GRIK2_HUMAN"
+    },
+    {
+      "candidate_rows": 233,
+      "candidates": [
+        "TGT_SLC6A12_HUMAN"
+      ],
+      "detail": null,
+      "family": "transporter",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL3715",
+      "target_id": "TGT_SLC6A12_HUMAN"
+    },
+    {
+      "candidate_rows": 2917,
+      "candidates": [
+        "TGT_HRH4_HUMAN"
+      ],
+      "detail": null,
+      "family": "gpcr",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL3759",
+      "target_id": "TGT_HRH4_HUMAN"
+    },
+    {
+      "candidate_rows": 1832,
+      "candidates": [
+        "TGT_GRM1_HUMAN"
+      ],
+      "detail": null,
+      "family": "gpcr",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL3772",
+      "target_id": "TGT_GRM1_HUMAN"
+    },
+    {
+      "candidate_rows": 374,
+      "candidates": [
+        "TGT_GRM7_HUMAN"
+      ],
+      "detail": null,
+      "family": "gpcr",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL3777",
+      "target_id": "TGT_GRM7_HUMAN"
+    },
+    {
+      "candidate_rows": 10,
+      "candidates": [
+        "TGT_HTR3B_HUMAN"
+      ],
+      "detail": null,
+      "family": "ion_channel",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL3895",
+      "target_id": "TGT_HTR3B_HUMAN"
+    },
+    {
+      "candidate_rows": 579,
+      "candidates": [
+        "TGT_GRIA2_HUMAN"
+      ],
+      "detail": null,
+      "family": "ion_channel",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL4016",
+      "target_id": "TGT_GRIA2_HUMAN"
+    },
+    {
+      "candidate_rows": 2020,
+      "candidates": [
+        "TGT_CDK5_HUMAN"
+      ],
+      "detail": null,
+      "family": "kinase",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL4036",
+      "target_id": "TGT_CDK5_HUMAN"
+    },
+    {
+      "candidate_rows": 30,
+      "candidates": [
+        "TGT_CACNA1D_HUMAN"
+      ],
+      "detail": null,
+      "family": "ion_channel",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL4138",
+      "target_id": "TGT_CACNA1D_HUMAN"
+    },
+    {
+      "candidate_rows": 238,
+      "candidates": [
+        "TGT_SCN2A_HUMAN"
+      ],
+      "detail": null,
+      "family": "ion_channel",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL4187",
+      "target_id": "TGT_SCN2A_HUMAN"
+    },
+    {
+      "candidate_rows": 4,
+      "candidates": [
+        "TGT_CACNA1A_HUMAN"
+      ],
+      "detail": null,
+      "family": "ion_channel",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL4266",
+      "target_id": "TGT_CACNA1A_HUMAN"
+    },
+    {
+      "candidate_rows": 10838,
+      "candidates": [
+        "TGT_SCN9A_HUMAN"
+      ],
+      "detail": null,
+      "family": "ion_channel",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL4296",
+      "target_id": "TGT_SCN9A_HUMAN"
+    },
+    {
+      "candidate_rows": 8185,
+      "candidates": [
+        "TGT_PDE10A_HUMAN"
+      ],
+      "detail": null,
+      "family": "enzyme",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL4409",
+      "target_id": "TGT_PDE10A_HUMAN"
+    },
+    {
+      "candidate_rows": 823,
+      "candidates": [
+        "TGT_CACNA1B_HUMAN"
+      ],
+      "detail": null,
+      "family": "ion_channel",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL4478",
+      "target_id": "TGT_CACNA1B_HUMAN"
+    },
+    {
+      "candidate_rows": 1323,
+      "candidates": [
+        "TGT_SLC5A7_HUMAN"
+      ],
+      "detail": null,
+      "family": "transporter",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL4507",
+      "target_id": "TGT_SLC5A7_HUMAN"
+    },
+    {
+      "candidate_rows": 62,
+      "candidates": [
+        "TGT_SLC6A13_HUMAN"
+      ],
+      "detail": null,
+      "family": "transporter",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL4535",
+      "target_id": "TGT_SLC6A13_HUMAN"
+    },
+    {
+      "candidate_rows": 193,
+      "candidates": [
+        "TGT_GRM6_HUMAN"
+      ],
+      "detail": null,
+      "family": "gpcr",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL4573",
+      "target_id": "TGT_GRM6_HUMAN"
+    },
+    {
+      "candidate_rows": 799,
+      "candidates": [
+        "TGT_CACNA1G_HUMAN"
+      ],
+      "detail": null,
+      "family": "ion_channel",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL4641",
+      "target_id": "TGT_CACNA1G_HUMAN"
+    },
+    {
+      "candidate_rows": 275,
+      "candidates": [
+        "TGT_SLC18A3_HUMAN"
+      ],
+      "detail": null,
+      "family": "transporter",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL4767",
+      "target_id": "TGT_SLC18A3_HUMAN"
+    },
+    {
+      "candidate_rows": 3471,
+      "candidates": [
+        "TGT_NPY1R_HUMAN"
+      ],
+      "detail": null,
+      "family": "gpcr",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL4777",
+      "target_id": "TGT_NPY1R_HUMAN"
+    },
+    {
+      "candidate_rows": 13381,
+      "candidates": [
+        "TGT_HCRTR2_HUMAN"
+      ],
+      "detail": null,
+      "family": "gpcr",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL4792",
+      "target_id": "TGT_HCRTR2_HUMAN"
+    },
+    {
+      "candidate_rows": 6554,
+      "candidates": [
+        "TGT_TRPV1_HUMAN"
+      ],
+      "detail": null,
+      "family": "ion_channel",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL4794",
+      "target_id": "TGT_TRPV1_HUMAN"
+    },
+    {
+      "candidate_rows": 13049,
+      "candidates": [
+        "TGT_P2RX7_HUMAN"
+      ],
+      "detail": null,
+      "family": "ion_channel",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL4805",
+      "target_id": "TGT_P2RX7_HUMAN"
+    },
+    {
+      "candidate_rows": 138,
+      "candidates": [
+        "TGT_GALR1_HUMAN"
+      ],
+      "detail": null,
+      "family": "gpcr",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL4894",
+      "target_id": "TGT_GALR1_HUMAN"
+    },
+    {
+      "candidate_rows": 2049,
+      "candidates": [
+        "TGT_NTRK2_HUMAN"
+      ],
+      "detail": null,
+      "family": "kinase",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL4898",
+      "target_id": "TGT_NTRK2_HUMAN"
+    },
+    {
+      "candidate_rows": 157,
+      "candidates": [
+        "TGT_GABRA2_HUMAN"
+      ],
+      "detail": null,
+      "family": "ion_channel",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL4956",
+      "target_id": "TGT_GABRA2_HUMAN"
+    },
+    {
+      "candidate_rows": 453,
+      "candidates": [
+        "TGT_SLC1A2_HUMAN"
+      ],
+      "detail": null,
+      "family": "transporter",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL4973",
+      "target_id": "TGT_SLC1A2_HUMAN"
+    },
+    {
+      "candidate_rows": 538,
+      "candidates": [
+        "TGT_GABRA5_HUMAN"
+      ],
+      "detail": null,
+      "family": "ion_channel",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL5112",
+      "target_id": "TGT_GABRA5_HUMAN"
+    },
+    {
+      "candidate_rows": 11091,
+      "candidates": [
+        "TGT_HCRTR1_HUMAN"
+      ],
+      "detail": null,
+      "family": "gpcr",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL5113",
+      "target_id": "TGT_HCRTR1_HUMAN"
+    },
+    {
+      "candidate_rows": 3408,
+      "candidates": [
+        "TGT_GRM2_HUMAN"
+      ],
+      "detail": null,
+      "family": "gpcr",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL5137",
+      "target_id": "TGT_GRM2_HUMAN"
+    },
+    {
+      "candidate_rows": 158,
+      "candidates": [
+        "TGT_NPSR1_HUMAN"
+      ],
+      "detail": null,
+      "family": "gpcr",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL5162",
+      "target_id": "TGT_NPSR1_HUMAN"
+    },
+    {
+      "candidate_rows": 4,
+      "candidates": [
+        "TGT_SCN11A_HUMAN"
+      ],
+      "detail": null,
+      "family": "ion_channel",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL5167",
+      "target_id": "TGT_SCN11A_HUMAN"
+    },
+    {
+      "candidate_rows": 2092,
+      "candidates": [
+        "TGT_SCN8A_HUMAN"
+      ],
+      "detail": null,
+      "family": "ion_channel",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL5202",
+      "target_id": "TGT_SCN8A_HUMAN"
+    },
+    {
+      "candidate_rows": 117,
+      "candidates": [
+        "TGT_SLC6A11_HUMAN"
+      ],
+      "detail": null,
+      "family": "transporter",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL5208",
+      "target_id": "TGT_SLC6A11_HUMAN"
+    },
+    {
+      "candidate_rows": 258,
+      "candidates": [
+        "TGT_TPH2_HUMAN"
+      ],
+      "detail": null,
+      "family": "enzyme",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL5433",
+      "target_id": "TGT_TPH2_HUMAN"
+    },
+    {
+      "candidate_rows": 904,
+      "candidates": [
+        "TGT_SCN10A_HUMAN"
+      ],
+      "detail": null,
+      "family": "ion_channel",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL5451",
+      "target_id": "TGT_SCN10A_HUMAN"
+    },
+    {
+      "candidate_rows": 308,
+      "candidates": [
+        "TGT_CACNA1I_HUMAN"
+      ],
+      "detail": null,
+      "family": "ion_channel",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL5558",
+      "target_id": "TGT_CACNA1I_HUMAN"
+    },
+    {
+      "candidate_rows": 1410,
+      "candidates": [
+        "TGT_TAAR1_HUMAN"
+      ],
+      "detail": null,
+      "family": "gpcr",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL5857",
+      "target_id": "TGT_TAAR1_HUMAN"
+    },
+    {
+      "candidate_rows": 354,
+      "candidates": [
+        "TGT_RORA_HUMAN"
+      ],
+      "detail": null,
+      "family": "nuclear_receptor",
+      "rule": "registry_exact_unique",
+      "status": "RESOLVED",
+      "target_chembl_id": "CHEMBL5868",
+      "target_id": "TGT_RORA_HUMAN"
+    }
+  ],
+  "status_counts": {
+    "RESOLVED": 137
+  },
+  "unresolved": 0
+}
