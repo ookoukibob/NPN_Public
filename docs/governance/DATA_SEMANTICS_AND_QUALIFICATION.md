@@ -147,7 +147,28 @@ canonical `target_id` only from unique registry matches. Schema 2.0.0+ is
 already canonical and passes through unchanged. A version-aware consumer never
 infers the namespace from string shape alone.
 
-## 7. Quarantine is classification, not discard
+## 7. Unresolved scientific questions
+
+These questions require pharmacological review and are deliberately left open
+for a Candidate:
+
+| id | question |
+| --- | --- |
+| U-1 | What does a depositor's inactive/active annotation mean for a label? |
+| U-2 | Is a censored bound usable as a point estimate, and under what rule? |
+| U-3 | Which assay-technique/context differences make two records incomparable? |
+| U-4 | Should multi-endpoint observations be modelled per endpoint, pooled, or not at all? |
+| U-5 | At what potency does an exact measurement become "active"? |
+| U-6 | Can an approximate (`~`) relation be used as a point estimate? |
+| U-7 | Is a stereo-unspecified InChIKey a distinct compound or the same one? |
+| U-8 | Should `potential_duplicate` rows be excluded, flagged, or kept? |
+| U-9 | Does a species mismatch (e.g. rat vs human) always disqualify a measurement? |
+| U-10 | How should `unspecified` relation and text-only assertions be treated? |
+
+None of these questions is answered by a disposition or by a model without
+separate review and qualification.
+
+## 8. Quarantine is classification, not discard
 
 A record whose measurement cannot be converted is emitted with
 `measurement_present = False`, `disposition = QUARANTINED_UNRESOLVED_SEMANTICS`,
@@ -161,7 +182,7 @@ Quarantine does not assert that a record is negative, inactive, or unusable; it
 asserts that the current conversion path cannot make a bounded measurement
 claim from it.
 
-## 8. Qualification boundaries
+## 9. Qualification boundaries
 
 The following statuses are deliberate and must not be strengthened by a
 candidate or by downstream prose:
@@ -184,7 +205,7 @@ candidate or by downstream prose:
 Where a biological or pharmacological question is unresolved, the record says
 so rather than manufacturing certainty.
 
-## 9. Version axes and change rules
+## 10. Version axes and change rules
 
 Five identity axes are separate:
 
@@ -207,7 +228,7 @@ namespace, evidence-first technique semantics, endpoint contract, and full
 raw provenance. The supported-version sets retain historical declarations so
 old artifacts remain readable through declared compatibility adapters.
 
-## 10. Artifact verification contract
+## 11. Artifact verification contract
 
 `python scripts/verify_candidate_artifact.py --dataset-id <dataset_id>` requires
 an explicit dataset id and delegates to the shared verifier
@@ -224,27 +245,6 @@ manifest, and sidecar declaration, supported-version compatibility, canonical
 target identity invariants, endpoint contract, and (when the tracked manifest
 is present) source snapshot digest agreement. Missing links or mismatches fail;
 there is no fallback to another artifact or mutable download.
-
-## 11. Unresolved scientific questions
-
-These questions require pharmacological review and are deliberately left open
-for a Candidate:
-
-| id | question |
-| --- | --- |
-| U-1 | What does a depositor's inactive/active annotation mean for a label? |
-| U-2 | Is a censored bound usable as a point estimate, and under what rule? |
-| U-3 | Which assay-technique/context differences make two records incomparable? |
-| U-4 | Should multi-endpoint observations be modelled per endpoint, pooled, or not at all? |
-| U-5 | At what potency does an exact measurement become "active"? |
-| U-6 | Can an approximate (`~`) relation be used as a point estimate? |
-| U-7 | Is a stereo-unspecified InChIKey a distinct compound or the same one? |
-| U-8 | Should `potential_duplicate` rows be excluded, flagged, or kept? |
-| U-9 | Does a species mismatch (e.g. rat vs human) always disqualify a measurement? |
-| U-10 | How should `unspecified` relation and text-only assertions be treated? |
-
-None of these questions is answered by a disposition or by a model without
-separate review and qualification.
 
 ## 12. Change control and review requirements
 
