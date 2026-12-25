@@ -818,7 +818,7 @@ class TestR1CandidateArtifact:
         counts = frame["technique"].value_counts().to_dict()
         assert counts["unknown"] == 311995
         assert counts["enzyme_activity"] == 460
-        assert counts["phenotypic"] if "phenotypic" in counts else 0 == 0
+        assert counts.get("phenotypic", 0) == 0
         assert counts["filter_binding"] == 678
         assert frame["technique_basis"].notna().all()
         assert len(frame) == 548827
