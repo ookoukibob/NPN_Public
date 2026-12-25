@@ -290,7 +290,6 @@ def main() -> int:
                 "not counted as absent pharmacology."
             ),
         },
-        "target_identity_status_counts": dict(sorted(identity_status_counts.items())),
     }
 
     source_snapshot = {
