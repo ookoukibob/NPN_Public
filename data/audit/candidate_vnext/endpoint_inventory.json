@@ -6,7 +6,7 @@
     "EC50"
   ],
   "candidate_stage_filter": "none",
-  "dataset_id": "cns_chembl_candidate_vnext_r1_20261226",
+  "dataset_id": "cns_chembl_candidate_vnext_r1_20261227",
   "manifest_endpoint_contract": {
     "candidate_stage_endpoint_filter": {
       "mode": "none",

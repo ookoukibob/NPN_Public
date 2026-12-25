@@ -783,7 +783,7 @@ class TestR1EndpointContractFailClosed:
 
 
 class TestR1CandidateArtifact:
-    DATASET = "cns_chembl_candidate_vnext_r1_20261226"
+    DATASET = "cns_chembl_candidate_vnext_r1_20261227"
 
     @pytest.fixture(scope="class")
     def artifact_dir(self):
