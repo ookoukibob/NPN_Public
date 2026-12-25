@@ -38,7 +38,7 @@ Candidate datasets and their verification contract are documented in
 Verify a candidate artifact with an explicit dataset id, for example:
 
 ```bash
-python scripts/verify_candidate_artifact.py --dataset-id cns_chembl_candidate_20261215
+python scripts/verify_candidate_artifact.py --dataset-id cns_chembl_candidate_vnext_r1_20261227
 ```
 
 The verifier checks the full chain Parquet -> pointer -> manifest -> version declaration
