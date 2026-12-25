@@ -1,0 +1,171 @@
+{
+  "audit_name": "scoring_influence_audit",
+  "audit_version": "npn-candidate-r1-scoring-1.0.0",
+  "binding_only_breakdown": {
+    "new_modality_only_support_rows": 143385,
+    "new_support_rows": 213249,
+    "new_technique_support_rows": 69864,
+    "new_unknown_nonbinding_modality_rows": 0,
+    "old_support_rows": 212284,
+    "old_technique_support_rows": 77681,
+    "rows": 216962
+  },
+  "by_mechanism": {
+    "agonist": {
+      "new_support_fraction": 0.450683,
+      "new_support_rows": 3925,
+      "old_support_fraction": 0.489034,
+      "old_support_rows": 4259,
+      "rows": 8709,
+      "support_gained_rows": 2,
+      "support_lost_rows": 336
+    },
+    "antagonist": {
+      "new_support_fraction": 0.211578,
+      "new_support_rows": 1842,
+      "old_support_fraction": 0.224443,
+      "old_support_rows": 1954,
+      "rows": 8706,
+      "support_gained_rows": 36,
+      "support_lost_rows": 148
+    },
+    "binding_only": {
+      "new_support_fraction": 0.982886,
+      "new_support_rows": 213249,
+      "old_support_fraction": 0.978439,
+      "old_support_rows": 212284,
+      "rows": 216962,
+      "support_gained_rows": 990,
+      "support_lost_rows": 25
+    },
+    "channel_blocker": {
+      "new_support_fraction": 0.422481,
+      "new_support_rows": 218,
+      "old_support_fraction": 0.422481,
+      "old_support_rows": 218,
+      "rows": 516,
+      "support_gained_rows": 0,
+      "support_lost_rows": 0
+    },
+    "channel_opener": {
+      "new_support_fraction": 0.0,
+      "new_support_rows": 0,
+      "old_support_fraction": 0.0,
+      "old_support_rows": 0,
+      "rows": 1,
+      "support_gained_rows": 0,
+      "support_lost_rows": 0
+    },
+    "enzyme_inhibitor": {
+      "new_support_fraction": 0.000195,
+      "new_support_rows": 2,
+      "old_support_fraction": 0.0,
+      "old_support_rows": 0,
+      "rows": 10241,
+      "support_gained_rows": 2,
+      "support_lost_rows": 0
+    },
+    "inverse_agonist": {
+      "new_support_fraction": 0.388889,
+      "new_support_rows": 140,
+      "old_support_fraction": 0.397222,
+      "old_support_rows": 143,
+      "rows": 360,
+      "support_gained_rows": 0,
+      "support_lost_rows": 3
+    },
+    "negative_allosteric_modulator": {
+      "new_support_fraction": 0.607889,
+      "new_support_rows": 262,
+      "old_support_fraction": 0.607889,
+      "old_support_rows": 262,
+      "rows": 431,
+      "support_gained_rows": 0,
+      "support_lost_rows": 0
+    },
+    "partial_agonist": {
+      "new_support_fraction": 0.260337,
+      "new_support_rows": 340,
+      "old_support_fraction": 0.3951,
+      "old_support_rows": 516,
+      "rows": 1306,
+      "support_gained_rows": 2,
+      "support_lost_rows": 178
+    },
+    "positive_allosteric_modulator": {
+      "new_support_fraction": 0.628054,
+      "new_support_rows": 694,
+      "old_support_fraction": 0.600905,
+      "old_support_rows": 664,
+      "rows": 1105,
+      "support_gained_rows": 30,
+      "support_lost_rows": 0
+    },
+    "transporter_inhibitor": {
+      "new_support_fraction": 0.398693,
+      "new_support_rows": 183,
+      "old_support_fraction": 0.398693,
+      "old_support_rows": 183,
+      "rows": 459,
+      "support_gained_rows": 0,
+      "support_lost_rows": 0
+    },
+    "transporter_substrate": {
+      "new_support_fraction": 0.777778,
+      "new_support_rows": 14,
+      "old_support_fraction": 0.777778,
+      "old_support_rows": 14,
+      "rows": 18,
+      "support_gained_rows": 0,
+      "support_lost_rows": 0
+    },
+    "unknown": {
+      "new_support_fraction": 0.492205,
+      "new_support_rows": 147668,
+      "old_support_fraction": 0.435221,
+      "old_support_rows": 130572,
+      "rows": 300013,
+      "support_gained_rows": 17754,
+      "support_lost_rows": 658
+    }
+  },
+  "candidate_dataset_id": "cns_chembl_candidate_vnext_r1_20261226",
+  "comparison_old_dataset_id": "cns_chembl_candidate_vnext_20261225",
+  "population": {
+    "rows_total": 548827,
+    "unit": "candidate rows (activity_id), not independent observations"
+  },
+  "scope_notes": [
+    "Row-level support indicators, not grouped EvidenceAssessment scores; directness is computed per compound-target-mechanism group in production.",
+    "Method-quality dimension weights and technique tier values were not changed; per-record method_quality changes only because technique classification changed.",
+    "Old directness applied max(frac,0.5) for binding_only groups; that editorial floor was removed and replaced by explicit modality-level support for assay_modality=binding with technique=UNKNOWN.",
+    "Old TECHNIQUE_SUPPORTS[UNKNOWN] included binding_only; it now contains only unknown. Modality-level support is reported separately."
+  ],
+  "technique_transitions": {
+    "electrophysiology->unknown": 274,
+    "fret_binding->unknown": 7971,
+    "functional_arrestin->unknown": 1015,
+    "functional_calcium->transporter_uptake": 60,
+    "functional_calcium->unknown": 3196,
+    "functional_camp->electrophysiology": 1,
+    "functional_camp->unknown": 1943,
+    "functional_gtp_gamma_s->spa_binding": 1,
+    "functional_gtp_gamma_s->unknown": 1026,
+    "radioligand_binding->unknown": 9775,
+    "spa_binding->unknown": 2370,
+    "total_changed_rows": 28436,
+    "transporter_release->enzyme_activity": 25,
+    "transporter_release->unknown": 10,
+    "transporter_uptake->unknown": 14,
+    "unknown->electrophysiology": 287,
+    "unknown->enzyme_activity": 435,
+    "unknown->spa_binding": 33
+  },
+  "totals": {
+    "new_support_rows": 368537,
+    "old_support_rows": 351069,
+    "rows": 548827,
+    "support_gained_rows": 18816,
+    "support_lost_rows": 1348
+  }
+}
