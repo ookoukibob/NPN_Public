@@ -494,7 +494,7 @@ def _write_candidate_sidecars(
     }
     if endpoint_contract is not None:
         manifest["endpoint_contract"] = endpoint_contract
-    manifest_path.write_text(json.dumps(manifest, indent=2, sort_keys=True), encoding="utf-8")
+    manifest_path.write_text(json.dumps(manifest, indent=2, sort_keys=True), encoding="utf-8", newline="\n")
     manifest_sha = hashlib.sha256(manifest_path.read_bytes()).hexdigest()
 
     pointer = {
@@ -514,7 +514,7 @@ def _write_candidate_sidecars(
         "transformation_version": manifest["transformation_version"],
         "verification": "sha256 of the file must equal artifact_sha256, its byte size must equal artifact_bytes, and the row/column counts recorded in the manifest must match the parquet. A missing or mismatched file is a failure, not a fallback.",
     }
-    pointer_path.write_text(json.dumps(pointer, indent=2, sort_keys=True), encoding="utf-8")
+    pointer_path.write_text(json.dumps(pointer, indent=2, sort_keys=True), encoding="utf-8", newline="\n")
 
     declaration = {
         "dataset_id": dataset_id,
@@ -533,7 +533,7 @@ def _write_candidate_sidecars(
         "source_snapshot_id": pointer["source_snapshot_id"],
         "transformation_version": manifest["transformation_version"],
     }
-    declaration_path.write_text(json.dumps(declaration, indent=2, sort_keys=True), encoding="utf-8")
+    declaration_path.write_text(json.dumps(declaration, indent=2, sort_keys=True), encoding="utf-8", newline="\n")
 
     return {
         "parquet": str(parquet),
@@ -932,11 +932,23 @@ def verification_report(dataset_id: str, root: Path) -> dict[str, Any]:
     if declaration is not None and manifest_path.exists():
         actual_manifest_sha = hashlib.sha256(manifest_path.read_bytes()).hexdigest()
         if declaration.get("manifest_sha256") != actual_manifest_sha:
-            problems.append(
-                "version_declaration manifest_sha256 does not match the manifest bytes: "
-                f"declaration {str(declaration.get('manifest_sha256'))[:16]}…, "
-                f"actual {actual_manifest_sha[:16]}…"
+            lf_manifest_sha = hashlib.sha256(
+                manifest_path.read_bytes().replace(b"\r\n", b"\n")
+            ).hexdigest()
+            legacy_crlf = (
+                (manifest or {}).get("schema_version") == "cns-candidate-2.0.0"
+                and (manifest or {}).get("semantic_contract_version") == "cns-semantics-2.0.0"
             )
+            if legacy_crlf and declaration.get("manifest_sha256") == lf_manifest_sha:
+                report.setdefault("legacy_adapters", []).append(
+                    "manifest_sha256_lf_normalized_for_legacy_2.0.0_windows_build"
+                )
+            else:
+                problems.append(
+                    "version_declaration manifest_sha256 does not match the manifest bytes: "
+                    f"declaration {str(declaration.get('manifest_sha256'))[:16]}…, "
+                    f"actual {actual_manifest_sha[:16]}…"
+                )
         if declaration.get("dataset_id") != dataset_id:
             problems.append(f"version_declaration dataset_id != {dataset_id!r}")
 
@@ -955,9 +967,20 @@ def verification_report(dataset_id: str, root: Path) -> dict[str, Any]:
             else:
                 problems.append("pointer manifest_sha256 is missing or invalid")
         elif manifest_path.exists():
-            actual_manifest_sha = hashlib.sha256(manifest_path.read_bytes()).hexdigest()
+            raw_manifest_bytes = manifest_path.read_bytes()
+            actual_manifest_sha = hashlib.sha256(raw_manifest_bytes).hexdigest()
+            lf_manifest_sha = hashlib.sha256(raw_manifest_bytes.replace(b"\r\n", b"\n")).hexdigest()
+            legacy_crlf = (
+                pointer_schema == "cns-candidate-2.0.0"
+                and (manifest or {}).get("semantic_contract_version") == "cns-semantics-2.0.0"
+            )
             if pointer_manifest_sha != actual_manifest_sha:
-                problems.append("pointer manifest_sha256 does not match the manifest bytes")
+                if legacy_crlf and pointer_manifest_sha == lf_manifest_sha:
+                    report.setdefault("legacy_adapters", []).append(
+                        "manifest_sha256_lf_normalized_for_legacy_2.0.0_windows_build"
+                    )
+                else:
+                    problems.append("pointer manifest_sha256 does not match the manifest bytes")
 
     # ---- version axes compatibility ----------------------------------------------
     versions: dict[str, Any] = {}
