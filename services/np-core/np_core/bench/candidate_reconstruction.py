@@ -932,14 +932,14 @@ def verification_report(dataset_id: str, root: Path) -> dict[str, Any]:
     if declaration is not None and manifest_path.exists():
         actual_manifest_sha = hashlib.sha256(manifest_path.read_bytes()).hexdigest()
         if declaration.get("manifest_sha256") != actual_manifest_sha:
-            lf_manifest_sha = hashlib.sha256(
-                manifest_path.read_bytes().replace(b"\r\n", b"\n")
-            ).hexdigest()
+            raw_bytes = manifest_path.read_bytes()
+            lf_manifest_sha = hashlib.sha256(raw_bytes.replace(b"\r\n", b"\n")).hexdigest()
+            crlf_manifest_sha = hashlib.sha256(raw_bytes.replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")).hexdigest()
             legacy_crlf = (
                 (manifest or {}).get("schema_version") == "cns-candidate-2.0.0"
                 and (manifest or {}).get("semantic_contract_version") == "cns-semantics-2.0.0"
             )
-            if legacy_crlf and declaration.get("manifest_sha256") == lf_manifest_sha:
+            if legacy_crlf and declaration.get("manifest_sha256") in (lf_manifest_sha, crlf_manifest_sha):
                 report.setdefault("legacy_adapters", []).append(
                     "manifest_sha256_lf_normalized_for_legacy_2.0.0_windows_build"
                 )
@@ -974,8 +974,11 @@ def verification_report(dataset_id: str, root: Path) -> dict[str, Any]:
                 pointer_schema == "cns-candidate-2.0.0"
                 and (manifest or {}).get("semantic_contract_version") == "cns-semantics-2.0.0"
             )
+            crlf_manifest_sha = hashlib.sha256(
+                raw_manifest_bytes.replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
+            ).hexdigest()
             if pointer_manifest_sha != actual_manifest_sha:
-                if legacy_crlf and pointer_manifest_sha == lf_manifest_sha:
+                if legacy_crlf and pointer_manifest_sha in (lf_manifest_sha, crlf_manifest_sha):
                     report.setdefault("legacy_adapters", []).append(
                         "manifest_sha256_lf_normalized_for_legacy_2.0.0_windows_build"
                     )
