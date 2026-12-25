@@ -128,6 +128,8 @@ def main() -> int:
     chunk_frames: list = []
     chunks_meta: list[dict] = []
     pending_rows = 0
+    row_identity_status: Counter[str] = Counter()
+    distinct_target_observed: set[str] = set()
 
     def flush_chunk(force: bool = False) -> None:
         nonlocal records, dropped, chunk_frames, chunks_meta, pending_rows
@@ -166,6 +168,9 @@ def main() -> int:
                 raw_endpoint_counts[str(a.get("standard_type") or "")] += 1
                 raw_target = a.get("target_chembl_id") or file_target
                 ident = identity_for(raw_target)
+                row_identity_status[ident.status.value] += 1
+                if raw_target:
+                    distinct_target_observed.add(str(raw_target).strip().upper())
                 key = str(a.get("molecule_chembl_id")
                           or a.get("parent_molecule_chembl_id")
                           or a.get("activity_id"))
@@ -218,11 +223,15 @@ def main() -> int:
             k: int(v) for k, v in sorted(raw_endpoint_counts.items())
         }
         endpoint_contract["source_coverage_limitations"]["target_directory_entries"] = len(file_targets)
-        endpoint_contract["target_identity_status_counts"] = dict(sorted(Counter(
+        distinct_identity_status_counts = dict(sorted(Counter(
             ident.status.value for ident in identity_cache.values()
         ).items()))
+        endpoint_contract["target_identity_status_counts_by_distinct_chembl_target"] = distinct_identity_status_counts
+        extraction["target_registry"]["identity_status_counts_by_distinct_chembl_target"] = distinct_identity_status_counts
         observed_endpoints[:] = sorted(k for k in raw_endpoint_counts if k)
         identity_status_counts.update(Counter(ident.status.value for ident in identity_cache.values()))
+        extraction["target_registry"]["identity_status_counts_by_candidate_row"] = dict(sorted(row_identity_status.items()))
+        extraction["target_registry"]["distinct_chembl_targets_observed"] = len(distinct_target_observed)
 
     # wrap generator to accumulate counts before writing
     chunk_reports: list[dict] = []
@@ -257,8 +266,10 @@ def main() -> int:
             "mode": CANDIDATE_STAGE_ENDPOINT_FILTER,
             "retained_endpoints": observed_endpoints,
             "note": (
-                "No additional endpoint filter is applied at candidate stage; every parser-accepted "
-                "record in the verified cache is retained, including quarantined rows."
+                "No additional endpoint filter is applied at candidate stage; every "
+                "parser-accepted record in the verified cache is retained, including quarantined rows. "
+                "This does NOT mean every parser-supported endpoint was acquired: source acquisition "
+                "was limited to Ki, Kd, IC50 and EC50."
             ),
         },
         "parser_supported_endpoints": {
@@ -302,15 +313,22 @@ def main() -> int:
         "transformation_version": TRANSFORMATION_VERSION,
         "converter": "np_core.data.chembl.activity_to_evidence + evidence_to_frame",
         "schema_version": CANDIDATE_SCHEMA_VERSION,
-        "endpoint_filter": "none (see manifest.endpoint_contract)",
+        "endpoint_stage_filter": "none (no additional candidate-stage endpoint filter; see manifest.endpoint_contract)",
         "per_target_limit": None,
         "target_registry": {
             "path": "data/targets/cns_targets.json",
             "version": registry.version,
             "targets": len(registry),
             "mapped_chembl_targets": sum(1 for r in registry if r.chembl_target_id),
-            "identity_status_counts": dict(sorted(identity_status_counts.items())),
+            "identity_status_counts_by_distinct_chembl_target": dict(sorted(identity_status_counts.items())),
+            "identity_status_counts_by_candidate_row": {},
+            "distinct_chembl_targets_observed": 0,
+            "registry_targets_without_chembl_mapping": sorted(
+                r.target_id for r in registry if not getattr(r, "chembl_target_id", None)
+            ),
         },
+        "source_snapshot_id": SOURCE_SNAPSHOT_ID,
+        "source_snapshot_cache_content_sha256": cache_digest,
         "semantic_fields": [
             "source_action_type", "target_family", "assay_modality", "functional_effect",
             "target_chembl_id", "target_identity_status", "target_identity_rule",

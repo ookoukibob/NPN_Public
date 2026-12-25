@@ -86,11 +86,26 @@ not mean phenotypic.
 
 A technique is assigned **only** when the assay description contains an
 explicit method phrase (for example "radioligand", "filter binding",
-"scintillation proximity", "FRET", "cAMP", "calcium", "arrestin", "GTP",
-"electrophysiology", "uptake", "release"). Otherwise `technique = UNKNOWN` and
-`technique_basis` records why. A prior classifier that defaulted every `B`
-assay to `FILTER_BINDING` and every unrecognised `F` assay to `PHENOTYPIC` was
-an over-inference and is not part of the semantic contract.
+"scintillation proximity", "FRET", "cAMP", "calcium", "GCaMP", "arrestin",
+"GTP", "electrophysiology", "uptake", "release", "enzyme activity").
+Matching is word-boundary aware, negation-aware and conflict-aware: a negated
+cue does not fire, and two different explicit technique cues in one description
+produce `UNKNOWN` rather than the first rule winning. `FUNCTIONAL_GCAMP` and
+`ENZYME_ACTIVITY` have explicit rules. `PHENOTYPIC` has no trusted explicit
+method phrase in this corpus and is declared unsupported rather than guessed
+from modality or the word "phenotype". Otherwise `technique = UNKNOWN` and
+`technique_basis` records why.
+
+A prior classifier that defaulted every `B` assay to `FILTER_BINDING` and
+every unrecognised `F` assay to `PHENOTYPIC` was an over-inference and is not
+part of the semantic contract. `TECHNIQUE_SUPPORTS[UNKNOWN]` is
+`{Mechanism.UNKNOWN}` only: an unnamed technique never directly supports a
+mechanism. In `scoring.directness`, a binding-only claim may count an
+`assay_type=B` modality as **indirect modality-level** support when the named
+technique is UNKNOWN; this is reported separately in `inputs`
+(`technique_supporting`, `modality_only_supporting`, per-record flags) and is
+never relabelled as a named technique. Method-quality weights are unchanged
+from `evidence-weights-v1`; no evidence-based reweighting was performed.
 
 `technique` is descriptive evidence, not a mechanism claim; mechanism mapping
 remains separate and conservative.
@@ -223,10 +238,22 @@ alone only when output semantics are identical. Any emission change uses a new
 `cns_chembl_candidate_20261215`, `...20261218`, and `...20261219` remain
 byte-immutable.
 
-Schema 2.0.0 / semantics 2.0.0 / transform 2.0.0 introduce the canonical target
-namespace, evidence-first technique semantics, endpoint contract, and full
-raw provenance. The supported-version sets retain historical declarations so
-old artifacts remain readable through declared compatibility adapters.
+Schema 2.0.0 / semantics 2.0.0 / transform 2.0.0 introduced the canonical target
+namespace, evidence-first technique semantics, endpoint contract, and full raw
+provenance. The R1 semantic closure keeps the same 2.0.0 column layout while
+tightening semantics and transform: **semantics 2.1.0 / transform 2.1.0**
+record the word-boundary/negation/conflict-aware technique classifier
+(`npn-technique-evidence-2.0.0`), the UNKNOWN/modality directness split, strict
+duplicate `chembl_target_id` registry rejection, and manifest identity-count
+and endpoint wording corrections. Schema stays 2.0.0 because no column was
+added, removed or retyped. The supported-version sets retain historical
+declarations so old artifacts remain readable through declared compatibility
+adapters.
+
+Registry duplicate policy: constructing a `TargetRegistry` fails when two
+records share a normalized `chembl_target_id`. A resolver also treats multiple
+matching records as `AMBIGUOUS`; no display-name, gene-symbol or fuzzy fallback
+is used for a ChEMBL identifier.
 
 ## 11. Artifact verification contract
 
@@ -242,9 +269,22 @@ The verifier checks: dataset id, artifact path/bytes/SHA-256, row and column
 counts, exact column set, forbidden `label` column, manifest content digest,
 builder commit/verification state, version-axis agreement across pointer,
 manifest, and sidecar declaration, supported-version compatibility, canonical
-target identity invariants, endpoint contract, and (when the tracked manifest
-is present) source snapshot digest agreement. Missing links or mismatches fail;
-there is no fallback to another artifact or mutable download.
+target identity invariants (including `TGT_*` format, closed status domain,
+RESOLVED ↔ id/ChEMBL-id consistency, and no id on unresolved/ambiguous/rejected
+rows), endpoint contract, and (when the tracked manifest is present) source
+snapshot digest agreement. Pointer `manifest_sha256` is mandatory for current
+schema 2.0.0; the only historical exception is an explicit legacy 1.0.0/1.1.0
+adapter that uses the version-declaration manifest digest while still checking
+it against the manifest bytes. Pointer artifact paths are rejected on absolute
+paths, `..` traversal, or a suffix naming another dataset. Missing links or
+mismatches fail; there is no fallback to another artifact or mutable download.
+
+`technique_classifier_version` staleness is enforced for current semantic 2.1.0
+manifests; the historical semantic 2.0.0 contract is accepted only through the
+explicit legacy adapter and is reported in `legacy_adapters`. The manifest
+records target identity status counts separately by candidate row and by
+distinct observed ChEMBL target, plus the registry's unmapped target ids; one
+number is never presented as the other's unit.
 
 ## 12. Change control and review requirements
 

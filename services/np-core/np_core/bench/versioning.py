@@ -69,15 +69,15 @@ SCHEMA_VERSION: Final[str] = "cns-candidate-2.0.0"
 #: artifact-prone text fields drop the serialisation literal; quarantined rows carry the same qualifier
 #: vocabulary as accepted rows. 1.2.0 separates assay modality, functional effect, target family and source
 #: action type from mechanism, and makes mechanism class/assay-aware (G-02/G-03).
-SEMANTIC_CONTRACT_VERSION: Final[str] = "cns-semantics-2.0.0"
+SEMANTIC_CONTRACT_VERSION: Final[str] = "cns-semantics-2.1.0"
 
 #: Implementation of the normalisation / transformation rules.
-TRANSFORMATION_VERSION: Final[str] = "cns-transform-2.0.0"
+TRANSFORMATION_VERSION: Final[str] = "cns-transform-2.1.0"
 
 #: Historical versions remain readable (frozen historical candidates keep verifying).
 SUPPORTED_SCHEMA_VERSIONS: Final[frozenset[str]] = frozenset({"cns-candidate-1.0.0", "cns-candidate-1.1.0", SCHEMA_VERSION})
-SUPPORTED_SEMANTIC_VERSIONS: Final[frozenset[str]] = frozenset({"cns-semantics-1.1.0", "cns-semantics-1.2.0", "cns-semantics-1.3.0", SEMANTIC_CONTRACT_VERSION})
-SUPPORTED_TRANSFORMATION_VERSIONS: Final[frozenset[str]] = frozenset({"cns-transform-1.1.0", "cns-transform-1.2.0", "cns-transform-1.3.0", TRANSFORMATION_VERSION})
+SUPPORTED_SEMANTIC_VERSIONS: Final[frozenset[str]] = frozenset({"cns-semantics-1.1.0", "cns-semantics-1.2.0", "cns-semantics-1.3.0", "cns-semantics-2.0.0", SEMANTIC_CONTRACT_VERSION})
+SUPPORTED_TRANSFORMATION_VERSIONS: Final[frozenset[str]] = frozenset({"cns-transform-1.1.0", "cns-transform-1.2.0", "cns-transform-1.3.0", "cns-transform-2.0.0", TRANSFORMATION_VERSION})
 
 #: Closed vocabulary. A value outside this set is not silently a valid category.
 QUALIFIER_DOMAIN: Final[frozenset[str]] = frozenset({"=", "<", ">", "<=", ">=", "~", "unspecified"})

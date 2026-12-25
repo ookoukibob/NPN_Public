@@ -22,7 +22,7 @@ from np_core.bench import compatibility as compat  # noqa: E402
 from np_core.bench import versioning as ver  # noqa: E402
 from np_core.data import technique as tech  # noqa: E402
 from np_core.data.chembl import activity_to_evidence, evidence_to_frame  # noqa: E402
-from np_core.evidence.model import AssayTechnique  # noqa: E402
+from np_core.evidence.model import AssayTechnique, Mechanism  # noqa: E402
 from np_core.targets.identity import (  # noqa: E402
     TargetIdentityStatus,
     resolve_target_identity,
@@ -191,8 +191,8 @@ class TestTargetNamespace:
 
     def test_versions_move_and_historical_supported(self):
         assert ver.SCHEMA_VERSION == "cns-candidate-2.0.0"
-        assert ver.SEMANTIC_CONTRACT_VERSION == "cns-semantics-2.0.0"
-        assert ver.TRANSFORMATION_VERSION == "cns-transform-2.0.0"
+        assert ver.SEMANTIC_CONTRACT_VERSION == "cns-semantics-2.1.0"
+        assert ver.TRANSFORMATION_VERSION == "cns-transform-2.1.0"
         for v in ("1.0.0", "1.1.0"):
             assert f"cns-candidate-{v}" in ver.SUPPORTED_SCHEMA_VERSIONS
         for v in ("1.1.0", "1.2.0", "1.3.0"):
@@ -574,3 +574,209 @@ class TestVNextCandidateArtifact:
         assert counts.get("filter_binding", 0) < 1000
         assert counts.get("phenotypic", 0) == 0
         assert frame["technique_basis"].notna().all()
+
+
+class TestR1TechniqueBoundaryAndAmbiguity:
+    def test_radioactive_alone_is_not_radioligand_binding(self):
+        d = tech.classify_technique(_activity(assay_type="B", assay_description="radioactive assay"))
+        assert d.technique is AssayTechnique.UNKNOWN
+
+    def test_traceless_alone_is_not_fret(self):
+        d = tech.classify_technique(_activity(assay_description="traceless assay"))
+        assert d.technique is AssayTechnique.UNKNOWN
+
+    def test_fret_at_start_of_description_is_detected(self):
+        d = tech.classify_technique(_activity(assay_description="FRET binding assay at 5-HT1A"))
+        assert d.technique is AssayTechnique.FRET_BINDING
+
+    def test_conflicting_technique_cues_return_unknown(self):
+        d = tech.classify_technique(
+            _activity(assay_description="radioligand binding with calcium mobilization readout")
+        )
+        assert d.technique is AssayTechnique.UNKNOWN
+        assert "ambiguous_conflicting_technique_cues" in d.basis
+
+    def test_gcamp_and_enzyme_activity_have_explicit_rules(self):
+        assert tech.classify_technique(
+            _activity(assay_description="GCaMP6 calcium sensor assay")
+        ).technique is AssayTechnique.FUNCTIONAL_GCAMP
+        assert tech.classify_technique(
+            _activity(assay_description="enzyme activity assay with substrate")
+        ).technique is AssayTechnique.ENZYME_ACTIVITY
+
+    def test_phenotypic_is_declared_unsupported_not_guessed(self):
+        assert AssayTechnique.PHENOTYPIC in tech.UNSUPPORTED_TECHNIQUES
+        d = tech.classify_technique(_activity(assay_type="F", assay_description="phenotypic screen"))
+        assert d.technique is AssayTechnique.UNKNOWN
+
+    def test_every_supported_has_positive_and_negative_case(self):
+        positives = {
+            AssayTechnique.RADIOLIGAND_BINDING: "radioligand binding assay",
+            AssayTechnique.FILTER_BINDING: "filter binding assay",
+            AssayTechnique.SPA_BINDING: "scintillation proximity assay",
+            AssayTechnique.FRET_BINDING: "time-resolved FRET assay",
+            AssayTechnique.FUNCTIONAL_CAMP: "cAMP accumulation assay",
+            AssayTechnique.FUNCTIONAL_CALCIUM: "calcium flux assay",
+            AssayTechnique.FUNCTIONAL_GCAMP: "GCaMP6 assay",
+            AssayTechnique.FUNCTIONAL_ARRESTIN: "beta-arrestin recruitment",
+            AssayTechnique.FUNCTIONAL_GTP_GAMMA_S: "GTPgammaS binding",
+            AssayTechnique.ELECTROPHYSIOLOGY: "whole-cell patch clamp",
+            AssayTechnique.TRANSPORTER_UPTAKE: "transporter uptake assay",
+            AssayTechnique.TRANSPORTER_RELEASE: "transporter release assay",
+            AssayTechnique.ENZYME_ACTIVITY: "enzyme activity assay",
+        }
+        assert set(positives) == set(tech.SUPPORTED_TECHNIQUES)
+        for technique, phrase in positives.items():
+            assert tech.classify_technique(_activity(assay_description=phrase)).technique is technique
+            assert tech.classify_technique(_activity(assay_description="generic assay")).technique is AssayTechnique.UNKNOWN
+        assert tech.UNSUPPORTED_TECHNIQUES == frozenset({AssayTechnique.PHENOTYPIC})
+
+
+class TestR1DirectnessModalityBoundary:
+    def _rec(self, technique, modality, mechanism=Mechanism.BINDING_ONLY):
+        from np_core.evidence.model import ExperimentalEvidence, AssayContext, Endpoint, Qualifier, SourceAttribution
+        return ExperimentalEvidence(
+            evidence_id=f"E_{technique}_{modality}",
+            compound_id="K",
+            target_id="TGT_X",
+            endpoint=Endpoint.KI,
+            value=10.0,
+            unit="nM",
+            qualifier=Qualifier.EXACT,
+            mechanism=mechanism,
+            assay=AssayContext(technique=technique, assay_type_raw=modality),
+            attribution=SourceAttribution(source="t", source_name="t", record_id="1", license_notice="x"),
+            replication_group="G",
+            assay_modality={"B": "binding", "F": "functional"}.get(modality, "unknown"),
+        )
+
+    def test_unknown_technique_generic_binding_is_modality_level_not_technique(self):
+        from np_core.evidence.scoring import directness
+        r = self._rec(AssayTechnique.UNKNOWN, "B")
+        d = directness([r], Mechanism.BINDING_ONLY)
+        assert d.inputs["modality_only_supporting"] == 1
+        assert d.inputs["technique_supporting"] == 0
+        assert d.inputs["per_record"][0]["technique_supports"] is False
+
+    def test_unknown_technique_generic_functional_is_not_binding_support(self):
+        from np_core.evidence.scoring import directness
+        r = self._rec(AssayTechnique.UNKNOWN, "F")
+        d = directness([r], Mechanism.BINDING_ONLY)
+        assert d.inputs["supporting"] == 0
+        assert d.score == 0.0
+
+    def test_unknown_modality_is_conservative(self):
+        from np_core.evidence.scoring import directness
+        r = self._rec(AssayTechnique.UNKNOWN, None)
+        d = directness([r], Mechanism.BINDING_ONLY)
+        assert d.inputs["supporting"] == 0
+        assert d.score == 0.0
+
+    def test_technique_supports_unknown_no_binding_direct(self):
+        from np_core.evidence.model import TECHNIQUE_SUPPORTS
+        assert Mechanism.BINDING_ONLY not in TECHNIQUE_SUPPORTS[AssayTechnique.UNKNOWN]
+
+
+class TestR1RegistryDuplicateChembl:
+    def test_duplicate_chembl_target_id_is_rejected_at_registry_construction(self):
+        from np_core.targets.registry import TargetRegistry
+        import pytest as _pytest
+        a = _record("TGT_A", "CHEMBL214")
+        b = _record("TGT_B", "CHEMBL214")
+        with _pytest.raises(ValueError, match="duplicate chembl_target_id"):
+            TargetRegistry([a, b], version="t", source="mem")
+
+    def test_resolver_ambiguous_for_direct_records_even_if_registry_instance_is_fake(self):
+        class Fake:
+            records = [_record("TGT_A", "CHEMBL214"), _record("TGT_B", "CHEMBL214")]
+        ident = resolve_target_identity("CHEMBL214", Fake())
+        assert ident.status is TargetIdentityStatus.AMBIGUOUS
+        assert ident.target_id is None
+
+
+class TestR1PointerFailClosed:
+    def test_pointer_missing_manifest_sha256_fails_for_current_schema(self, tmp_path):
+        ds = "cns_chembl_candidate_vnext_pointer_fail"
+        _write(tmp_path, ds)
+        p = tmp_path / ds / "pointer.json"
+        data = json.loads(p.read_text(encoding="utf-8"))
+        data.pop("manifest_sha256", None)
+        p.write_text(json.dumps(data), encoding="utf-8")
+        problems = cr.verify_candidate(ds, tmp_path)
+        assert any("pointer manifest_sha256 is missing or invalid" in x for x in problems)
+
+    def test_pointer_path_traversal_fails(self, tmp_path):
+        ds = "cns_chembl_candidate_vnext_path_fail"
+        _write(tmp_path, ds)
+        p = tmp_path / ds / "pointer.json"
+        data = json.loads(p.read_text(encoding="utf-8"))
+        data["artifact_path"] = f"../{ds}/{ds}.activities.parquet"
+        p.write_text(json.dumps(data), encoding="utf-8")
+        problems = cr.verify_candidate(ds, tmp_path)
+        assert any("path traversal" in x for x in problems)
+
+    def test_resolved_row_missing_target_chembl_fails(self, tmp_path):
+        ds = "cns_chembl_candidate_vnext_chembl_fail"
+        frame = _minimal_frame()
+        frame["target_chembl_id"] = [None]
+        _write(tmp_path, ds, frame=frame)
+        problems = cr.verify_candidate(ds, tmp_path)
+        assert any("RESOLVED rows are missing target_chembl_id" in x for x in problems)
+
+
+class TestR1EndpointContractFailClosed:
+    def test_manifest_parser_capability_mismatch_fails(self, tmp_path):
+        ds = "cns_chembl_candidate_vnext_ep_cap_fail"
+        ec = _endpoint_contract()
+        ec["parser_supported_endpoints"]["endpoints"] = ["Ki"]
+        _write(tmp_path, ds, endpoint_contract=ec)
+        problems = cr.verify_candidate(ds, tmp_path)
+        assert any("parser_supported_endpoints does not match" in x for x in problems)
+
+    def test_manifest_acquisition_filter_widened_fails(self, tmp_path):
+        ds = "cns_chembl_candidate_vnext_ep_acq_fail"
+        ec = _endpoint_contract()
+        ec["source_acquisition_filter"]["standard_types"] = ["Ki", "Kd", "IC50", "EC50", "AC50"]
+        _write(tmp_path, ds, endpoint_contract=ec)
+        problems = cr.verify_candidate(ds, tmp_path)
+        assert any("source_acquisition_filter.standard_types" in x for x in problems)
+
+    def test_observed_coverage_mismatch_fails(self, tmp_path):
+        ds = "cns_chembl_candidate_vnext_ep_obs_fail"
+        ec = _endpoint_contract(observed=("Ki", "EC50"))
+        _write(tmp_path, ds, endpoint_contract=ec)
+        problems = cr.verify_candidate(ds, tmp_path)
+        assert any("observed_cached_standard_types" in x for x in problems)
+
+    def test_not_acquired_mismatch_fails(self, tmp_path):
+        ds = "cns_chembl_candidate_vnext_ep_not_fail"
+        ec = _endpoint_contract()
+        ec["source_coverage_limitations"]["not_acquired_in_this_snapshot"] = []
+        _write(tmp_path, ds, endpoint_contract=ec)
+        problems = cr.verify_candidate(ds, tmp_path)
+        assert any("not_acquired_in_this_snapshot" in x for x in problems)
+
+    def test_candidate_stage_filter_must_be_none(self, tmp_path):
+        ds = "cns_chembl_candidate_vnext_ep_stage_fail"
+        ec = _endpoint_contract()
+        ec["candidate_stage_endpoint_filter"]["mode"] = "Ki only"
+        _write(tmp_path, ds, endpoint_contract=ec)
+        problems = cr.verify_candidate(ds, tmp_path)
+        assert any("candidate_stage_endpoint_filter.mode must be 'none'" in x for x in problems)
+
+    def test_stale_classifier_version_fails_for_current_semantics(self, tmp_path):
+        ds = "cns_chembl_candidate_vnext_ep_cls_fail"
+        ec = _endpoint_contract()
+        ec["technique_classifier_version"] = "npn-technique-evidence-1.0.0"
+        _write(tmp_path, ds, endpoint_contract=ec)
+        problems = cr.verify_candidate(ds, tmp_path)
+        assert any("technique_classifier_version is stale" in x for x in problems)
+
+    def test_artifact_endpoint_outside_declared_acquisition_fails(self, tmp_path):
+        ds = "cns_chembl_candidate_vnext_ep_outside_fail"
+        frame = _minimal_frame()
+        frame["endpoint_raw"] = ["AC50"]
+        ec = _endpoint_contract(observed=("AC50",))
+        _write(tmp_path, ds, frame=frame, endpoint_contract=ec)
+        problems = cr.verify_candidate(ds, tmp_path)
+        assert any("outside the declared source acquisition filter" in x for x in problems)

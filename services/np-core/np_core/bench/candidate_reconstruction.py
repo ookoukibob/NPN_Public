@@ -843,9 +843,17 @@ def verification_report(dataset_id: str, root: Path) -> dict[str, Any]:
         if pointer.get("dataset_status") != "CANDIDATE_NOT_QUALIFIED_FOR_TRAINING":
             problems.append("pointer dataset_status is not CANDIDATE_NOT_QUALIFIED_FOR_TRAINING")
         apath = str(pointer.get("artifact_path") or "")
-        if not apath.endswith(f"{dataset_id}/{_artifact_filename(dataset_id)}"):
+        expected_suffix = f"{dataset_id}/{_artifact_filename(dataset_id)}"
+        norm_parts = apath.replace("\\", "/").split("/")
+        if (
+            not apath
+            or apath.startswith(("/", "\\"))
+            or ".." in norm_parts
+            or not apath.endswith(expected_suffix)
+            or len(norm_parts) < 2
+        ):
             problems.append(
-                "pointer artifact_path does not name the expected dataset artifact: "
+                "pointer artifact_path does not name the expected dataset artifact (path traversal or wrong dataset): "
                 f"{apath!r}"
             )
         if not isinstance(pointer.get("artifact_bytes"), int) or pointer.get("artifact_bytes") <= 0:
@@ -932,10 +940,24 @@ def verification_report(dataset_id: str, root: Path) -> dict[str, Any]:
         if declaration.get("dataset_id") != dataset_id:
             problems.append(f"version_declaration dataset_id != {dataset_id!r}")
 
-    if pointer is not None and pointer.get("manifest_sha256") and manifest_path.exists():
-        actual_manifest_sha = hashlib.sha256(manifest_path.read_bytes()).hexdigest()
-        if pointer.get("manifest_sha256") != actual_manifest_sha:
-            problems.append("pointer manifest_sha256 does not match the manifest bytes")
+    if pointer is not None:
+        pointer_manifest_sha = pointer.get("manifest_sha256")
+        pointer_schema = pointer.get("schema") or (manifest or {}).get("schema_version")
+        legacy_pointer = pointer_schema in {"cns-candidate-1.0.0", "cns-candidate-1.1.0"}
+        if not isinstance(pointer_manifest_sha, str) or len(pointer_manifest_sha) != 64:
+            if legacy_pointer and declaration is not None and isinstance(declaration.get("manifest_sha256"), str):
+                # Explicit legacy adapter: historical 1.0.0/1.1.0 pointers predate
+                # manifest_sha256. The version declaration sidecar is the recorded
+                # manifest digest; it is still checked against the actual bytes below.
+                report.setdefault("legacy_adapters", []).append(
+                    "pointer_manifest_sha256_from_version_declaration_for_legacy_schema"
+                )
+            else:
+                problems.append("pointer manifest_sha256 is missing or invalid")
+        elif manifest_path.exists():
+            actual_manifest_sha = hashlib.sha256(manifest_path.read_bytes()).hexdigest()
+            if pointer_manifest_sha != actual_manifest_sha:
+                problems.append("pointer manifest_sha256 does not match the manifest bytes")
 
     # ---- version axes compatibility ----------------------------------------------
     versions: dict[str, Any] = {}
@@ -991,6 +1013,45 @@ def verification_report(dataset_id: str, root: Path) -> dict[str, Any]:
             if pointer.get("builder_commit") != (manifest.get("builder") or {}).get("commit"):
                 problems.append("pointer builder_commit disagrees with manifest builder.commit")
 
+    # ---- canonical target namespace checks (schema 2.0.0+) ------------------------
+    if frame is not None and manifest is not None and manifest.get("schema_version") == CANDIDATE_SCHEMA_VERSION:
+        required_target_cols = ("target_id", "target_chembl_id", "target_identity_status", "target_identity_rule")
+        for _c in required_target_cols:
+            if _c not in frame.columns:
+                problems.append(f"canonical schema lacks required target column: {_c}")
+        if "target_id" in frame.columns:
+            nonnull_ids = frame["target_id"].dropna().astype(str)
+            bad_internal = sorted(set(nonnull_ids[~nonnull_ids.str.match(r"^TGT_[A-Za-z0-9_]+$")].unique()))
+            if bad_internal:
+                problems.append(f"target_id contains values outside internal TGT_* namespace: {bad_internal[:5]}")
+        if "target_chembl_id" in frame.columns:
+            ch = frame["target_chembl_id"].dropna().astype(str)
+            bad_ch = sorted(set(ch[~ch.str.match(r"^CHEMBL[A-Za-z0-9_]+$", case=False)].unique()))
+            if bad_ch:
+                problems.append(f"target_chembl_id contains malformed values: {bad_ch[:5]}")
+        if {"target_id", "target_identity_status"} <= set(frame.columns):
+            ids = frame["target_id"]
+            status = frame["target_identity_status"].astype(str)
+            if ids.isna().any() or status.isna().any():
+                missing_status = int(status.isna().sum())
+                missing_id_rows = frame[status == "RESOLVED"]["target_id"].isna().sum() if "RESOLVED" in set(status) else 0
+                if missing_status:
+                    problems.append("target_identity_status contains NULL values")
+                if missing_id_rows:
+                    problems.append("RESOLVED target_identity_status rows lack target_id")
+            resolved = frame[status == "RESOLVED"]
+            if resolved["target_id"].isna().any():
+                problems.append("RESOLVED rows are missing target_id")
+            if "target_chembl_id" in resolved.columns and resolved["target_chembl_id"].isna().any():
+                problems.append("RESOLVED rows are missing target_chembl_id")
+            unresolved_with_id = frame[ids.notna() & (status != "RESOLVED")]
+            if len(unresolved_with_id):
+                problems.append(f"unresolved/ambiguous/rejected statuses carry a target_id: {len(unresolved_with_id)} rows")
+            allowed = {"RESOLVED", "UNRESOLVED", "AMBIGUOUS", "REJECTED"}
+            bad_status = sorted(set(status.dropna()) - allowed)
+            if bad_status:
+                problems.append(f"target_identity_status values outside closed domain: {bad_status[:5]}")
+
     # ---- endpoint contract (schema 2.0.0+ or explicitly present) -----------------
     endpoint_contract = (manifest or {}).get("endpoint_contract")
     if manifest is not None and (manifest.get("schema_version") == CANDIDATE_SCHEMA_VERSION or endpoint_contract is not None):
@@ -1045,17 +1106,25 @@ def verification_report(dataset_id: str, root: Path) -> dict[str, Any]:
                         "artifact contains endpoint_raw values outside the declared source acquisition filter: "
                         f"{sorted(set(observed) - set(map(str, acq_types)))[:5]}"
                     )
-                not_acquired = sorted(
-                    set(map(str, limitations.get("not_acquired_in_this_snapshot") or []))
-                )
-                expected_not = sorted(set(expected_parser) - set(map(str, acq_types or [])))
-                if not_acquired and not_acquired != expected_not:
+                not_acquired_raw = limitations.get("not_acquired_in_this_snapshot")
+                if not isinstance(not_acquired_raw, list):
                     problems.append(
-                        "endpoint_contract source_coverage_limitations.not_acquired_in_this_snapshot "
-                        "does not match parser capability minus acquisition filter"
+                        "endpoint_contract source_coverage_limitations.not_acquired_in_this_snapshot must be a list"
                     )
-            if endpoint_contract.get("technique_classifier_version") not in (None, TECHNIQUE_CLASSIFIER_VERSION):
+                else:
+                    not_acquired = sorted(set(map(str, not_acquired_raw)))
+                    expected_not = sorted(set(expected_parser) - set(map(str, acq_types or [])))
+                    if not_acquired != expected_not:
+                        problems.append(
+                            "endpoint_contract source_coverage_limitations.not_acquired_in_this_snapshot "
+                            "does not match parser capability minus acquisition filter"
+                        )
+            classifier_version = endpoint_contract.get("technique_classifier_version")
+            legacy_contract = manifest.get("semantic_contract_version") in {"cns-semantics-2.0.0"} and (manifest.get("schema_version") or "") == "cns-candidate-2.0.0"
+            if not legacy_contract and classifier_version not in (None, TECHNIQUE_CLASSIFIER_VERSION):
                 problems.append("endpoint_contract technique_classifier_version is stale")
+            elif legacy_contract and classifier_version in (None, "npn-technique-evidence-1.0.0", "npn-technique-evidence-2.0.0"):
+                report.setdefault("legacy_adapters", []).append("technique_classifier_version_legacy_contract_2.0.0")
 
     # ---- source snapshot cache manifest consistency (when available) -------------
     if manifest is not None:

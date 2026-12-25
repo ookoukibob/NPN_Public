@@ -196,7 +196,10 @@ TECHNIQUE_SUPPORTS: dict[AssayTechnique, frozenset[Mechanism]] = {
         {Mechanism.ENZYME_INHIBITOR, Mechanism.ENZYME_SUBSTRATE}
     ),
     AssayTechnique.PHENOTYPIC: frozenset({Mechanism.UNKNOWN}),
-    AssayTechnique.UNKNOWN: frozenset({Mechanism.BINDING_ONLY, Mechanism.UNKNOWN}),
+    # UNKNOWN carries no explicit method evidence. It cannot directly support a
+    # mechanism; modality-level binding annotation is modeled separately in
+    # scoring.directness so it is never confused with technique-level evidence.
+    AssayTechnique.UNKNOWN: frozenset({Mechanism.UNKNOWN}),
 }
 
 
@@ -300,7 +303,7 @@ class ExperimentalEvidence:
 
     evidence_id: str
     compound_id: str
-    target_id: str
+    target_id: str | None
     endpoint: Endpoint
     value: float
     unit: str

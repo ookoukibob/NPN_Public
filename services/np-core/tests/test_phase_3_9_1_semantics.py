@@ -319,8 +319,8 @@ class TestCandidateSemanticColumnsAndContract:
         assert ver.validate_frame_contract(frame, manifest) == []
 
     def test_versions_move_together_and_historical_supported(self):
-        assert ver.SEMANTIC_CONTRACT_VERSION == "cns-semantics-2.0.0"
-        assert ver.TRANSFORMATION_VERSION == "cns-transform-2.0.0"
+        assert ver.SEMANTIC_CONTRACT_VERSION == "cns-semantics-2.1.0"
+        assert ver.TRANSFORMATION_VERSION == "cns-transform-2.1.0"
         assert ver.SCHEMA_VERSION == "cns-candidate-2.0.0"
         assert "cns-semantics-1.1.0" in ver.SUPPORTED_SEMANTIC_VERSIONS and "cns-semantics-1.2.0" in ver.SUPPORTED_SEMANTIC_VERSIONS
         assert "cns-transform-1.1.0" in ver.SUPPORTED_TRANSFORMATION_VERSIONS and "cns-transform-1.2.0" in ver.SUPPORTED_TRANSFORMATION_VERSIONS

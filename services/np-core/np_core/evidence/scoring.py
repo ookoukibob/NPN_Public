@@ -144,23 +144,49 @@ def directness(records: list[ExperimentalEvidence], mechanism: Mechanism | None)
         )
     supporting = 0
     total = 0
+    modality_supporting = 0
     details = []
     for r in records:
         total += 1
         supported = TECHNIQUE_SUPPORTS.get(r.assay.technique, frozenset())
-        if mechanism in supported:
-            supporting += 1
-            details.append({"evidence_id": r.evidence_id, "technique": r.assay.technique.value, "supports": True})
+        technique_supports = mechanism in supported
+        # Modality-level support is separate from technique-level support. A
+        # single-protein binding OD annotation (assay_type=B) can support a
+        # binding-only claim at the modality level even when the description does
+        # not name the exact method; it must never be promoted to a named technique.
+        modality = (r.assay_modality or "unknown").strip().lower()
+        modality_supports = modality == "binding"
+        if mechanism is Mechanism.BINDING_ONLY:
+            if modality_supports:
+                modality_supporting += 1
+            supports = technique_supports or modality_supports
         else:
-            details.append({"evidence_id": r.evidence_id, "technique": r.assay.technique.value, "supports": False})
+            supports = technique_supports
+        if supports:
+            supporting += 1
+        details.append({
+            "evidence_id": r.evidence_id,
+            "technique": r.assay.technique.value,
+            "assay_modality": modality,
+            "technique_supports": technique_supports,
+            "modality_supports": modality_supports if mechanism is Mechanism.BINDING_ONLY else False,
+            "supports": supports,
+        })
     frac = supporting / total if total else 0.0
     # A binding-only claim is directly observed by binding assays by definition.
     if mechanism is Mechanism.BINDING_ONLY:
         return DimensionScore(
-            "directness", max(frac, 0.5) if total else 0.0,
-            "binding claims are directly observed by binding assays; "
-            "functional assays are indirect but consistent evidence for occupancy",
-            {"supporting": supporting, "total": total, "per_record": details},
+            "directness", frac,
+            "fraction of records whose named technique supports the claimed mechanism; "
+            "for binding_only, an assay_type=B binding modality is counted as indirect "
+            "modality-level support when the exact technique is UNKNOWN, never as a named technique",
+            {
+                "supporting": supporting,
+                "technique_supporting": sum(1 for d in details if d["technique_supports"]),
+                "modality_only_supporting": modality_supporting,
+                "total": total,
+                "per_record": details,
+            },
         )
     return DimensionScore(
         "directness", frac,

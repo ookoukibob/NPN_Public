@@ -230,7 +230,7 @@ class TestVersionAxesAreSeparate:
 
     def test_the_semantic_version_is_not_the_old_1_0_0_default(self):
         assert ver.SEMANTIC_CONTRACT_VERSION != "cns-candidate-1.0.0"
-        assert ver.SEMANTIC_CONTRACT_VERSION == "cns-semantics-2.0.0"
+        assert ver.SEMANTIC_CONTRACT_VERSION == "cns-semantics-2.1.0"
 
     def test_an_unsupported_semantic_version_is_rejected(self):
         m = {
