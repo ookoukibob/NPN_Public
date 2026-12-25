@@ -63,6 +63,7 @@ from ..evidence.semantics import (
     functional_effect_for,
     target_family_or_unknown,
 )
+from ..evidence.textnorm import normalise_text
 from ..evidence.model import (
     AssayContext,
     AssayTechnique,
@@ -971,37 +972,55 @@ def _mechanism_from_activity(
 
 
 def _technique(activity: dict[str, Any]) -> AssayTechnique:
-    assay_type = _text(activity.get("assay_type")).upper()
-    desc = _text(activity.get("assay_description")).lower()
-    if assay_type == "B":
-        if "radioligand" in desc or "radio" in desc:
-            return AssayTechnique.RADIOLIGAND_BINDING
-        return AssayTechnique.FILTER_BINDING
-    if assay_type == "F":
-        if "camp" in desc:
-            return AssayTechnique.FUNCTIONAL_CAMP
-        if "calcium" in desc or "ca2+" in desc:
-            return AssayTechnique.FUNCTIONAL_CALCIUM
-        if "arrestin" in desc:
-            return AssayTechnique.FUNCTIONAL_ARRESTIN
-        if "gtp" in desc:
-            return AssayTechnique.FUNCTIONAL_GTP_GAMMA_S
-        if "electrophysiolog" in desc or "patch" in desc:
-            return AssayTechnique.ELECTROPHYSIOLOGY
-        if "uptake" in desc:
-            return AssayTechnique.TRANSPORTER_UPTAKE
-        if "release" in desc:
-            return AssayTechnique.TRANSPORTER_RELEASE
-        return AssayTechnique.PHENOTYPIC
-    return AssayTechnique.UNKNOWN
+    """Return the technique supported by explicit method evidence only.
+
+    ``assay_type`` is a modality annotation, not a method.  Every B assay used to
+    become FILTER_BINDING and every unrecognised F assay became PHENOTYPIC; both
+    were over-inferences.  The classifier now returns UNKNOWN unless the assay
+    description names a method (see ``np_core.data.technique``).
+    """
+    from .technique import classify_technique
+
+    return classify_technique(activity).technique
+
+
+def _technique_decision(activity: dict[str, Any]):
+    from .technique import classify_technique
+
+    return classify_technique(activity)
+
+
+def _raw_scalar_text(value: Any) -> str | None:
+    """Serialise a raw source scalar without normalising its content.
+
+    Missing values stay None; an empty string is preserved as the empty string it
+    was in the source. Numbers are stringified with str() so no precision is lost.
+    """
+    if value is None:
+        return None
+    if isinstance(value, str):
+        return value
+    if isinstance(value, (dict, list)):
+        return json.dumps(value, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+    return str(value)
+
+
+def _raw_json_text(value: Any) -> str | None:
+    """Serialise a raw dict/list source field deterministically; None stays None."""
+    if value is None:
+        return None
+    return json.dumps(value, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
 
 
 def activity_to_evidence(
     activity: dict[str, Any],
     *,
-    target_id: str,
+    target_id: str | None,
     compound_key: str,
     target_family: str | None = None,
+    target_chembl_id: str | None = None,
+    target_identity_status: str | None = None,
+    target_identity_rule: str | None = None,
 ) -> tuple[ExperimentalEvidence | None, str]:
     """Convert one ChEMBL activity to our evidence record.
 
@@ -1028,11 +1047,14 @@ def activity_to_evidence(
     units = measurement.units_raw
     stored_unit = measurement.unit_stored
     stored_value = float(measurement.quantity)
+    technique_decision = _technique_decision(activity)
 
     assay = AssayContext(
-        technique=_technique(activity),
+        technique=technique_decision.technique,
+        technique_basis=technique_decision.basis,
         assay_type_raw=_text(activity.get("assay_type")) or None,
-        assay_description=_text(activity.get("assay_description")) or None,
+        assay_description=normalise_text(activity.get("assay_description"),
+                                         field="assay_description"),
         target_organism=_text(activity.get("target_organism")) or None,
         target_variant=_text(activity.get("assay_variant_mutation")) or None,
         target_variant_accession=_text(activity.get("assay_variant_accession")) or None,
@@ -1059,12 +1081,36 @@ def activity_to_evidence(
     family = target_family_or_unknown(target_family)
     effect = functional_effect_for(action_text, modality)
 
+    technique_decision = _technique_decision(activity)
+    raw_target_chembl = _text(activity.get("target_chembl_id")) or None
+    resolved_chembl = target_chembl_id if target_chembl_id is not None else raw_target_chembl
+    resolved_status = target_identity_status
+    resolved_rule = target_identity_rule
+    canonical_target_id = target_id
+    if canonical_target_id is not None and str(canonical_target_id).upper().startswith("CHEMBL"):
+        # Canonical namespace rule: a ChEMBL id is never an internal target_id.
+        resolved_chembl = resolved_chembl or str(canonical_target_id)
+        canonical_target_id = None
+        if resolved_status is None:
+            resolved_status = "UNRESOLVED"
+            resolved_rule = "legacy_caller_passed_chembl_as_target_id"
+    if resolved_status is None:
+        if canonical_target_id is not None and str(canonical_target_id).strip():
+            resolved_status = "RESOLVED"
+            resolved_rule = "caller_supplied_internal_target_id"
+        else:
+            resolved_status = "UNRESOLVED"
+            resolved_rule = "no_internal_target_id_supplied"
+    if resolved_status != "RESOLVED":
+        # An unresolved identity has no internal target id by contract.
+        canonical_target_id = None
+
     evidence = ExperimentalEvidence(
         evidence_id=make_evidence_id(
-            "chembl", str(activity.get("activity_id")), target_id, compound_key
+            "chembl", str(activity.get("activity_id")), str(canonical_target_id or ""), compound_key
         ),
         compound_id=compound_key,
-        target_id=target_id,
+        target_id=canonical_target_id,
         endpoint=endpoint,
         value=stored_value,
         unit=stored_unit,
@@ -1075,15 +1121,20 @@ def activity_to_evidence(
         replication_group=document,
         publication_doi=None,
         publication_pmid=None,
-        data_validity_comment=_text(activity.get("data_validity_comment")) or None,
-        activity_comment=_text(activity.get("activity_comment")) or None,
+        data_validity_comment=normalise_text(activity.get("data_validity_comment"),
+                                             field="data_validity_comment"),
+        activity_comment=normalise_text(activity.get("activity_comment"),
+                                        field="activity_comment"),
         # --- Phase 3.3.9: source fields v1 parsed past or discarded ------------------
         # Each of these exists in the payload. Retaining them makes the observation
         # independently inspectable: a reader can see the source's own text verdict, its
         # duplicate flag, and the specific assay the number came from, none of which the v1
         # artifact could answer.
-        standard_text_value=_text(activity.get("standard_text_value")) or None,
-        text_value=_text(activity.get("text_value")) or None,
+        standard_text_value=_raw_scalar_text(activity.get("standard_text_value")),
+        text_value=_raw_scalar_text(activity.get("text_value")),
+        standard_text_value_normalized=normalise_text(activity.get("standard_text_value"),
+                                                       field="standard_text_value"),
+        text_value_normalized=normalise_text(activity.get("text_value"), field="text_value"),
         potential_duplicate=_int_or_none(activity.get("potential_duplicate")),
         assay_chembl_id=_text(activity.get("assay_chembl_id")) or None,
         document_chembl_id=_text(activity.get("document_chembl_id")) or None,
@@ -1096,6 +1147,41 @@ def activity_to_evidence(
         target_family=family,
         assay_modality=modality,
         functional_effect=effect,
+        target_chembl_id=resolved_chembl,
+        target_identity_status=resolved_status,
+        target_identity_rule=resolved_rule,
+        endpoint_raw=_raw_scalar_text(activity.get("standard_type")),
+        type_raw=_raw_scalar_text(activity.get("type")),
+        activity_comment_raw=_raw_scalar_text(activity.get("activity_comment")),
+        data_validity_comment_raw=_raw_scalar_text(activity.get("data_validity_comment")),
+        assay_description_raw=_raw_scalar_text(activity.get("assay_description")),
+        molecule_chembl_id=_text(activity.get("molecule_chembl_id")) or None,
+        parent_molecule_chembl_id=_text(activity.get("parent_molecule_chembl_id")) or None,
+        action_type_raw=_raw_scalar_text(activity.get("action_type")),
+        activity_properties_json=_raw_json_text(activity.get("activity_properties")),
+        bao_format=_raw_scalar_text(activity.get("bao_format")),
+        canonical_smiles=_raw_scalar_text(activity.get("canonical_smiles")),
+        data_validity_description=_raw_scalar_text(activity.get("data_validity_description")),
+        document_journal=_raw_scalar_text(activity.get("document_journal")),
+        document_year=_raw_scalar_text(activity.get("document_year")),
+        ligand_efficiency_json=_raw_json_text(activity.get("ligand_efficiency")),
+        modality_raw=_raw_scalar_text(activity.get("modality")),
+        molecule_pref_name=_raw_scalar_text(activity.get("molecule_pref_name")),
+        qudt_units=_raw_scalar_text(activity.get("qudt_units")),
+        standard_flag=_raw_scalar_text(activity.get("standard_flag")),
+        standard_upper_value=_raw_scalar_text(activity.get("standard_upper_value")),
+        target_pref_name=_raw_scalar_text(activity.get("target_pref_name")),
+        target_tax_id=_raw_scalar_text(activity.get("target_tax_id")),
+        toid=_raw_scalar_text(activity.get("toid")),
+        source_units_raw=_raw_scalar_text(activity.get("units")),
+        uo_units=_raw_scalar_text(activity.get("uo_units")),
+        upper_value=_raw_scalar_text(activity.get("upper_value")),
+        source_value_raw=_raw_scalar_text(activity.get("value")),
+        standard_relation_raw=_raw_scalar_text(activity.get("standard_relation")),
+        relation_source_raw=_raw_scalar_text(activity.get("relation")),
+        relation_field=measurement.relation.source_field,
+        pchembl_value_raw=_raw_scalar_text(activity.get("pchembl_value")),
+        raw_activity_json=_raw_json_text(activity),
         transform_chain=(
             f"units:{units or 'none'}->{stored_unit} (factor {TO_NM.get(units, 1.0)})",
             f"standard_type:{measurement.standard_type}->endpoint:{endpoint.value}",
@@ -1218,12 +1304,10 @@ def ingest_target(
 def evidence_to_frame(records: Iterable[ExperimentalEvidence]) -> pd.DataFrame:
     """Flat table for benchmarking. Keeps every provenance column.
 
-    The parse provenance written into `transform_chain` is expanded into real columns
-    (`relation_raw`, `value_raw`, `units_raw`, `parse_status`, `value_published_nm`,
-    `value_reconstructed_nm`, …) so that the conversion of any row can be audited from
-    the artifact without re-reading the source payloads. `activity_comment` is carried
-    verbatim: it is the only field in the payload that states *direction*, and dropping
-    it made 2 869 annotated records indistinguishable from positives.
+    Every emitted column is declared in :mod:`np_core.evidence.field_provenance`.
+    Raw source fields are emitted beside their normalised counterparts; a reader can
+    audit a conversion without re-reading the frozen payload.  ``raw_activity_json``
+    carries the exact raw activity object so even a quarantined row loses nothing.
     """
     rows = []
     for r in records:
@@ -1233,7 +1317,12 @@ def evidence_to_frame(records: Iterable[ExperimentalEvidence]) -> pd.DataFrame:
                 "evidence_id": r.evidence_id,
                 "compound_key": r.compound_id,
                 "target_id": r.target_id,
+                "target_chembl_id": r.target_chembl_id,
+                "target_identity_status": r.target_identity_status,
+                "target_identity_rule": r.target_identity_rule,
                 "endpoint": r.endpoint.value,
+                "endpoint_raw": r.endpoint_raw,
+                "type_raw": r.type_raw,
                 "value": r.value,
                 "unit": r.unit,
                 "qualifier": r.qualifier.value,
@@ -1243,26 +1332,29 @@ def evidence_to_frame(records: Iterable[ExperimentalEvidence]) -> pd.DataFrame:
                 "assay_modality": r.assay_modality,
                 "functional_effect": r.functional_effect,
                 "technique": r.assay.technique.value,
+                "technique_basis": r.assay.technique_basis,
                 "target_organism": r.assay.target_organism,
                 "assay_type": r.assay.assay_type_raw,
                 "replication_group": r.replication_group,
                 "source": r.attribution.source if r.attribution else None,
-                # `activity_id` is the measurement key and is what this field actually holds.
-                #
-                # It was named `source_record_id`, a name that invites a join against ChEMBL
-                # `record_id` - a different identifier that is a cross-document anchor, not a
-                # row key. Every value here matches a snapshot `activity_id`; only 5,529
-                # coincidentally match a `record_id`, so joining on the old name against
-                # `record_id` produces roughly 57 million spurious rows.
+                # `activity_id` is the measurement key; `source_record_id` is a legacy
+                # alias only. `source_record_id_secondary` is ChEMBL's `record_id`.
                 "activity_id": r.attribution.record_id if r.attribution else None,
                 "source_record_id": r.attribution.record_id if r.attribution else None,
                 "data_validity_comment": r.data_validity_comment,
+                "data_validity_comment_raw": r.data_validity_comment_raw,
                 "activity_comment": r.activity_comment,
+                "activity_comment_raw": r.activity_comment_raw,
                 "license_notice": r.attribution.license_notice if r.attribution else None,
                 "relation_raw": provenance.get("relation_raw"),
                 "relation_outcome": provenance.get("relation_outcome"),
                 "value_raw": provenance.get("value_raw"),
                 "units_raw": provenance.get("units_raw"),
+                "source_value_raw": r.source_value_raw,
+                "source_units_raw": r.source_units_raw,
+                "standard_relation_raw": r.standard_relation_raw,
+                "relation_source_raw": r.relation_source_raw,
+                "relation_field": r.relation_field,
                 "log_form": provenance.get("log_form"),
                 "exponent_raw": provenance.get("exponent_raw"),
                 "value_published_nm": provenance.get("value_published_nm"),
@@ -1270,44 +1362,46 @@ def evidence_to_frame(records: Iterable[ExperimentalEvidence]) -> pd.DataFrame:
                 "reconstruction_ratio": provenance.get("reconstruction_ratio"),
                 "parse_status": provenance.get("parse_status"),
                 "transform_chain": " | ".join(r.transform_chain),
-                # --- Phase 3.3.9: source fields the evidence record now retains -----------
-                #
-                # Emitted here because a field that is parsed but not projected is lost exactly
-                # the way `activity_comment` was lost in v1: it exists on the object, but not in
-                # the parquet a downstream reader actually opens.
+                # --- source fields retained on the evidence record ----------------------
                 "standard_text_value": r.standard_text_value,
                 "text_value": r.text_value,
+                "standard_text_value_normalized": r.standard_text_value_normalized,
+                "text_value_normalized": r.text_value_normalized,
                 "potential_duplicate": r.potential_duplicate,
                 "assay_chembl_id": r.assay_chembl_id,
                 "document_chembl_id": r.document_chembl_id,
                 "source_record_id_secondary": r.source_record_id_secondary,
                 "bao_endpoint": r.bao_endpoint,
+                "bao_format": r.bao_format,
                 "bao_label": r.bao_label,
                 "src_id": r.src_id,
                 "pchembl_value": r.pchembl_value,
-                # --- Phase 3.3.11: assay context, parsed but never projected -----------------
-                #
-                # These were already on AssayContext in chembl.py and were simply never
-                # emitted, so the delivered observation table could not answer any question about
-                # the experimental context of its own rows - the same defect class as
-                # ctivity_comment in v1.
-                #
-                # species alone is not sufficient. In this corpus 	arget_organism is
-                # uniformly "Homo sapiens" (verified: 27,516 of 27,516 sampled), yet assay
-                # descriptions name rat (983), mouse (262), bovine (250) and porcine (27) tissue.
-                # Species heterogeneity is therefore real and recoverable ONLY from the
-                # description text, which the table did not carry.
+                "pchembl_value_raw": r.pchembl_value_raw,
                 "assay_description": r.assay.assay_description,
+                "assay_description_raw": r.assay_description_raw,
                 "target_organism": r.assay.target_organism,
                 "assay_variant_mutation": r.assay.target_variant,
-                # `assay_variant_accession` DOES exist in the payload, so carry it. The previous
-                # version guarded it with `hasattr(r.assay, ...)` on a field `AssayContext` does
-                # not define, so the guard was always False and the column was null on all
-                # 468,058 rows. Read it from the mutation field's sibling instead.
                 "assay_variant_accession": r.assay.target_variant_accession,
-                # `assay_confidence` is NOT a ChEMBL payload field and `AssayContext` hardcodes it
-                # to None, so emitting it produced a column that was null on every row and could
-                # never be otherwise. Removed rather than shipped as a permanently empty column.
+                "molecule_chembl_id": r.molecule_chembl_id,
+                "parent_molecule_chembl_id": r.parent_molecule_chembl_id,
+                "action_type_raw": r.action_type_raw,
+                "activity_properties_json": r.activity_properties_json,
+                "canonical_smiles": r.canonical_smiles,
+                "data_validity_description": r.data_validity_description,
+                "document_journal": r.document_journal,
+                "document_year": r.document_year,
+                "ligand_efficiency_json": r.ligand_efficiency_json,
+                "modality_raw": r.modality_raw,
+                "molecule_pref_name": r.molecule_pref_name,
+                "qudt_units": r.qudt_units,
+                "standard_flag": r.standard_flag,
+                "standard_upper_value": r.standard_upper_value,
+                "target_pref_name": r.target_pref_name,
+                "target_tax_id": r.target_tax_id,
+                "toid": r.toid,
+                "uo_units": r.uo_units,
+                "upper_value": r.upper_value,
+                "raw_activity_json": r.raw_activity_json,
             }
         )
     return pd.DataFrame(rows)

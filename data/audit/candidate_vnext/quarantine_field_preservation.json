@@ -1,0 +1,964 @@
+{
+  "audit_name": "quarantine_field_preservation",
+  "audit_version": "npn-candidate-vnext-1.0.0",
+  "candidate_manifest_sha256": "f77e451380d58c5daca4c945e55d6a8fc56ef03134ca1749d08821f44efccd33",
+  "dataset_id": "cns_chembl_candidate_vnext_r1_20261227",
+  "field_summary": {
+    "fields_covered": 47,
+    "interpretation": "Zero unexplained loss means every frozen raw key is byte-value-equal in raw_activity_json and every explicit named column either preserves the raw value or applies a declared normalization/null rule for a quarantined row.",
+    "unexplained_loss_fields": 0,
+    "unexplained_loss_rows_total": 0
+  },
+  "fields": [
+    {
+      "candidate_columns": "action_type_raw;raw_activity_json",
+      "explicit_exact": 80275,
+      "explicit_normalized": 0,
+      "explicit_null_or_absent_explained": 0,
+      "field": "action_type",
+      "raw_capture_exact": 80275,
+      "representation": "json",
+      "rows_checked": 80275,
+      "source_present": 80275,
+      "unexplained_examples": [],
+      "unexplained_loss": 0
+    },
+    {
+      "candidate_columns": "activity_comment;activity_comment_raw;raw_activity_json",
+      "explicit_exact": 80275,
+      "explicit_normalized": 0,
+      "explicit_null_or_absent_explained": 0,
+      "field": "activity_comment",
+      "raw_capture_exact": 80275,
+      "representation": "text_norm",
+      "rows_checked": 80275,
+      "source_present": 80275,
+      "unexplained_examples": [],
+      "unexplained_loss": 0
+    },
+    {
+      "candidate_columns": "activity_id;source_record_id;raw_activity_json",
+      "explicit_exact": 80275,
+      "explicit_normalized": 0,
+      "explicit_null_or_absent_explained": 0,
+      "field": "activity_id",
+      "raw_capture_exact": 80275,
+      "representation": "str",
+      "rows_checked": 80275,
+      "source_present": 80275,
+      "unexplained_examples": [],
+      "unexplained_loss": 0
+    },
+    {
+      "candidate_columns": "activity_properties_json;raw_activity_json",
+      "explicit_exact": 80275,
+      "explicit_normalized": 0,
+      "explicit_null_or_absent_explained": 0,
+      "field": "activity_properties",
+      "raw_capture_exact": 80275,
+      "representation": "json",
+      "rows_checked": 80275,
+      "source_present": 80275,
+      "unexplained_examples": [],
+      "unexplained_loss": 0
+    },
+    {
+      "candidate_columns": "assay_chembl_id;raw_activity_json",
+      "explicit_exact": 80275,
+      "explicit_normalized": 0,
+      "explicit_null_or_absent_explained": 0,
+      "field": "assay_chembl_id",
+      "raw_capture_exact": 80275,
+      "representation": "text_norm",
+      "rows_checked": 80275,
+      "source_present": 80275,
+      "unexplained_examples": [],
+      "unexplained_loss": 0
+    },
+    {
+      "candidate_columns": "assay_description;assay_description_raw;raw_activity_json",
+      "explicit_exact": 80273,
+      "explicit_normalized": 2,
+      "explicit_null_or_absent_explained": 0,
+      "field": "assay_description",
+      "raw_capture_exact": 80275,
+      "representation": "text_norm",
+      "rows_checked": 80275,
+      "source_present": 80275,
+      "unexplained_examples": [],
+      "unexplained_loss": 0
+    },
+    {
+      "candidate_columns": "assay_type;raw_activity_json",
+      "explicit_exact": 80275,
+      "explicit_normalized": 0,
+      "explicit_null_or_absent_explained": 0,
+      "field": "assay_type",
+      "raw_capture_exact": 80275,
+      "representation": "exact",
+      "rows_checked": 80275,
+      "source_present": 80275,
+      "unexplained_examples": [],
+      "unexplained_loss": 0
+    },
+    {
+      "candidate_columns": "assay_variant_accession;raw_activity_json",
+      "explicit_exact": 80275,
+      "explicit_normalized": 0,
+      "explicit_null_or_absent_explained": 0,
+      "field": "assay_variant_accession",
+      "raw_capture_exact": 80275,
+      "representation": "text_norm",
+      "rows_checked": 80275,
+      "source_present": 80275,
+      "unexplained_examples": [],
+      "unexplained_loss": 0
+    },
+    {
+      "candidate_columns": "assay_variant_mutation;raw_activity_json",
+      "explicit_exact": 80275,
+      "explicit_normalized": 0,
+      "explicit_null_or_absent_explained": 0,
+      "field": "assay_variant_mutation",
+      "raw_capture_exact": 80275,
+      "representation": "text_norm",
+      "rows_checked": 80275,
+      "source_present": 80275,
+      "unexplained_examples": [],
+      "unexplained_loss": 0
+    },
+    {
+      "candidate_columns": "bao_endpoint;raw_activity_json",
+      "explicit_exact": 80275,
+      "explicit_normalized": 0,
+      "explicit_null_or_absent_explained": 0,
+      "field": "bao_endpoint",
+      "raw_capture_exact": 80275,
+      "representation": "exact",
+      "rows_checked": 80275,
+      "source_present": 80275,
+      "unexplained_examples": [],
+      "unexplained_loss": 0
+    },
+    {
+      "candidate_columns": "bao_format;raw_activity_json",
+      "explicit_exact": 80275,
+      "explicit_normalized": 0,
+      "explicit_null_or_absent_explained": 0,
+      "field": "bao_format",
+      "raw_capture_exact": 80275,
+      "representation": "exact",
+      "rows_checked": 80275,
+      "source_present": 80275,
+      "unexplained_examples": [],
+      "unexplained_loss": 0
+    },
+    {
+      "candidate_columns": "bao_label;raw_activity_json",
+      "explicit_exact": 80275,
+      "explicit_normalized": 0,
+      "explicit_null_or_absent_explained": 0,
+      "field": "bao_label",
+      "raw_capture_exact": 80275,
+      "representation": "text_norm",
+      "rows_checked": 80275,
+      "source_present": 80275,
+      "unexplained_examples": [],
+      "unexplained_loss": 0
+    },
+    {
+      "candidate_columns": "canonical_smiles;raw_activity_json",
+      "explicit_exact": 80275,
+      "explicit_normalized": 0,
+      "explicit_null_or_absent_explained": 0,
+      "field": "canonical_smiles",
+      "raw_capture_exact": 80275,
+      "representation": "exact",
+      "rows_checked": 80275,
+      "source_present": 80275,
+      "unexplained_examples": [],
+      "unexplained_loss": 0
+    },
+    {
+      "candidate_columns": "data_validity_comment;data_validity_comment_raw;raw_activity_json",
+      "explicit_exact": 80275,
+      "explicit_normalized": 0,
+      "explicit_null_or_absent_explained": 0,
+      "field": "data_validity_comment",
+      "raw_capture_exact": 80275,
+      "representation": "text_norm",
+      "rows_checked": 80275,
+      "source_present": 80275,
+      "unexplained_examples": [],
+      "unexplained_loss": 0
+    },
+    {
+      "candidate_columns": "data_validity_description;raw_activity_json",
+      "explicit_exact": 80275,
+      "explicit_normalized": 0,
+      "explicit_null_or_absent_explained": 0,
+      "field": "data_validity_description",
+      "raw_capture_exact": 80275,
+      "representation": "exact",
+      "rows_checked": 80275,
+      "source_present": 80275,
+      "unexplained_examples": [],
+      "unexplained_loss": 0
+    },
+    {
+      "candidate_columns": "document_chembl_id;raw_activity_json",
+      "explicit_exact": 80275,
+      "explicit_normalized": 0,
+      "explicit_null_or_absent_explained": 0,
+      "field": "document_chembl_id",
+      "raw_capture_exact": 80275,
+      "representation": "text_norm",
+      "rows_checked": 80275,
+      "source_present": 80275,
+      "unexplained_examples": [],
+      "unexplained_loss": 0
+    },
+    {
+      "candidate_columns": "document_journal;raw_activity_json",
+      "explicit_exact": 80275,
+      "explicit_normalized": 0,
+      "explicit_null_or_absent_explained": 0,
+      "field": "document_journal",
+      "raw_capture_exact": 80275,
+      "representation": "exact",
+      "rows_checked": 80275,
+      "source_present": 80275,
+      "unexplained_examples": [],
+      "unexplained_loss": 0
+    },
+    {
+      "candidate_columns": "document_year;raw_activity_json",
+      "explicit_exact": 80275,
+      "explicit_normalized": 0,
+      "explicit_null_or_absent_explained": 0,
+      "field": "document_year",
+      "raw_capture_exact": 80275,
+      "representation": "str",
+      "rows_checked": 80275,
+      "source_present": 80275,
+      "unexplained_examples": [],
+      "unexplained_loss": 0
+    },
+    {
+      "candidate_columns": "ligand_efficiency_json;raw_activity_json",
+      "explicit_exact": 80275,
+      "explicit_normalized": 0,
+      "explicit_null_or_absent_explained": 0,
+      "field": "ligand_efficiency",
+      "raw_capture_exact": 80275,
+      "representation": "json",
+      "rows_checked": 80275,
+      "source_present": 80275,
+      "unexplained_examples": [],
+      "unexplained_loss": 0
+    },
+    {
+      "candidate_columns": "modality_raw;raw_activity_json",
+      "explicit_exact": 80275,
+      "explicit_normalized": 0,
+      "explicit_null_or_absent_explained": 0,
+      "field": "modality",
+      "raw_capture_exact": 80275,
+      "representation": "exact",
+      "rows_checked": 80275,
+      "source_present": 78811,
+      "unexplained_examples": [],
+      "unexplained_loss": 0
+    },
+    {
+      "candidate_columns": "molecule_chembl_id;raw_activity_json",
+      "explicit_exact": 80275,
+      "explicit_normalized": 0,
+      "explicit_null_or_absent_explained": 0,
+      "field": "molecule_chembl_id",
+      "raw_capture_exact": 80275,
+      "representation": "exact",
+      "rows_checked": 80275,
+      "source_present": 80275,
+      "unexplained_examples": [],
+      "unexplained_loss": 0
+    },
+    {
+      "candidate_columns": "molecule_pref_name;raw_activity_json",
+      "explicit_exact": 80275,
+      "explicit_normalized": 0,
+      "explicit_null_or_absent_explained": 0,
+      "field": "molecule_pref_name",
+      "raw_capture_exact": 80275,
+      "representation": "exact",
+      "rows_checked": 80275,
+      "source_present": 80275,
+      "unexplained_examples": [],
+      "unexplained_loss": 0
+    },
+    {
+      "candidate_columns": "parent_molecule_chembl_id;raw_activity_json",
+      "explicit_exact": 80275,
+      "explicit_normalized": 0,
+      "explicit_null_or_absent_explained": 0,
+      "field": "parent_molecule_chembl_id",
+      "raw_capture_exact": 80275,
+      "representation": "exact",
+      "rows_checked": 80275,
+      "source_present": 80275,
+      "unexplained_examples": [],
+      "unexplained_loss": 0
+    },
+    {
+      "candidate_columns": "pchembl_value_raw;raw_activity_json",
+      "explicit_exact": 80275,
+      "explicit_normalized": 0,
+      "explicit_null_or_absent_explained": 0,
+      "field": "pchembl_value",
+      "raw_capture_exact": 80275,
+      "representation": "exact",
+      "rows_checked": 80275,
+      "source_present": 80275,
+      "unexplained_examples": [],
+      "unexplained_loss": 0
+    },
+    {
+      "candidate_columns": "potential_duplicate;raw_activity_json",
+      "explicit_exact": 80275,
+      "explicit_normalized": 0,
+      "explicit_null_or_absent_explained": 0,
+      "field": "potential_duplicate",
+      "raw_capture_exact": 80275,
+      "representation": "int",
+      "rows_checked": 80275,
+      "source_present": 80275,
+      "unexplained_examples": [],
+      "unexplained_loss": 0
+    },
+    {
+      "candidate_columns": "qudt_units;raw_activity_json",
+      "explicit_exact": 80275,
+      "explicit_normalized": 0,
+      "explicit_null_or_absent_explained": 0,
+      "field": "qudt_units",
+      "raw_capture_exact": 80275,
+      "representation": "exact",
+      "rows_checked": 80275,
+      "source_present": 80275,
+      "unexplained_examples": [],
+      "unexplained_loss": 0
+    },
+    {
+      "candidate_columns": "source_record_id_secondary;raw_activity_json",
+      "explicit_exact": 80275,
+      "explicit_normalized": 0,
+      "explicit_null_or_absent_explained": 0,
+      "field": "record_id",
+      "raw_capture_exact": 80275,
+      "representation": "str",
+      "rows_checked": 80275,
+      "source_present": 80275,
+      "unexplained_examples": [],
+      "unexplained_loss": 0
+    },
+    {
+      "candidate_columns": "relation_source_raw;raw_activity_json",
+      "explicit_exact": 80275,
+      "explicit_normalized": 0,
+      "explicit_null_or_absent_explained": 0,
+      "field": "relation",
+      "raw_capture_exact": 80275,
+      "representation": "exact",
+      "rows_checked": 80275,
+      "source_present": 80275,
+      "unexplained_examples": [],
+      "unexplained_loss": 0
+    },
+    {
+      "candidate_columns": "src_id;raw_activity_json",
+      "explicit_exact": 80275,
+      "explicit_normalized": 0,
+      "explicit_null_or_absent_explained": 0,
+      "field": "src_id",
+      "raw_capture_exact": 80275,
+      "representation": "str",
+      "rows_checked": 80275,
+      "source_present": 80275,
+      "unexplained_examples": [],
+      "unexplained_loss": 0
+    },
+    {
+      "candidate_columns": "standard_flag;raw_activity_json",
+      "explicit_exact": 80275,
+      "explicit_normalized": 0,
+      "explicit_null_or_absent_explained": 0,
+      "field": "standard_flag",
+      "raw_capture_exact": 80275,
+      "representation": "str",
+      "rows_checked": 80275,
+      "source_present": 80275,
+      "unexplained_examples": [],
+      "unexplained_loss": 0
+    },
+    {
+      "candidate_columns": "standard_relation_raw;relation_raw;raw_activity_json",
+      "explicit_exact": 80275,
+      "explicit_normalized": 0,
+      "explicit_null_or_absent_explained": 0,
+      "field": "standard_relation",
+      "raw_capture_exact": 80275,
+      "representation": "exact",
+      "rows_checked": 80275,
+      "source_present": 80275,
+      "unexplained_examples": [],
+      "unexplained_loss": 0
+    },
+    {
+      "candidate_columns": "standard_text_value;standard_text_value_normalized;raw_activity_json",
+      "explicit_exact": 80275,
+      "explicit_normalized": 0,
+      "explicit_null_or_absent_explained": 0,
+      "field": "standard_text_value",
+      "raw_capture_exact": 80275,
+      "representation": "text_norm",
+      "rows_checked": 80275,
+      "source_present": 80275,
+      "unexplained_examples": [],
+      "unexplained_loss": 0
+    },
+    {
+      "candidate_columns": "endpoint_raw;raw_activity_json",
+      "explicit_exact": 80275,
+      "explicit_normalized": 0,
+      "explicit_null_or_absent_explained": 0,
+      "field": "standard_type",
+      "raw_capture_exact": 80275,
+      "representation": "exact",
+      "rows_checked": 80275,
+      "source_present": 80275,
+      "unexplained_examples": [],
+      "unexplained_loss": 0
+    },
+    {
+      "candidate_columns": "units_raw;raw_activity_json",
+      "explicit_exact": 2393,
+      "explicit_normalized": 0,
+      "explicit_null_or_absent_explained": 77882,
+      "field": "standard_units",
+      "raw_capture_exact": 80275,
+      "representation": "exact",
+      "rows_checked": 80275,
+      "source_present": 80275,
+      "unexplained_examples": [],
+      "unexplained_loss": 0
+    },
+    {
+      "candidate_columns": "standard_upper_value;raw_activity_json",
+      "explicit_exact": 80275,
+      "explicit_normalized": 0,
+      "explicit_null_or_absent_explained": 0,
+      "field": "standard_upper_value",
+      "raw_capture_exact": 80275,
+      "representation": "exact",
+      "rows_checked": 80275,
+      "source_present": 80275,
+      "unexplained_examples": [],
+      "unexplained_loss": 0
+    },
+    {
+      "candidate_columns": "value_raw;raw_activity_json",
+      "explicit_exact": 955,
+      "explicit_normalized": 0,
+      "explicit_null_or_absent_explained": 79320,
+      "field": "standard_value",
+      "raw_capture_exact": 80275,
+      "representation": "exact",
+      "rows_checked": 80275,
+      "source_present": 80275,
+      "unexplained_examples": [],
+      "unexplained_loss": 0
+    },
+    {
+      "candidate_columns": "target_chembl_id;raw_activity_json",
+      "explicit_exact": 80275,
+      "explicit_normalized": 0,
+      "explicit_null_or_absent_explained": 0,
+      "field": "target_chembl_id",
+      "raw_capture_exact": 80275,
+      "representation": "exact",
+      "rows_checked": 80275,
+      "source_present": 80275,
+      "unexplained_examples": [],
+      "unexplained_loss": 0
+    },
+    {
+      "candidate_columns": "target_organism;raw_activity_json",
+      "explicit_exact": 80275,
+      "explicit_normalized": 0,
+      "explicit_null_or_absent_explained": 0,
+      "field": "target_organism",
+      "raw_capture_exact": 80275,
+      "representation": "text_norm",
+      "rows_checked": 80275,
+      "source_present": 80275,
+      "unexplained_examples": [],
+      "unexplained_loss": 0
+    },
+    {
+      "candidate_columns": "target_pref_name;raw_activity_json",
+      "explicit_exact": 80275,
+      "explicit_normalized": 0,
+      "explicit_null_or_absent_explained": 0,
+      "field": "target_pref_name",
+      "raw_capture_exact": 80275,
+      "representation": "exact",
+      "rows_checked": 80275,
+      "source_present": 80275,
+      "unexplained_examples": [],
+      "unexplained_loss": 0
+    },
+    {
+      "candidate_columns": "target_tax_id;raw_activity_json",
+      "explicit_exact": 80275,
+      "explicit_normalized": 0,
+      "explicit_null_or_absent_explained": 0,
+      "field": "target_tax_id",
+      "raw_capture_exact": 80275,
+      "representation": "exact",
+      "rows_checked": 80275,
+      "source_present": 80275,
+      "unexplained_examples": [],
+      "unexplained_loss": 0
+    },
+    {
+      "candidate_columns": "text_value;text_value_normalized;raw_activity_json",
+      "explicit_exact": 80275,
+      "explicit_normalized": 0,
+      "explicit_null_or_absent_explained": 0,
+      "field": "text_value",
+      "raw_capture_exact": 80275,
+      "representation": "text_norm",
+      "rows_checked": 80275,
+      "source_present": 80275,
+      "unexplained_examples": [],
+      "unexplained_loss": 0
+    },
+    {
+      "candidate_columns": "toid;raw_activity_json",
+      "explicit_exact": 80275,
+      "explicit_normalized": 0,
+      "explicit_null_or_absent_explained": 0,
+      "field": "toid",
+      "raw_capture_exact": 80275,
+      "representation": "exact",
+      "rows_checked": 80275,
+      "source_present": 80275,
+      "unexplained_examples": [],
+      "unexplained_loss": 0
+    },
+    {
+      "candidate_columns": "type_raw;raw_activity_json",
+      "explicit_exact": 80275,
+      "explicit_normalized": 0,
+      "explicit_null_or_absent_explained": 0,
+      "field": "type",
+      "raw_capture_exact": 80275,
+      "representation": "exact",
+      "rows_checked": 80275,
+      "source_present": 80275,
+      "unexplained_examples": [],
+      "unexplained_loss": 0
+    },
+    {
+      "candidate_columns": "source_units_raw;raw_activity_json",
+      "explicit_exact": 80275,
+      "explicit_normalized": 0,
+      "explicit_null_or_absent_explained": 0,
+      "field": "units",
+      "raw_capture_exact": 80275,
+      "representation": "exact",
+      "rows_checked": 80275,
+      "source_present": 80275,
+      "unexplained_examples": [],
+      "unexplained_loss": 0
+    },
+    {
+      "candidate_columns": "uo_units;raw_activity_json",
+      "explicit_exact": 80275,
+      "explicit_normalized": 0,
+      "explicit_null_or_absent_explained": 0,
+      "field": "uo_units",
+      "raw_capture_exact": 80275,
+      "representation": "exact",
+      "rows_checked": 80275,
+      "source_present": 80275,
+      "unexplained_examples": [],
+      "unexplained_loss": 0
+    },
+    {
+      "candidate_columns": "upper_value;raw_activity_json",
+      "explicit_exact": 80275,
+      "explicit_normalized": 0,
+      "explicit_null_or_absent_explained": 0,
+      "field": "upper_value",
+      "raw_capture_exact": 80275,
+      "representation": "exact",
+      "rows_checked": 80275,
+      "source_present": 80275,
+      "unexplained_examples": [],
+      "unexplained_loss": 0
+    },
+    {
+      "candidate_columns": "source_value_raw;raw_activity_json",
+      "explicit_exact": 80275,
+      "explicit_normalized": 0,
+      "explicit_null_or_absent_explained": 0,
+      "field": "value",
+      "raw_capture_exact": 80275,
+      "representation": "exact",
+      "rows_checked": 80275,
+      "source_present": 80275,
+      "unexplained_examples": [],
+      "unexplained_loss": 0
+    }
+  ],
+  "generated_at": "2026-12-25T10:00:21+00:00",
+  "historical_comparison": {
+    "available": true,
+    "columns": 49,
+    "dataset_id": "cns_chembl_candidate_20261219",
+    "fields_present_but_all_null_on_quarantine": [
+      "bao_endpoint",
+      "record_id",
+      "src_id",
+      "standard_text_value",
+      "standard_units",
+      "text_value"
+    ],
+    "fields_with_no_explicit_column": [
+      "action_type",
+      "activity_properties",
+      "bao_format",
+      "canonical_smiles",
+      "data_validity_description",
+      "document_journal",
+      "document_year",
+      "ligand_efficiency",
+      "modality",
+      "molecule_chembl_id",
+      "molecule_pref_name",
+      "parent_molecule_chembl_id",
+      "pchembl_value",
+      "qudt_units",
+      "relation",
+      "standard_flag",
+      "standard_type",
+      "standard_upper_value",
+      "target_chembl_id",
+      "target_pref_name",
+      "target_tax_id",
+      "toid",
+      "type",
+      "units",
+      "uo_units",
+      "upper_value",
+      "value"
+    ],
+    "note": "Historical 2026-12-19 quarantine rows lacked raw_activity_json and several explicit fields; the vNext schema preserves all frozen source keys in raw_activity_json and unifies accepted/quarantined columns.",
+    "per_field": {
+      "action_type": {
+        "explicit_columns": [],
+        "status": "no_explicit_column"
+      },
+      "activity_comment": {
+        "explicit_columns": [
+          "activity_comment"
+        ],
+        "nonnull_rows": 76352,
+        "rows_checked": 80275,
+        "status": "present_in_old_schema"
+      },
+      "activity_id": {
+        "explicit_columns": [
+          "activity_id",
+          "source_record_id"
+        ],
+        "nonnull_rows": 80275,
+        "rows_checked": 80275,
+        "status": "present_in_old_schema"
+      },
+      "activity_properties": {
+        "explicit_columns": [],
+        "status": "no_explicit_column"
+      },
+      "assay_chembl_id": {
+        "explicit_columns": [
+          "assay_chembl_id"
+        ],
+        "nonnull_rows": 80275,
+        "rows_checked": 80275,
+        "status": "present_in_old_schema"
+      },
+      "assay_description": {
+        "explicit_columns": [
+          "assay_description"
+        ],
+        "nonnull_rows": 80275,
+        "rows_checked": 80275,
+        "status": "present_in_old_schema"
+      },
+      "assay_type": {
+        "explicit_columns": [
+          "assay_type"
+        ],
+        "nonnull_rows": 80275,
+        "rows_checked": 80275,
+        "status": "present_in_old_schema"
+      },
+      "assay_variant_accession": {
+        "explicit_columns": [
+          "assay_variant_accession"
+        ],
+        "nonnull_rows": 104,
+        "rows_checked": 80275,
+        "status": "present_in_old_schema"
+      },
+      "assay_variant_mutation": {
+        "explicit_columns": [
+          "assay_variant_mutation"
+        ],
+        "nonnull_rows": 128,
+        "rows_checked": 80275,
+        "status": "present_in_old_schema"
+      },
+      "bao_endpoint": {
+        "explicit_columns": [
+          "bao_endpoint"
+        ],
+        "nonnull_rows": 0,
+        "rows_checked": 80275,
+        "status": "present_in_old_schema"
+      },
+      "bao_format": {
+        "explicit_columns": [],
+        "status": "no_explicit_column"
+      },
+      "bao_label": {
+        "explicit_columns": [
+          "bao_label"
+        ],
+        "nonnull_rows": 80275,
+        "rows_checked": 80275,
+        "status": "present_in_old_schema"
+      },
+      "canonical_smiles": {
+        "explicit_columns": [],
+        "status": "no_explicit_column"
+      },
+      "data_validity_comment": {
+        "explicit_columns": [
+          "data_validity_comment"
+        ],
+        "nonnull_rows": 621,
+        "rows_checked": 80275,
+        "status": "present_in_old_schema"
+      },
+      "data_validity_description": {
+        "explicit_columns": [],
+        "status": "no_explicit_column"
+      },
+      "document_chembl_id": {
+        "explicit_columns": [
+          "document_chembl_id"
+        ],
+        "nonnull_rows": 80275,
+        "rows_checked": 80275,
+        "status": "present_in_old_schema"
+      },
+      "document_journal": {
+        "explicit_columns": [],
+        "status": "no_explicit_column"
+      },
+      "document_year": {
+        "explicit_columns": [],
+        "status": "no_explicit_column"
+      },
+      "ligand_efficiency": {
+        "explicit_columns": [],
+        "status": "no_explicit_column"
+      },
+      "modality": {
+        "explicit_columns": [],
+        "status": "no_explicit_column"
+      },
+      "molecule_chembl_id": {
+        "explicit_columns": [],
+        "status": "no_explicit_column"
+      },
+      "molecule_pref_name": {
+        "explicit_columns": [],
+        "status": "no_explicit_column"
+      },
+      "parent_molecule_chembl_id": {
+        "explicit_columns": [],
+        "status": "no_explicit_column"
+      },
+      "pchembl_value": {
+        "explicit_columns": [],
+        "status": "no_explicit_column"
+      },
+      "potential_duplicate": {
+        "explicit_columns": [
+          "potential_duplicate"
+        ],
+        "nonnull_rows": 80275,
+        "rows_checked": 80275,
+        "status": "present_in_old_schema"
+      },
+      "qudt_units": {
+        "explicit_columns": [],
+        "status": "no_explicit_column"
+      },
+      "record_id": {
+        "explicit_columns": [
+          "source_record_id_secondary"
+        ],
+        "nonnull_rows": 0,
+        "rows_checked": 80275,
+        "status": "present_in_old_schema"
+      },
+      "relation": {
+        "explicit_columns": [],
+        "status": "no_explicit_column"
+      },
+      "src_id": {
+        "explicit_columns": [
+          "src_id"
+        ],
+        "nonnull_rows": 0,
+        "rows_checked": 80275,
+        "status": "present_in_old_schema"
+      },
+      "standard_flag": {
+        "explicit_columns": [],
+        "status": "no_explicit_column"
+      },
+      "standard_relation": {
+        "explicit_columns": [
+          "relation_raw"
+        ],
+        "nonnull_rows": 819,
+        "rows_checked": 80275,
+        "status": "present_in_old_schema"
+      },
+      "standard_text_value": {
+        "explicit_columns": [
+          "standard_text_value"
+        ],
+        "nonnull_rows": 0,
+        "rows_checked": 80275,
+        "status": "present_in_old_schema"
+      },
+      "standard_type": {
+        "explicit_columns": [],
+        "status": "no_explicit_column"
+      },
+      "standard_units": {
+        "explicit_columns": [
+          "units_raw"
+        ],
+        "nonnull_rows": 0,
+        "rows_checked": 80275,
+        "status": "present_in_old_schema"
+      },
+      "standard_upper_value": {
+        "explicit_columns": [],
+        "status": "no_explicit_column"
+      },
+      "standard_value": {
+        "explicit_columns": [
+          "value_raw"
+        ],
+        "nonnull_rows": 955,
+        "rows_checked": 80275,
+        "status": "present_in_old_schema"
+      },
+      "target_chembl_id": {
+        "explicit_columns": [],
+        "status": "no_explicit_column"
+      },
+      "target_organism": {
+        "explicit_columns": [
+          "target_organism"
+        ],
+        "nonnull_rows": 80275,
+        "rows_checked": 80275,
+        "status": "present_in_old_schema"
+      },
+      "target_pref_name": {
+        "explicit_columns": [],
+        "status": "no_explicit_column"
+      },
+      "target_tax_id": {
+        "explicit_columns": [],
+        "status": "no_explicit_column"
+      },
+      "text_value": {
+        "explicit_columns": [
+          "text_value"
+        ],
+        "nonnull_rows": 0,
+        "rows_checked": 80275,
+        "status": "present_in_old_schema"
+      },
+      "toid": {
+        "explicit_columns": [],
+        "status": "no_explicit_column"
+      },
+      "type": {
+        "explicit_columns": [],
+        "status": "no_explicit_column"
+      },
+      "units": {
+        "explicit_columns": [],
+        "status": "no_explicit_column"
+      },
+      "uo_units": {
+        "explicit_columns": [],
+        "status": "no_explicit_column"
+      },
+      "upper_value": {
+        "explicit_columns": [],
+        "status": "no_explicit_column"
+      },
+      "value": {
+        "explicit_columns": [],
+        "status": "no_explicit_column"
+      }
+    },
+    "quarantine_rows": 80275
+  },
+  "population": {
+    "quarantined_definition": "measurement_present == False (QUARANTINED_UNRESOLVED_SEMANTICS rows)",
+    "quarantined_rows": 80275,
+    "rows_total": 548827,
+    "rows_with_measurement": 468552
+  },
+  "raw_activity_json": {
+    "mismatch_examples": [],
+    "rows_checked": 80275,
+    "rows_equal_to_frozen_source": 80275,
+    "rows_mismatched": 0
+  },
+  "scope_notes": [
+    "This audit measures field preservation only; it does not resolve the pharmacological meaning of a quarantined row.",
+    "Quarantine is a semantic classification, not a discard and not a negative label.",
+    "raw_activity_json is the authoritative raw capture; explicit normalized columns are auditable projections."
+  ],
+  "source_cache": {
+    "files_scanned": 634,
+    "path": "D:\\_backups\\npn_phase_3_9_7_public\\data\\cache\\chembl_activities",
+    "quarantined_raw_records_found": 80275,
+    "quarantined_raw_records_missing": 0
+  }
+}

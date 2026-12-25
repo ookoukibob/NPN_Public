@@ -5,3 +5,7 @@
 
 # Parquet and other binaries must never be line-ending translated.
 *.parquet binary
+
+# Candidate sidecars are hash-linked (manifest_sha256, artifact_sha256). Keep their
+# exact bytes stable across Windows and Linux checkouts.
+data/candidates/**/*.json text eol=lf

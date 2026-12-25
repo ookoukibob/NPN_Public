@@ -111,13 +111,28 @@ class TargetRegistry:
         self._records = list(records)
         self.version = version
         self.source = source
+        # Fail closed on both identity keys. A dict comprehension would silently
+        # keep one record per key and make lookup order-dependent.
+        id_duplicates = [k for k, v in _counts(r.target_id for r in self._records).items() if v > 1]
+        if id_duplicates:
+            raise ValueError(f"duplicate target_id in registry: {id_duplicates[:5]}")
+        chembl_duplicates = [
+            k for k, v in _counts(
+                str(r.chembl_target_id).strip().upper()
+                for r in self._records if r.chembl_target_id
+            ).items() if v > 1
+        ]
+        if chembl_duplicates:
+            raise ValueError(
+                f"duplicate chembl_target_id in registry: {chembl_duplicates[:5]}"
+            )
         self._by_id = {r.target_id: r for r in self._records}
         self._by_gene = {r.gene_symbol.upper(): r for r in self._records}
         self._by_uniprot = {r.uniprot_id: r for r in self._records if r.uniprot_id}
-        self._by_chembl = {r.chembl_target_id: r for r in self._records if r.chembl_target_id}
-        duplicates = [k for k, v in _counts(r.target_id for r in self._records).items() if v > 1]
-        if duplicates:
-            raise ValueError(f"duplicate target_id in registry: {duplicates[:5]}")
+        self._by_chembl = {
+            str(r.chembl_target_id).strip().upper(): r
+            for r in self._records if r.chembl_target_id
+        }
 
     # -- construction ------------------------------------------------------
     @classmethod
@@ -156,7 +171,7 @@ class TargetRegistry:
         return self._by_uniprot.get(accession)
 
     def by_chembl_target(self, chembl_target_id: str) -> TargetRecord | None:
-        return self._by_chembl.get(chembl_target_id)
+        return self._by_chembl.get(str(chembl_target_id).strip().upper())
 
     def resolve(self, key: str) -> TargetRecord | None:
         """Resolve any of: internal id, gene symbol, UniProt accession, ChEMBL target id."""

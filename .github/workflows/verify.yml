@@ -207,6 +207,8 @@ jobs:
             services/np-core/tests/test_phase_3_9_3_contract.py \
             services/np-core/tests/test_phase_3_9_4_remediation.py \
             services/np-core/tests/test_phase_3_9_5_validation.py \
+            services/np-core/tests/test_phase_3_9_7_contract.py \
+            services/np-core/tests/test_governance_doc_links.py \
             services/np-core/tests/test_layer_a.py \
             services/np-core/tests/test_data.py \
             services/np-core/tests/test_store.py \

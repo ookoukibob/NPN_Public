@@ -1,0 +1,14 @@
+{
+  "dataset_id": "cns_chembl_candidate_vnext_r1_20261227",
+  "evidence": {
+    "schema_version": "schema 2.0.0: canonical target namespace columns, raw/normalized provenance separation, technique_basis and raw_activity_json",
+    "semantic_contract_version": "evidence-first technique (UNKNOWN without explicit method); canonical target identity status; endpoint acquisition/capability contract; quarantine preserves all raw source fields",
+    "transformation_version": "implementation that produced these values (Phase 3.9.7)"
+  },
+  "manifest_sha256": "f77e451380d58c5daca4c945e55d6a8fc56ef03134ca1749d08821f44efccd33",
+  "note": "Versioned candidate built by scripts/build_candidate_dataset.py at the recorded builder commit; historical candidate artifacts remain byte-unchanged.",
+  "schema_version": "cns-candidate-2.0.0",
+  "semantic_contract_version": "cns-semantics-2.1.0",
+  "source_snapshot_id": "chembl-snapshot-20261201T075425Z",
+  "transformation_version": "cns-transform-2.1.0"
+}
