@@ -1,0 +1,276 @@
+{
+  "builder": {
+    "commit": "db02f6300083b7da7d9382242de413226795bb92",
+    "dirty_paths": [],
+    "eol_only_paths": [
+      "M services/np-core/sql/migrations/0001_curated_evidence.sql"
+    ],
+    "note": "code identity established from the executing checkout; 1 tracked path(s) differ from HEAD only by line endings (byte-identical to the committed blob) and are recorded separately",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.14",
+    "tree_dirty": false,
+    "verifiable": true
+  },
+  "column_count": 87,
+  "columns": [
+    "action_type_raw",
+    "activity_comment",
+    "activity_comment_raw",
+    "activity_id",
+    "activity_properties_json",
+    "assay_chembl_id",
+    "assay_description",
+    "assay_description_raw",
+    "assay_modality",
+    "assay_type",
+    "assay_variant_accession",
+    "assay_variant_mutation",
+    "bao_endpoint",
+    "bao_format",
+    "bao_label",
+    "canonical_smiles",
+    "compound_key",
+    "data_validity_comment",
+    "data_validity_comment_raw",
+    "data_validity_description",
+    "disposition",
+    "document_chembl_id",
+    "document_journal",
+    "document_year",
+    "drop_reason",
+    "endpoint",
+    "endpoint_raw",
+    "evidence_id",
+    "exponent_raw",
+    "functional_effect",
+    "license_notice",
+    "ligand_efficiency_json",
+    "log_form",
+    "measurement_present",
+    "mechanism",
+    "modality_raw",
+    "molecule_chembl_id",
+    "molecule_pref_name",
+    "parent_molecule_chembl_id",
+    "parse_status",
+    "pchembl_value",
+    "pchembl_value_raw",
+    "potential_duplicate",
+    "qualifier",
+    "qudt_units",
+    "raw_activity_json",
+    "reconstruction_ratio",
+    "relation_field",
+    "relation_outcome",
+    "relation_raw",
+    "relation_source_raw",
+    "replication_group",
+    "source",
+    "source_action_type",
+    "source_record_id",
+    "source_record_id_secondary",
+    "source_units_raw",
+    "source_value_raw",
+    "src_id",
+    "standard_flag",
+    "standard_relation_raw",
+    "standard_text_value",
+    "standard_text_value_normalized",
+    "standard_upper_value",
+    "target_chembl_id",
+    "target_family",
+    "target_id",
+    "target_identity_rule",
+    "target_identity_status",
+    "target_organism",
+    "target_pref_name",
+    "target_tax_id",
+    "technique",
+    "technique_basis",
+    "text_value",
+    "text_value_normalized",
+    "toid",
+    "transform_chain",
+    "type_raw",
+    "unit",
+    "units_raw",
+    "uo_units",
+    "upper_value",
+    "value",
+    "value_published_nm",
+    "value_raw",
+    "value_reconstructed_nm"
+  ],
+  "content_sha256": "2e46f3847af9f5236c08577bb62671a6a0d5721dd1f05cd10513851a2d934f8b",
+  "created_at": "2026-12-25T09:20:57+00:00",
+  "dataset_id": "cns_chembl_candidate_vnext_r1_20261226",
+  "dataset_status": "CANDIDATE_NOT_QUALIFIED_FOR_TRAINING",
+  "dataset_version": "cns-candidate-2.0.0",
+  "endpoint_contract": {
+    "candidate_stage_endpoint_filter": {
+      "mode": "none",
+      "note": "No additional endpoint filter is applied at candidate stage; every parser-accepted record in the verified cache is retained, including quarantined rows. This does NOT mean every parser-supported endpoint was acquired: source acquisition was limited to Ki, Kd, IC50 and EC50.",
+      "retained_endpoints": [
+        "EC50",
+        "IC50",
+        "Kd",
+        "Ki"
+      ]
+    },
+    "parser_supported_endpoints": {
+      "endpoints": [
+        "% activation",
+        "% inhibition",
+        "AC50",
+        "EC50",
+        "Emax",
+        "IC50",
+        "Kd",
+        "Kd app",
+        "Ki",
+        "Potency",
+        "T1/2",
+        "koff",
+        "kon"
+      ],
+      "note": "Parser capability only; it does not assert acquisition coverage.",
+      "source_map": "np_core.data.chembl.STANDARD_TYPE_MAP"
+    },
+    "source_acquisition_filter": {
+      "applied_at": "source_acquisition",
+      "note": "The frozen cache was fetched with these four standard types. This is the acquisition scope, not a claim that the parser supports only these endpoints.",
+      "source_parameter": "standard_type__in",
+      "standard_types": [
+        "Ki",
+        "Kd",
+        "IC50",
+        "EC50"
+      ]
+    },
+    "source_coverage_limitations": {
+      "cache_files": 634,
+      "files_used": 634,
+      "limitation_note": "Only Ki/Kd/IC50/EC50 were fetched into the frozen cache. Records carrying other parser-supported endpoint names are not present in this source coverage and are not counted as absent pharmacology.",
+      "not_acquired_in_this_snapshot": [
+        "% activation",
+        "% inhibition",
+        "AC50",
+        "Emax",
+        "Kd app",
+        "Potency",
+        "T1/2",
+        "koff",
+        "kon"
+      ],
+      "observed_cached_standard_type_counts": {
+        "EC50": 65258,
+        "IC50": 240722,
+        "Kd": 5745,
+        "Ki": 237102
+      },
+      "observed_cached_standard_types": [
+        "EC50",
+        "IC50",
+        "Kd",
+        "Ki"
+      ],
+      "target_directory_entries": 139
+    },
+    "target_identity_status_counts_by_distinct_chembl_target": {
+      "RESOLVED": 137
+    },
+    "technique_classifier_version": "npn-technique-evidence-2.0.0"
+  },
+  "extraction": {
+    "canonical_target_namespace": {
+      "target_chembl_id": "ChEMBL target id",
+      "target_id": "NPN internal registry id (TGT_*); null unless RESOLVED",
+      "target_identity_status": "RESOLVED | UNRESOLVED | AMBIGUOUS | REJECTED"
+    },
+    "converter": "np_core.data.chembl.activity_to_evidence + evidence_to_frame",
+    "endpoint_stage_filter": "none (no additional candidate-stage endpoint filter; see manifest.endpoint_contract)",
+    "per_target_limit": null,
+    "schema_version": "cns-candidate-2.0.0",
+    "semantic_fields": [
+      "source_action_type",
+      "target_family",
+      "assay_modality",
+      "functional_effect",
+      "target_chembl_id",
+      "target_identity_status",
+      "target_identity_rule",
+      "technique_basis",
+      "endpoint_raw",
+      "raw_activity_json"
+    ],
+    "semantic_vocabulary": "npn-3.9.7-canonical-2.0",
+    "source_snapshot_cache_content_sha256": "2f0e0cf3349c50d9d12ce531ff07d309fe4ecb719edca5e3c069f5af97f85762",
+    "source_snapshot_id": "chembl-snapshot-20261201T075425Z",
+    "target_registry": {
+      "distinct_chembl_targets_observed": 137,
+      "identity_status_counts_by_candidate_row": {
+        "RESOLVED": 548827
+      },
+      "identity_status_counts_by_distinct_chembl_target": {
+        "RESOLVED": 137
+      },
+      "mapped_chembl_targets": 139,
+      "path": "data/targets/cns_targets.json",
+      "registry_targets_without_chembl_mapping": [
+        "TGT_GABRG2_HUMAN",
+        "TGT_HTR4_HUMAN",
+        "TGT_SLC17A6_HUMAN",
+        "TGT_SLC17A7_HUMAN",
+        "TGT_SLC17A8_HUMAN",
+        "TGT_SLC1A6_HUMAN",
+        "TGT_SLC1A7_HUMAN",
+        "TGT_SLC32A1_HUMAN"
+      ],
+      "targets": 147,
+      "version": "cns-targets-v1"
+    },
+    "transformation_version": "cns-transform-2.1.0",
+    "version": "chembl-activities-cache-v3"
+  },
+  "notes": [
+    "This is a CANDIDATE. It is not qualified for model training.",
+    "No training-outcome column is produced: the pharmacological meaning of an inactivity annotation is unresolved (see docs/governance/DATA_SEMANTICS_AND_QUALIFICATION.md section 7).",
+    "Rows whose measurement was quarantined are preserved with measurement_present=False and the same raw provenance columns as accepted rows; quarantine is a classification, not a discard.",
+    "Canonical target namespace: target_id is an NPN internal identifier (TGT_*); the source ChEMBL target identifier is carried separately in target_chembl_id; target_identity_status is RESOLVED/UNRESOLVED/AMBIGUOUS/REJECTED.",
+    "assay technique is UNKNOWN unless the assay description contains an explicit method phrase; assay_type is a modality annotation, not a technique."
+  ],
+  "population": {
+    "columns": 87,
+    "disposition_counts": {
+      "CANDIDATE_ELIGIBLE_FOR_FURTHER_REVIEW": 323913,
+      "QUARANTINED_UNRESOLVED_SEMANTICS": 224914
+    },
+    "dtype_coercions": {},
+    "rows_total": 548827,
+    "rows_with_measurement": 468552,
+    "rows_without_measurement": 80275,
+    "schema_version": "cns-candidate-2.0.0",
+    "semantic_coverage": {
+      "assay_modality": 548827,
+      "functional_effect": 82805,
+      "source_action_type": 43050,
+      "target_chembl_id": 548827,
+      "target_family": 548827,
+      "target_identity_status": 548827
+    }
+  },
+  "schema_version": "cns-candidate-2.0.0",
+  "semantic_contract_version": "cns-semantics-2.1.0",
+  "source_snapshot": {
+    "cache_id": "chembl-snapshot-20261201T075425Z",
+    "cache_manifest": "data/source_snapshots/chembl_snapshot_20261201T075425Z.cache_manifest.json",
+    "content_sha256": "2f0e0cf3349c50d9d12ce531ff07d309fe4ecb719edca5e3c069f5af97f85762",
+    "files": 634,
+    "files_used": 634,
+    "kind": "frozen-chembl-cache",
+    "note": "the cache is the frozen source this build read. It is git-ignored, so a clean clone cannot reproduce this build without the same cache; its content identity is anchored by the tracked cache manifest.",
+    "path": "data/cache/chembl_activities",
+    "verified_on_read": true
+  },
+  "transformation_version": "cns-transform-2.1.0"
+}

@@ -780,3 +780,46 @@ class TestR1EndpointContractFailClosed:
         _write(tmp_path, ds, frame=frame, endpoint_contract=ec)
         problems = cr.verify_candidate(ds, tmp_path)
         assert any("outside the declared source acquisition filter" in x for x in problems)
+
+
+class TestR1CandidateArtifact:
+    DATASET = "cns_chembl_candidate_vnext_r1_20261226"
+
+    @pytest.fixture(scope="class")
+    def artifact_dir(self):
+        d = ROOT / "data" / "candidates" / self.DATASET
+        if not (d / f"{self.DATASET}.activities.parquet").exists():
+            pytest.skip("R1 candidate artifact not present in this checkout")
+        return d
+
+    def test_r1_chain_verifies(self, artifact_dir):
+        assert cr.verify_candidate(self.DATASET, ROOT / "data" / "candidates") == []
+
+    def test_r1_versions_and_manifest_identity_counts(self, artifact_dir):
+        manifest = json.loads((artifact_dir / f"{self.DATASET}.manifest.json").read_text(encoding="utf-8"))
+        assert manifest["schema_version"] == "cns-candidate-2.0.0"
+        assert manifest["semantic_contract_version"] == "cns-semantics-2.1.0"
+        assert manifest["transformation_version"] == "cns-transform-2.1.0"
+        assert manifest["dataset_status"] == "CANDIDATE_NOT_QUALIFIED_FOR_TRAINING"
+        ec = manifest["endpoint_contract"]
+        assert "target_identity_status_counts" not in ec
+        assert ec["target_identity_status_counts_by_distinct_chembl_target"] == {"RESOLVED": 137}
+        tr = manifest["extraction"]["target_registry"]
+        assert tr["identity_status_counts_by_candidate_row"] == {"RESOLVED": 548827}
+        assert tr["identity_status_counts_by_distinct_chembl_target"] == {"RESOLVED": 137}
+        assert tr["distinct_chembl_targets_observed"] == 137
+        assert tr["targets"] == 147 and tr["mapped_chembl_targets"] == 139
+
+    def test_r1_technique_counts_evidence_first(self, artifact_dir):
+        frame = pd.read_parquet(
+            artifact_dir / f"{self.DATASET}.activities.parquet",
+            columns=["assay_type", "technique", "technique_basis", "measurement_present"],
+        )
+        counts = frame["technique"].value_counts().to_dict()
+        assert counts["unknown"] == 311995
+        assert counts["enzyme_activity"] == 460
+        assert counts["phenotypic"] if "phenotypic" in counts else 0 == 0
+        assert counts["filter_binding"] == 678
+        assert frame["technique_basis"].notna().all()
+        assert len(frame) == 548827
+        assert int(frame["measurement_present"].sum()) == 468552

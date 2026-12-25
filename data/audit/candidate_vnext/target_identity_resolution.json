@@ -1,6 +1,6 @@
 {
   "ambiguous": 0,
-  "dataset_id": "cns_chembl_candidate_vnext_20261225",
+  "dataset_id": "cns_chembl_candidate_vnext_r1_20261226",
   "distinct_chembl_targets_in_candidate": 137,
   "registry_targets": 147,
   "registry_version": "cns-targets-v1",

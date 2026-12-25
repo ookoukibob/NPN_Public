@@ -6,11 +6,11 @@
     "EC50"
   ],
   "candidate_stage_filter": "none",
-  "dataset_id": "cns_chembl_candidate_vnext_20261225",
+  "dataset_id": "cns_chembl_candidate_vnext_r1_20261226",
   "manifest_endpoint_contract": {
     "candidate_stage_endpoint_filter": {
       "mode": "none",
-      "note": "No additional endpoint filter is applied at candidate stage; every parser-accepted record in the verified cache is retained, including quarantined rows.",
+      "note": "No additional endpoint filter is applied at candidate stage; every parser-accepted record in the verified cache is retained, including quarantined rows. This does NOT mean every parser-supported endpoint was acquired: source acquisition was limited to Ki, Kd, IC50 and EC50.",
       "retained_endpoints": [
         "EC50",
         "IC50",
@@ -77,10 +77,10 @@
       ],
       "target_directory_entries": 139
     },
-    "target_identity_status_counts": {
+    "target_identity_status_counts_by_distinct_chembl_target": {
       "RESOLVED": 137
     },
-    "technique_classifier_version": "npn-technique-evidence-1.0.0"
+    "technique_classifier_version": "npn-technique-evidence-2.0.0"
   },
   "observed_endpoint_raw_counts": {
     "EC50": 65258,

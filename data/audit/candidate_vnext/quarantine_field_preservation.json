@@ -1,8 +1,8 @@
 {
   "audit_name": "quarantine_field_preservation",
   "audit_version": "npn-candidate-vnext-1.0.0",
-  "candidate_manifest_sha256": "3375de3b0639a9b021bba107b4808c9fa1ada152dc8bb47c3a2e01c03e4584eb",
-  "dataset_id": "cns_chembl_candidate_vnext_20261225",
+  "candidate_manifest_sha256": "71b7eb2a85b78abd068b35fe968d489fda2d9552d6fa3a58f5377ca2634fb8e3",
+  "dataset_id": "cns_chembl_candidate_vnext_r1_20261226",
   "field_summary": {
     "fields_covered": 47,
     "interpretation": "Zero unexplained loss means every frozen raw key is byte-value-equal in raw_activity_json and every explicit named column either preserves the raw value or applies a declared normalization/null rule for a quarantined row.",
@@ -622,7 +622,7 @@
       "unexplained_loss": 0
     }
   ],
-  "generated_at": "2026-12-24T21:47:50+00:00",
+  "generated_at": "2026-12-25T09:24:24+00:00",
   "historical_comparison": {
     "available": true,
     "columns": 49,
